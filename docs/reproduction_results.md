@@ -12,11 +12,15 @@
 环境 + 官方 HARL runner + 论文评估协议（seed=1、20 回合、10 eval 线程、
 确定性动作）**重新评估。
 
-| 项 | 论文 `progress.txt`（1.5M 节点） | 本次复算 |
-|---|---:|---:|
-| HAPPO NoWeapon HierarchySelfplay | 31.61217567050533 | **31.612175670505348** |
+| 算法 / 任务 | 受控 agent | 论文 `progress.txt` | 本次复算 |
+|---|---:|---:|---:|
+| HAPPO NoWeapon HierarchySelfplay | 4（红蓝） | 31.61217567050533 | **31.612175670505348** |
+| HAPPO NoWeapon vsBaseline | 2（红） | -96.68077337291965 | **-96.68077337291965** |
+| HAPPO Shoot HierarchyVsBaseline | 2（红） | 1090.1721866508549 | **1090.1721866508674** |
+| HASAC NoWeapon HierarchySelfplay（610K checkpoint） | 4（红蓝） | 30.1965154985616 | **30.1965154985616** |
 
-**FACT**：两者在双精度下一致（差 ≈ 1.8e-14）。这证明：
+**FACT**：四条验证覆盖了 2-agent/4-agent、NoWeapon/Shoot、
+HAPPO/HASAC，全部在双精度下一致（最大差 ≈ 1.2e-11）。这证明：
 1. 本仓库的 LAG 环境（4-agent 自博弈、obs 27/share 108、评估种子与回合切分）
    与论文官方仓库在数值上等价；
 2. `gym 0.26.2` / `numpy 2.3.2` / `torch 2.8.0` 的环境替代没有改变评估行为；

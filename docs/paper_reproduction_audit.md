@@ -26,6 +26,11 @@
 **结论**：论文正文无法独立支撑复现；真正的复现依据是论文官方仓库中的
 `results/**/config.json` 与 `progress.txt`。本审计以这些工件为准。
 
+**环境保真度旁证（本项目实测）**：把论文作者保存的 4 个 checkpoint
+（HAPPO/HASAC × 2-agent/4-agent × NoWeapon/Shoot）加载到本仓库移植的环境中，
+按论文评估协议复算，4 个结果与论文 `progress.txt` 的对应值在双精度下一致
+（最大差 1.2e-11）。详见 `docs/reproduction_results.md` §0。
+
 ---
 
 ## 2. 复现范围与任务语义
