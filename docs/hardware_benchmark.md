@@ -164,6 +164,19 @@ HASAC 的并发基准在启动正式 campaign 前未完整跑完（单次 4 泳�
   - 评估：50 × 26 s ≈ **0.36 h**
   - **合计 ≈ 2.4 h/任务**（与论文 2.3–2.9 h 同量级）
 
+**Campaign 实测（5 泳道并发，HAPPO 全部完成）**：
+
+| 任务 | rollout_s/迭代 | train_s/迭代 | eval 均值 (s) | 完整 1.5M wall (h) | 论文 (h) |
+|---|---:|---:|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 5.85 | 0.309 | 80.3 | **3.28** | 2.86 |
+| NoWeapon Selfplay | 5.97 | 0.357 | 20.0 | **2.51** | 2.30 |
+| NoWeapon vsBaseline | 4.42 | 0.169 | 70.2 | **2.60** | 2.34 |
+| Shoot HierarchySelfplay | 7.52 | 0.353 | 51.6 | **3.48** | 2.90 |
+| Shoot HierarchyVsBaseline | 5.74 | 0.192 | 55.4 | **2.86** | 2.84 |
+
+**OBSERVATION**：5 泳道并发下每个任务比论文作者机慢 5–20%（主要来自评估竞争），
+但聚合吞吐显著更高；评估在快速任务上占总 wall 的 20–40%。
+
 ### 5.2 HASAC
 
 设 `S = num_env_steps`，`T = n_rollout_threads`，循环步数 = `S / T`；

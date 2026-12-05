@@ -93,13 +93,29 @@ experiments/2026-12-06/
 
 ## 4. 结果索引
 
-（campaign 完成后填写）
-
 - 论文复现对照：`experiments/2026-12-06/analysis/paper_comparison.md`
 - 结果汇总：`experiments/2026-12-06/analysis/results_summary.csv`
-- 图表：`experiments/2026-12-06/analysis/figures/`
+- 每实验元数据：`experiments/2026-12-06/manifests/per_experiment_manifest.jsonl`
+- 图表：
+  - `analysis/figures/learning_curves_happo.png` / `learning_curves_hasac.png`
+  - `analysis/figures/paper_node_comparison.png`
+  - `analysis/figures/cost_breakdown.png`
+  - `analysis/figures/stability_comparison.png`
+  - `analysis/figures/system_resources.png`
 - 实验记录：`docs/reproduction_results.md`
 - 硬件与成本：`docs/hardware_benchmark.md`
+- 创新探索：`docs/innovation_candidates.md`
+- 失败与修复：`docs/failures.md`
+- checkpoint 保真度清单：`analysis/paper_ckpt_validation/MANIFEST.json`
+
+**关键结果（截至 HAPPO 完成）**
+- 环境/评估保真：6 条论文 checkpoint 复算与 `progress.txt` 最大差 1.3e-11。
+- 评估口径：自博弈表值 =(红队+蓝队)/2；vsBaseline = 红队；评估无回合随机性。
+- HAPPO 1.5M：nw_hself -16.24、nw_self -28.11、nw_vsbase +32.55、
+  sm_hself +418.65、sm_hvsbase +1540.35；论文同点
+  31.61 / -66.92 / -96.68 / 782.46 / 1090.17。
+- 方向 B：固定 pursue 模型对训练对手 +32.55、held-out straight -124.87；
+  混合 baseline 模型 +7.53 / -65.05（单 seed trade-off）。
 
 **注意**：论文 Table 1 的数值是论文报告值，不是本仓库的训练结果；
 本项目的结果必须由 `experiments/` 下的运行目录与 `progress.txt` 支撑。
