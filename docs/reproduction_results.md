@@ -226,6 +226,7 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 |---|---:|---:|---:|
 | NoWeapon Selfplay | -28.11（强队 -7.78 / 弱队 -48.43） | -66.92（+3.87 / -137.72） | +38.81 |
 | NoWeapon vsBaseline | **+32.55** | -96.68 | **+129.23** |
+| ShootMissile HierarchyVsBaseline | **+1540.35** | 1090.17 | +450.18 |
 
 **OBSERVATION**：`nw_vsbase` 在 540K 之后持续稳定在 +31～+33，最终 +32.55；
 论文全程在 −95 以下。这是一个**单 seed 下的定性差异**：本次 HAPPO 学会了
