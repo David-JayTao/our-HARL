@@ -3,6 +3,11 @@ from typing import Tuple, Dict, Any
 from .env_base import BaseEnv
 from ..tasks.multiplecombat_task import HierarchicalMultipleCombatShootTask, HierarchicalMultipleCombatTask, MultipleCombatTask
 from ..tasks.multiplecombat_vs_baseline_task import HierarchicalMultipleCombatVsBaselineTask, MultipleCombatVsBaselineTask, HierarchicalMultipleCombatShootVsBaselineTask
+from ..tasks.mixed_baseline_task import (
+    MixedMultipleCombatVsBaselineTask,
+    MixedHierarchicalMultipleCombatVsBaselineTask,
+    MixedHierarchicalMultipleCombatShootVsBaselineTask,
+)
 
 class MultipleCombatEnv(BaseEnv):
     """
@@ -26,6 +31,12 @@ class MultipleCombatEnv(BaseEnv):
                 self.task = HierarchicalMultipleCombatVsBaselineTask(self.config)
             elif taskname == 'hierarchical_multiplecombat_shoot_vs_baseline':
                 self.task = HierarchicalMultipleCombatShootVsBaselineTask(self.config)
+            elif taskname == 'multiplecombat_vs_baseline_mix':
+                self.task = MixedMultipleCombatVsBaselineTask(self.config)
+            elif taskname == 'hierarchical_multiplecombat_vs_baseline_mix':
+                self.task = MixedHierarchicalMultipleCombatVsBaselineTask(self.config)
+            elif taskname == 'hierarchical_multiplecombat_shoot_vs_baseline_mix':
+                self.task = MixedHierarchicalMultipleCombatShootVsBaselineTask(self.config)
             else:
                 raise NotImplementedError(f"Unknown taskname: {taskname}")
 

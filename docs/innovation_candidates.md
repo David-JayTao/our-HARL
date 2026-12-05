@@ -1,0 +1,172 @@
+# 创新方向候选与验证计划
+
+日期：2026-12-06
+前置约束：先完成基础复现；创新实验与论文复现严格分离（不同 exp_id 前缀、
+不同目录、不同对照表）。单种子结果只作为趋势，不声称显著性。
+
+本文件记录**技术问题、可检验假设、最小实验设计与预计成本**，并明确哪些断言
+尚未被证据支持。所有成本按 `docs/hardware_benchmark.md` 的实测模型估算。
+
+---
+
+## 方向 A：Critic 稳定性改进
+
+### A.0 前提核查（已完成一部分）
+
+论文第 5.4 节声称：HAPPO 的 critic loss 曲线“极其崎岖”，且 critic 的不规则
+行为在时间上与评估奖励的大幅下跌重合，暗示因果关系。
+
+我们从论文官方仓库的 TensorBoard 日志中提取了 5 个 HAPPO 任务的
+`critic/value_loss`、`critic/critic_grad_norm`、`agent_0/*` 与评估曲线
+（脚本 `experiments/2026-12-06/scripts/analyze_paper_stability.py`，
+结果在 `experiments/2026-12-06/analysis/paper_stability/`）。
+
+**FACT**：
+- `value_loss` 的 spike ratio（最大一阶差分 / 中位数绝对值）为
+  **21–109×**；`critic_grad_norm` 最大 1.8–7.9，spike ratio 5.9–19.7×。
+- 评估奖励的最大单次跌幅：NoWeapon 三个任务 −81.5/−102/−121；
+  Shoot 两个任务 −705/−803。
+- 但将每个评估节点前 30K 步内的 critic 波动（std / max grad）与评估跌幅做
+  Spearman 相关，**5 个任务的系数在 −0.58 到 +0.38 之间，方向不一致**。
+
+**OBSERVATION**：论文的“critic 不稳定”在单指标意义上成立（loss 与 grad 的
+相对波动很大），但“critic 波动与评估下跌在时间上重合”这一因果性断言，
+用其自身日志的窗口相关分析**没有得到一致支持**。
+
+**LIMITATION**：日志粒度（critic 每 5 次迭代、eval 每 25 次迭代）、窗口宽度、
+以及相关性不等于因果，都会影响结论。需要在本项目的 HAPPO 运行中，用更细的
+日志（每 5 次迭代）与多种滞后窗口重做，并检查具体下跌事件前后的 critic 值。
+
+### A.1 候选干预（按成本从低到高）
+
+| ID | 干预 | 理论动机 | 实现成本 | 验证成本 |
+|---|---|---|---|---|
+| A1 | Critic 梯度裁剪（独立于 actor） | 限制单次 value 更新幅度，降低 loss 尖峰 | 低（VCritic.train 中 clip） | 510K HAPPO ≈ 0.9h |
+| A2 | `critic_epoch` 5 → 3/8 | 减少/增加 critic 对同一批数据的过拟合 | 极低（配置） | 0.9h/组 |
+| A3 | `use_valuenorm` / `huber_delta` 消融 | ValueNorm 与 Huber 目标对异常回报的敏感性 | 极低（配置） | 0.9h/组 |
+| A4 | Critic 学习率 5e-4 → 2.5e-4 / 1e-3 | 降低 value 更新的方差 | 极低（配置） | 0.9h/组 |
+
+**推荐**：先做 A2/A3/A4 的配置级消融（不改代码、完全可复现），再决定是否
+实现 A1。若 A1 有效，需要同时报告它与 actor 梯度裁剪的交互。
+
+### A.2 最小实验设计
+
+- 任务：`2v2/NoWeapon/Selfplay`（论文中 HAPPO 最终 −66.92，最不稳定）
+  与 `2v2/NoWeapon/HierarchySelfplay`（−54.13 → +31.61，波动大）。
+- 算法：HAPPO；种子 1；预算 **510K**（与论文第一个节点对齐；
+  约 0.9–1.0h/组）。
+- 对照：论文配置 HAPPO 510K 的基线值（−13.81 / −54.13），来自我们自己的
+  campaign 曲线（同预算、同评估点），不使用论文数字作差。
+- 指标：510K 评估奖励、最后 5 次评估的标准差、critic loss spike ratio、
+  最大评估回撤。
+- 判定：干预组在 **两个任务** 上均不劣于基线，且至少一个稳定性指标改善
+  ≥20%，才值得进入 1.5M 验证。
+
+预计：3 个配置 × 2 任务 × 0.9h = **5.4h 单 lane**；5 泳道并行约 **1.2h**。
+
+---
+
+## 方向 B：对手策略多样性
+
+### B.0 技术问题
+
+论文的 vsBaseline 任务使用**单一固定规则对手**：NoWeapon 用 `pursue`，
+ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 −96 左右，
+而在 Shoot 上能到 1090。一个重要问题是：策略是否只是过拟合了单一对手？
+固定 baseline 的评估无法回答泛化性。
+
+### B.1 候选方案
+
+- **B1 对手混合（Opponent Mix）**：每个 episode 开始时从
+  `{pursue, maneuver}`（可加 `dodge` 等变体）中随机选择蓝方 baseline；
+  训练分布改变，评估时分别对每种 baseline 各跑固定回合数。
+- **B2 对手池（Opponent Pool）**：保存历史 actor checkpoint，按概率采样作为
+  蓝方策略；实现成本高于 B1，且需要处理 checkpoint 加载与观测兼容。
+- **B3 课程学习**：先固定弱对手，再逐步混合强对手；需要难度度量。
+
+**推荐先做 B1**：实现只需在 vsBaseline task 的 `reset()` 中按 episode 随机
+选择 `baseline_type`，不改观测/动作/奖励；评估协议可保持固定 baseline 分别报告。
+这是“分布外泛化”检验，不需要复杂模块。
+
+### B.2 最小实验设计
+
+- 任务：`2v2/NoWeapon/vsBaseline` 与 `2v2/ShootMissile/HierarchyVsBaseline`。
+- 算法：HAPPO；seed 1；预算 1.5M（与复现一致）。
+- 对照：复现的固定 baseline 结果（同任务、同预算）。
+- 评估：分别在 pursue / maneuver 两种固定 baseline 下各 20 回合，
+  报告两种条件的均值与最差条件。
+- 判定：混合训练在**至少一种**评估 baseline 上不劣，且在另一种上显著更好
+  （例如 ≥20%），才说明泛化收益。
+
+预计：2 任务 × 2.4h = 4.8h 单 lane；若只做 NoWeapon 则 2.4h。
+
+---
+
+## 方向 C：多智能体协作与 Credit Assignment
+
+### C.0 观察
+
+LAG 的 2v2 环境在 `MultipleCombatEnv.step` 中对同队奖励取平均：
+
+```python
+ego_reward = np.mean([rewards[ego_id] for ego_id in self.ego_ids])
+for ego_id in self.ego_ids: rewards[ego_id] = [ego_reward]
+```
+
+因此红方两架飞机共享同一奖励，个体贡献被平均掩盖。HAPPO 的 sequential update
+在理论上考虑了前序 agent 的策略变化，但 critic 仍是联合价值函数，无法直接
+区分“队友的贡献”。
+
+### C.1 可检验假设
+
+- H1：自博弈任务中，两个同队 agent 的 entropy / grad norm / 行为分布会趋同，
+  导致协作冗余（例如两机追同一目标）。
+- H2：将团队奖励替换为“个体态势奖励 + 团队事件奖励”的混合，能提升
+  协作效率或至少不劣化。
+
+### C.2 最小实验
+
+- 先做**离线分析**（零训练成本）：从复现的 HAPPO Selfplay 运行中提取
+  agent0/agent2 的 entropy、policy loss、动作分布，量化同队差异。
+- 若 H1 成立，再实现 C1（奖励分解）在 510K 预算下做 1 组对照。
+  该改动触及奖励函数，必须作为创新实验单独标注，不能混入复现。
+
+预计：离线分析 0.5h；若做训练，510K × 1 任务 ≈ 0.9h。
+
+---
+
+## 方向 D：层次化控制改进
+
+### D.0 事实
+
+层次化任务的高层动作是离散的
+`[delta_altitude ∈ {+0.1,0,-0.1}, delta_heading ∈ {−30°,−15°,0,15°,30°},
+delta_velocity ∈ {+0.05,0,−0.05}]`，低层策略是固定的 `baseline_model.pt`。
+高层动作分辨率低，且低层策略不可微、不可调。
+
+### D.1 候选
+
+- D1：提高高层离散分辨率（如 heading 9 档），动作空间变大，样本效率可能下降。
+- D2：高层输出连续增量 + 低层策略固定；需要改动作空间与网络头。
+- D3：低层策略微调（与高层联合训练）；成本高、稳定性风险大。
+
+**判断**：D1 实现成本低（改 `norm_delta_*` 与 `MultiDiscrete`），但会改变
+动作空间与论文配置，必须作为独立创新；D2/D3 超出本轮时间窗口。
+建议在完成 A/B 之后，若仍有时间，只做 D1 的 510K 对照。
+
+---
+
+## 优先级与时间预算
+
+| 优先级 | 方向 | 理由 | 预计 |
+|---|---|---|---|
+| P0 | A0 前提核查（我们的 runs） | 零训练成本，决定 A 是否值得做 | 0.5h |
+| P1 | A2/A3/A4 配置消融 | 不改代码、可复现、成本低 | 1.2h（5 lane） |
+| P2 | B1 对手混合 | 有明确泛化问题、实现简单 | 2.4–4.8h |
+| P3 | C 离线分析 | 零训练成本，可解释性强 | 0.5h |
+| P4 | D1 高层分辨率 | 改动动作空间，风险较高 | 2.4h |
+
+**纪律**：每个创新实验必须有明确的对照（同任务、同预算、同评估协议），
+并在 `docs/reproduction_results.md` 之外单独记录；不得为了“有创新”而堆叠
+未经验证的模块。专利方向暂不展开：当前没有识别出足够新颖且可实施的技术方案，
+单纯复现/调参/换算法不构成发明。
