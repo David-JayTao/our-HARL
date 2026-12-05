@@ -112,7 +112,7 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 | 训练方式 | checkpoint | 对 pursue | 对 maneuver | 对 straight（held-out） |
 |---|---|---:|---:|---:|
 | 论文 HAPPO（pursue 训练） | 1.5M | -96.68 | -58.00 | -55.79 |
-| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | 补测中 |
+| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | +15.7169 |
 | 固定 pursue（本次） | 1.5M | **+32.5482** | **-75.5939** | **-124.8675** |
 | 混合 pursue+maneuver（本次） | 1.5M | +7.5260 | -48.9470 | **-65.0510** |
 

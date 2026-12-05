@@ -88,7 +88,7 @@ checkpoint 作为对照：
 | 策略 | 训练对手 | 对 pursue | 对 maneuver | 对 straight（held-out） |
 |---|---|---:|---:|---:|
 | 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | **-55.79** |
-| 本次 HAPPO 30K | pursue | -52.00 | +17.95 | 30K 补测中 |
+| 本次 HAPPO 30K（近随机策略） | pursue | -52.00 | +17.95 | +15.72 |
 | 本次 HAPPO 1.5M（固定 pursue） | pursue | **+32.55** | **-75.59** | **-124.87** |
 | 本次 HAPPO 1.5M（混合 pursue+maneuver） | 混合 | +7.53 | -48.95 | **-65.05** |
 
