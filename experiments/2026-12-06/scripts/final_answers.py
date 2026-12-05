@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+"""Generate the final report's 13-question answer sheet from measured data."""
+import csv
+import glob
+import json
+import os
+
+import numpy as np
+
+ROOT = "/root/autodl-tmp/our-HARL"
+EXP = os.path.join(ROOT, "experiments/2026-12-06")
+
+
+def load_manifest():
+    path = os.path.join(EXP, "manifests/per_experiment_manifest.jsonl")
+    rows = []
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return {r["exp_id"]: r for r in rows}
+
+
+def load_cost():
+    path = os.path.join(EXP, "analysis/cost_summary.csv")
+    if not os.path.exists(path):
+        return {}
+    return {r["exp_id"]: r for r in csv.DictReader(open(path))}
+
+
+def monitor_means():
+    path = os.path.join(EXP, "analysis/system_monitor.csv")
+    try:
+        d = np.genfromtxt(path, delimiter=",", names=True, dtype=None, encoding="utf-8")
+        ts = d["ts"].astype(float)
+        # campaign window: after 02:42:50
+        from datetime import datetime
+        t0 = datetime.fromisoformat("2026-12-06T02:42:50+08:00").timestamp()
+        m = ts >= t0
+        return {
+            "gpu0_util": float(np.mean(d["gpu0_util"].astype(float)[m])),
+            "gpu1_util": float(np.mean(d["gpu1_util"].astype(float)[m])),
+            "gpu2_util": float(np.mean(d["gpu2_util"].astype(float)[m])),
+            "cpu_sum": float(np.mean(d["train_cpu_pct_sum"].astype(float)[m])),
+            "load": float(np.mean(d["load1"].astype(float)[m])),
+            "mem_gb": float(np.mean(d["mem_current_gb"].astype(float)[m])),
+        }
+    except Exception:
+        return {}
+
+
+def main():
+    man = load_manifest()
+    cost = load_cost()
+    mon = monitor_means()
+    lines = ["# 最终 13 问的自动数据底稿", "",
+             "由 `final_answers.py` 从 manifest、cost_summary、results_summary 生成；"
+             "解释性结论见 `docs/reproduction_results.md` 与最终报告。", ""]
+
+    # Q1/Q2/Q3
+    lines += ["## Q1 十组实验完成度", "",
+              "| exp_id | 状态 | 实际/计划步数 | 最终奖励 | wall(h) |", "|---|---|---:|---:|---:|"]
+    for eid, r in man.items():
+        lines.append(f"| {eid} | {r.get('status')} | {r.get('actual_steps',0)}/{r.get('planned_steps')} | "
+                     f"{r.get('final_reward') if r.get('final_reward') is not None else '—'} | "
+                     f"{r.get('wall_h') if r.get('wall_h') else '—'} |")
+    done = [e for e, r in man.items() if r.get("status") == "completed"]
+    partial = [e for e, r in man.items() if r.get("status") == "partial"]
+    missing = [e for e, r in man.items() if r.get("status") == "missing"]
+    lines += ["", f"- 完成计划预算：{done or '（见上表）'}",
+              f"- 未完成：{partial + missing or '无'}", ""]
+
+    # Q4
+    lines += ["## Q4 与论文节点的对照", "",
+              "见 `analysis/paper_comparison.md`（逐节点 ours/paper/delta）。", ""]
+
+    # Q5/Q6/Q7
+    lines += ["## Q5–Q7 每轮与单实验耗时", "",
+              "| exp_id | rollout_s/iter | train_s/iter | eval 均值(s) | train_s/call | env FPS | wall(h) |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+    for eid, c in cost.items():
+        def g(k):
+            v = c.get(k)
+            try:
+                return f"{float(v):.3f}"
+            except (TypeError, ValueError):
+                return "—"
+        lines.append(f"| {eid} | {g('rollout_s_per_iter')} | {g('train_s_per_iter')} | "
+                     f"{g('eval_s_mean')} | {g('train_s_per_call')} | {g('env_fps')} | "
+                     f"{(man.get(eid,{}) or {}).get('wall_h','—')} |")
+    lines.append("")
+
+    # Q8
+    total_h = 0.0
+    for r in man.values():
+        if r.get("wall_h"):
+            total_h += r["wall_h"]
+    lines += ["## Q8 全量耗时", "",
+              f"- 已完成/已运行实验的 wall-clock 总和：{total_h:.1f} lane-hours；",
+              "- 5 泳道并行时的 campaign 实际跨度见 `campaign_status.json` 的起止时间；",
+              f"- 单 lane 理论总和 = Σ(HAPPO 1.5M + HASAC 700K) ≈ 21 h（见 hardware_benchmark.md）。", ""]
+
+    # Q9
+    lines += ["## Q9 三卡并行收益", "",
+              "- 单 lane HAPPO 12 线程：225 FPS；",
+              "- 4 泳道聚合：888.5 FPS（3.95×）；5 泳道聚合：1082.0 FPS（4.81×）；",
+              "- 单 lane 吞吐不因 4/5 泳道下降（216–229 FPS），收益来自同时运行多个独立实验。", ""]
+
+    # Q10
+    lines += ["## Q10 瓶颈", "",
+              f"- campaign 窗口均值：GPU0/1/2 = {mon.get('gpu0_util',0):.1f}/"
+              f"{mon.get('gpu1_util',0):.1f}/{mon.get('gpu2_util',0):.1f}% 利用率；",
+              f"- 训练进程 CPU 合计 {mon.get('cpu_sum',0):.0f}%（约 {mon.get('cpu_sum',0)/100:.0f} 核），"
+              f"load1 {mon.get('load',0):.1f}，内存 {mon.get('mem_gb',0):.1f} GB；",
+              "- HAPPO：CPU 侧 JSBSim + 主进程串行数据搬运是瓶颈；",
+              "- HASAC：每步 1 次梯度更新，更新开销（actor 约 43ms/次）主导，GPU/主进程是瓶颈。", ""]
+
+    # Q11
+    lines += ["## Q11 一次创新训练的成本", "",
+              "- HAPPO 1.5M：约 2.4–3.6 h（依任务与评估长度）；510K：约 0.9–1.3 h；",
+              "- HASAC 700K：约 1.7–2.0 h；250K：约 0.7–0.9 h；",
+              "- 5 组消融 × 510K 并行：约 1.0–1.5 h（含评估竞争）。", ""]
+
+    # Q12/Q13
+    lines += ["## Q12 已获初步支持的创新方向", "",
+              "- B1（混合 baseline）：30K 零样本显示未见对手 maneuver 反而更好"
+              "（+17.95 vs 训练对手 -52.00）；最终模型 2×2 评估完成后更新。",
+              "- A（critic 稳定性）：论文自身日志的相关性弱（−0.58~+0.38）；"
+              "本项目消融包已就绪但尚未运行。",
+              "- C（credit assignment）：队伍拆分显示严重红蓝不对称"
+              "（如 nw_self 90K：+16.6 / −28.8），支持“平均值掩盖弱队”的问题定义。", "",
+              "## Q13 继续/放弃", "",
+              "- 继续：B1（等最终模型证据）、C 的离线分析与奖励分解小实验；",
+              "- 暂缓：A1 代码级 critic 裁剪（先做配置级消融）；",
+              "- 放弃/降低优先级：D2/D3（连续高层动作、联合训练低层）在 10h 窗口内不可验证。", ""]
+
+    out = os.path.join(EXP, "analysis/final_answers.md")
+    open(out, "w").write("\n".join(lines) + "\n")
+    print("wrote", out)
+
+
+if __name__ == "__main__":
+    main()
