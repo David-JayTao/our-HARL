@@ -152,6 +152,25 @@ checkpoint 逐位验证（§0），这些差异来自训练轨迹，而不是评
 `nw_vsbase` 的 +31.70 与论文 HASAC 的稳定 ~30 形成有趣对照，
 需要 seed 2 验证是否为可重复现象。
 
+#### 510K 的队伍拆分（FACT，自博弈任务）
+
+利用 `avg=(红+蓝)/2`、`max=较好队` 反推（数值来自本项目 TensorBoard 与论文日志）：
+
+| 任务 | 来源 | avg | 较好队 | 较差队 |
+|---|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 论文 | -54.13 | +31.78 | -140.04 |
+| NoWeapon HierarchySelfplay | 本次 | **-49.46** | **+31.29** | **-130.21** |
+| NoWeapon Selfplay | 论文 | -13.81 | -5.86 | -21.76 |
+| NoWeapon Selfplay | 本次 | +5.16 | +24.90 | -14.59 |
+| Shoot HierarchySelfplay | 论文 | 385.27 | +643.43 | +127.11 |
+| Shoot HierarchySelfplay | 本次 | 661.48 | +1035.24 | +287.71 |
+
+**OBSERVATION**：NoWeapon HierarchySelfplay 在 510K 的**队伍拆分几乎重合**
+（较好队 31.29 vs 31.78；较差队 -130.21 vs -140.04）。这比平均值的接近程度
+更能说明训练动力学被复现：两队的不对称结构一致。NoWeapon Selfplay 与
+Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强一弱 /
+两队均正）与论文一致。
+
 #### 1.02M / 1.5M / HASAC 节点
 
 <!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
