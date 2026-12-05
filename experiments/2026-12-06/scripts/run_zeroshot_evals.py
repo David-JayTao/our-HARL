@@ -33,6 +33,12 @@ CASES = {
         ("pursue", f"{EXP}/configs/zeroshot/eval_happo_sm_hvsbase_vs_pursue.json", 1500000),
         ("dodge", f"{EXP}/configs/zeroshot/eval_happo_sm_hvsbase_vs_dodge.json", 1500000),
     ],
+    # Direction B innovation run: trained against a per-episode mixture of
+    # pursue/maneuver, evaluated on each fixed opponent.
+    "happo_nw_vsbase_mix": [
+        ("pursue", f"{EXP}/configs/paper/happo_nw_vsbase.json", 1500000),
+        ("maneuver", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_maneuver.json", 1500000),
+    ],
 }
 
 

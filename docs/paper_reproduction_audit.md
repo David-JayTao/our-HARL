@@ -167,11 +167,47 @@ eval_avg_rew = np.mean(self.eval_episode_rewards)
 随机性意义上的方差缩减；它只是把同一条轨迹重复采样。**单 seed 的训练结果，
 其评估值没有“回合级”误差棒，只有训练轨迹之间的方差。**
 
+**直接验证（本仓库）**：把同一个 30K checkpoint 分别用 eval env seed=1 与
+seed=2 评估（其余配置不变），两次结果都是
+**-52.0019094618266**，逐位一致。这证明：
+- 评估环境没有随机性，eval seed 不改变回合；
+- 20/40 个评估回合确实是同一条轨迹的重复；
+- 论文 Table 1 的数值是**一条确定性评估轨迹**的结果，不是“多回合平均”的统计量。
+
 **对复现的含义**：
 1. 自博弈任务的 Table 1 数值**不是红队性能**，而是红蓝两队回报的平均；
    解释 HAPPO 在 NoWeapon 自博弈上的负值时必须考虑这一点。
 2. 任何跨任务比较都必须先确认受控 agent 数（4 vs 2）。
 3. 我们的复现必须使用同一 logger 口径（本项目即上游 HARL logger，未改）。
+
+### 4.2 自博弈评估值的“隐藏不对称”（FACT + 推断）
+
+由 `avg = (red + blue)/2` 与 `max = max(red, blue)` 可反推另一队：
+`other = 2·avg − max`。论文 HAPPO 官方日志给出的反推值：
+
+| 任务 | step | 报告 avg | 较好一队 (max) | 反推较差一队 |
+|---|---:|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 510K | -54.13 | +31.78 | **-140.04** |
+| NoWeapon HierarchySelfplay | 1.02M | -37.56 | +31.78 | **-106.90** |
+| NoWeapon HierarchySelfplay | 1.5M | 31.61 | +32.72 | 30.50 |
+| NoWeapon Selfplay | 510K | -13.81 | -5.86 | -21.76 |
+| NoWeapon Selfplay | 1.02M | -41.23 | +8.70 | **-91.17** |
+| NoWeapon Selfplay | 1.5M | -66.92 | +3.87 | **-137.72** |
+| ShootMissile HierarchySelfplay | 510K | 385.27 | +643.43 | +127.11 |
+| ShootMissile HierarchySelfplay | 1.02M | 910.50 | **+1852.17** | **-31.17** |
+| ShootMissile HierarchySelfplay | 1.5M | 782.46 | **+1594.89** | **-29.97** |
+
+**OBSERVATION**：论文 Table 1 的 910.50 / 782.46 等“高分”是
+（强队 + 弱队）/2；其中一队实际上接近 0 或为负。自博弈训练出现
+**队伍间能力严重不对称**，报告的平均值会掩盖这一点。
+
+**LIMITATION/注意**：
+- 我们不知道 max 对应红队还是蓝队，因此反推值只能作为“较好/较差队”的界；
+- 论文 HASAC 的日志只记录 `eval_average_episode_rewards` 与
+  `eval_average_episode_length`，**没有 eval_max**，无法做同样的反推；
+- 该不对称性在解释“HAPPO 是否学会协作”时非常关键：平均值高不等于
+  “两个 agent/两支队伍都强”。这一点直接影响方向 C（credit assignment）
+  与后续评估协议设计（建议同时报告红/蓝队回报）。
 
 ---
 
