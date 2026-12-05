@@ -102,9 +102,37 @@ PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 s
 
 ## 2. 逐任务结果
 
-<!-- AUTO-RESULTS: to be filled by collect_results.py output and manual notes -->
+### 2.0 早期轨迹对照（进行中，30K–90K 步；FACT）
 
-（待填：每个 exp 的实际步数、论文节点值、ours、delta、状态。）
+同一个 seed=1、同一份算法配置、同一个环境实现，但 PyTorch/CUDA 版本与并行归约
+顺序不同，导致训练轨迹在若干次更新后分叉。这不是环境/评估 bug（§0 的
+checkpoint 复算逐位一致），而是跨软件版本的训练不可复现性。
+
+| 任务 | step | 论文 | 本次 |
+|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 30K | -19.16 | -37.08 |
+| NoWeapon HierarchySelfplay | 60K | -120.86 | -2.95 |
+| NoWeapon Selfplay | 30K | -18.46 | -121.75 |
+| NoWeapon Selfplay | 60K | -5.84 | -20.86 |
+| NoWeapon Selfplay | 90K | 6.75 | -6.12 |
+| NoWeapon vsBaseline | 30K | -106.49 | -52.00 |
+| NoWeapon vsBaseline | 60K | -92.80 | -27.32 |
+| NoWeapon vsBaseline | 90K | -106.66 | -88.01 |
+| Shoot HierarchySelfplay | 30K | 27.13 | -6.46 |
+| Shoot HierarchySelfplay | 60K | -15.28 | 114.75 |
+| Shoot HierarchyVsBaseline | 30K | -27.72 | -26.22 |
+| Shoot HierarchyVsBaseline | 60K | 12.58 | 215.50 |
+
+**OBSERVATION**：论文自己的曲线在相邻评估点之间也会摆动数百点
+（如 nw_hself 从 -19 到 -121 到 -161 再回到 -6；sm_hself 从 27 到 -15 到 273），
+因此单点差异不能解释为“复现失败”。最终判断以论文节点（510K/1.02M/1.5M、
+130K/370K/610K）的对照和学习曲线形态为准。
+
+### 2.1 论文节点对照
+
+<!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
+
+（campaign 完成后由 `collect_results.py` 生成逐项对照。）
 
 ---
 
