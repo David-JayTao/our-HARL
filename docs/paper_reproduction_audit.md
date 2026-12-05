@@ -124,10 +124,54 @@
 
 （括号内为 `progress.txt` 原始数值。）
 
-**评估口径（已确认）**：`progress.txt` 每行是
+### 4.1 评估奖励的真实口径（**关键发现**）
+
+`progress.txt` 每行是
 `env_timestep, eval_average_episode_reward[, eval_average_episode_length]`。
 HAPPO 的行只有两列（该分支的 logger 不记录平均回合长度）；HASAC 的行有三列。
-评估奖励是 `eval_episodes`（HAPPO 20 / HASAC 40）个完整回合的**回合总奖励均值**。
+
+进一步追踪 `harl/common/base_logger.py::eval_log` 与
+`harl/common/base_logger.py::eval_thread_done`：
+
+```python
+# per thread, at episode end:
+self.eval_episode_rewards[tid].append(np.sum(self.one_episode_rewards[tid], axis=0))
+# at eval end:
+self.eval_episode_rewards = np.concatenate([...])   # shape: (episodes * n_agents, 1)
+eval_avg_rew = np.mean(self.eval_episode_rewards)
+```
+
+`np.sum(one_episode_rewards, axis=0)` 作用于形状 `(steps, n_agents, 1)` 的逐步奖励，
+结果是**每个 agent 各自的回合总回报**（不是标量回合奖励）。因此：
+
+- `eval_average_episode_reward` = 对所有**回合 × agent** 的回报取均值；
+- 由于 LAG 在 `MultipleCombatEnv.step` 内对同队奖励取平均，
+  自博弈任务的 4 个 agent 得到两组值：红队团队回报、蓝队团队回报；
+- **自博弈任务的评估值 = (红队回报 + 蓝队回报) / 2**，
+  `eval_max_episode_reward` = 两队中较好的那一队；
+- **vsBaseline 任务只有 2 个受控 agent（都是红方）**，
+  评估值 = 红队回报，`eval_max == eval_average`。
+
+证据（论文官方 TensorBoard，HAPPO）：
+
+| 任务 | 受控 agent | 30K avg | 30K max | 关系 |
+|---|---:|---:|---:|---|
+| NoWeapon vsBaseline | 2（红） | -106.49 | -106.49 | 相等 |
+| Shoot HierarchyVsBaseline | 2（红） | -27.72 | -27.72 | 相等 |
+| NoWeapon HierarchySelfplay | 4（红蓝） | -19.17 | +13.83 | avg=(红+蓝)/2 |
+| NoWeapon Selfplay | 4（红蓝） | -18.46 | -16.00 | 不等 |
+
+**另一个事实**：LAG 的 reset 初始条件、规则 baseline、评估策略（确定性 argmax）
+都不含随机性；因此在 vsBaseline 任务中 `eval_max == eval_average` 说明
+20 个评估回合是**同一条确定性轨迹的重复**。`eval_episodes=20/40` 并不提供
+随机性意义上的方差缩减；它只是把同一条轨迹重复采样。**单 seed 的训练结果，
+其评估值没有“回合级”误差棒，只有训练轨迹之间的方差。**
+
+**对复现的含义**：
+1. 自博弈任务的 Table 1 数值**不是红队性能**，而是红蓝两队回报的平均；
+   解释 HAPPO 在 NoWeapon 自博弈上的负值时必须考虑这一点。
+2. 任何跨任务比较都必须先确认受控 agent 数（4 vs 2）。
+3. 我们的复现必须使用同一 logger 口径（本项目即上游 HARL logger，未改）。
 
 ---
 

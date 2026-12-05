@@ -62,8 +62,14 @@ SHA256 见 `manifests/experiments.csv`。启动时通过 HARL `--load_config` �
 | 并行评估环境 | 10 | 20 |
 | 每轮评估回合数 | 20 | 40 |
 | 动作选择 | 确定性（`deterministic=True`） | 确定性（`stochastic=False`） |
-| 指标 | 20 回合**回合总奖励的均值** | 40 回合**回合总奖励的均值** |
+| 指标 | 所有**回合 × agent** 的回合总回报均值 | 同左 |
 | 记录文件 | `progress.txt`（step,reward） | `progress.txt`（step,reward,avg_len） |
+
+**指标口径（重要）**：`eval_log` 对每个 agent 的回合总回报取均值；
+同队奖励在环境内已平均。因此 4-agent 自博弈任务的值 =（红队回报+蓝队回报）/2，
+2-agent vsBaseline 任务的值 = 红队回报。评估策略为确定性 argmax，
+LAG 的 reset 无随机性 → 20/40 个评估回合是同一条轨迹的重复，
+评估值没有回合级误差棒。详见 `docs/paper_reproduction_audit.md` §4.1。
 
 评估环境种子由 HARL `make_eval_env(seed=algo seed)` 生成：
 `seed*50000 + rank*10000`。保持与论文相同的 `n_eval_rollout_threads`

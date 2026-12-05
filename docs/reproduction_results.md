@@ -39,6 +39,39 @@
 仅有 `device.torch_threads`（4→2）与 `logger.log_dir`（路径）不同；
 `algo_args` 其余全部字段与 `env_args` 完全一致。
 
+### 0.1 评估口径的重要发现（FACT）
+
+论文与我们的 logger 对 `eval_average_episode_rewards` 的定义都是
+**“回合 × agent 的回合总回报均值”**（`np.concatenate` 后 `np.mean`），
+不是“回合标量奖励的均值”。由于环境对同队奖励取平均：
+
+- 自博弈 4-agent 任务：评估值 =（红队回报 + 蓝队回报）/2，
+  `eval_max` = 较好一队的回报；
+- vsBaseline 2-agent 任务：只能看到红队，评估值 = 红队回报，
+  且 `eval_max == eval_average`。
+
+论文官方日志证实：2-agent 任务的 avg 与 max 逐点相等；4-agent 任务不等。
+另外，LAG 的 reset 无随机性、策略评估是确定性 argmax，因此
+20/40 个评估回合是**同一条轨迹的重复**，回合间没有方差。
+
+**含义**：Table 1 中自博弈任务的数值不是红队性能；评估误差只能来自训练轨迹
+（种子/硬件/软件），不能靠增加 eval_episodes 降低。详见
+`docs/paper_reproduction_audit.md` §4.1。
+
+### 0.2 零样本对手偏移（方向 B 的初步证据）
+
+把本次训练到 30K 的 `happo_nw_vsbase` checkpoint（红方 2 机）用固定评估协议
+分别对两种规则对手评估：
+
+| 对手 | 评估奖励 |
+|---|---:|
+| pursue（训练对手） | **-52.0019**（与训练期 30K 评估完全一致） |
+| maneuver（未见过的对手） | **+17.9454** |
+
+**OBSERVATION**：在这个早期 checkpoint 上，策略对未见过的 maneuver 反而更好；
+没有“固定 baseline 过拟合”的证据。该结论只适用于 30K 模型，需在 1.5M 模型上重复。
+同时，pursue 评估与训练期评估逐位一致，验证了本项目的评估脚本与训练期评估口径一致。
+
 **LIMITATION（训练轨迹）**：评估路径逐位一致，不等于训练轨迹逐位可复现。
 PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 seed 的训练轨迹
 在若干次更新后分叉；论文只落盘 seed=1，且 30K 步时策略仍接近随机，
@@ -108,3 +141,24 @@ PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 s
 - **OBSERVATION**：跨任务/跨算法的趋势（如 HAPPO vs HASAC 差异）。
 - **HYPOTHESIS**：对原因的解释（如 critic 不稳定导致评估下跌）。
 - **LIMITATION**：单 seed、论文信息缺失、环境替代等。
+
+---
+
+## 7. 十小时任务最终问题清单（收尾时填写）
+
+1. 十组实验分别完成了多少？（见 §2 表与 `analysis/results_summary.csv`）
+2. 哪些实验完整达到论文训练预算？
+3. 哪些没有完成？原因是什么？
+4. 实际训练结果与论文结果相差多少？（`analysis/paper_comparison.md`）
+5. HAPPO 每轮训练需要多少秒？（`analysis/cost_summary.csv` 的
+   `rollout_s_per_iter` / `train_s_per_iter`）
+6. HASAC 每轮训练需要多少秒？（`train_s_per_call`、每次 1000 循环的耗时）
+7. 单次完整实验需要多少小时？（`wall_h` 与推算）
+8. 五种任务、两种算法全部跑完需要多少小时？
+9. 三张 4090D 并行运行能带来多少实际收益？（单 lane 225 FPS vs 5 lane 1082 FPS）
+10. 当前 CPU 是否为主要瓶颈？
+11. 后续算法创新一次完整训练需要多少资源？
+12. 哪些创新方向已经获得初步实验支持？
+13. 哪些值得继续投入，哪些应该放弃？
+
+> 以上每一项的最终答案在 campaign 结束后的版本中给出；本版本在运行中。
