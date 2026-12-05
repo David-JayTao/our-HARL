@@ -14,6 +14,7 @@ STEPS = [
     "analyze_costs.py",
     "eval_team_split.py",
     "make_experiment_manifest.py",
+    "make_paper_validation_manifest.py",
     "final_answers.py",
     "make_figures.py",
     "archive_artifacts.py",

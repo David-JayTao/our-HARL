@@ -27,6 +27,7 @@ CASES = {
     "happo_nw_vsbase": [
         ("pursue(train)", f"{EXP}/configs/paper/happo_nw_vsbase.json", 1500000),
         ("maneuver", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_maneuver.json", 1500000),
+        ("straight(heldout)", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_straight.json", 1500000),
     ],
     "happo_sm_hvsbase": [
         ("maneuver(train)", f"{EXP}/configs/paper/happo_sm_hvsbase.json", 1500000),
@@ -38,6 +39,7 @@ CASES = {
     "happo_nw_vsbase_mix": [
         ("pursue", f"{EXP}/configs/paper/happo_nw_vsbase.json", 1500000),
         ("maneuver", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_maneuver.json", 1500000),
+        ("straight(heldout)", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_straight.json", 1500000),
     ],
 }
 
@@ -54,6 +56,8 @@ def main():
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--only", default=None)
     ap.add_argument("--gpu", default="2")
+    ap.add_argument("--checkpoint-dir", default=None, help="Use this model dir instead of the latest checkpoint")
+    ap.add_argument("--step-label", default="final", help="Recorded checkpoint label, e.g. 30000 or final")
     args = ap.parse_args()
 
     exp_ids = CASES if args.seed == 1 else {k + f"_s{args.seed}": v for k, v in CASES.items()}
@@ -63,10 +67,10 @@ def main():
     rows = []
     for exp_id, cases in exp_ids.items():
         run = latest_run(exp_id)
-        if not run:
+        if not run and not args.checkpoint_dir:
             print("missing run", exp_id)
             continue
-        model_dir = os.path.join(run, "models")
+        model_dir = args.checkpoint_dir or os.path.join(run, "models")
         if not os.path.exists(os.path.join(model_dir, "actor_agent0.pt")):
             print("missing model", exp_id)
             continue
@@ -83,9 +87,13 @@ def main():
             ]
             env = dict(os.environ)
             out = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True)
-            m = re.search(r"Evaluation average episode reward is ([-\d.eE+]+)", out.stdout + out.stderr)
+            m = re.search(
+                r"Evaluation average episode reward is (-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)",
+                out.stdout + out.stderr,
+            )
             val = float(m.group(1)) if m else None
             rows.append({"exp_id": exp_id, "seed": args.seed, "opponent": label,
+                         "checkpoint_step": args.step_label, "checkpoint_dir": model_dir,
                          "eval_reward": val, "rc": out.returncode})
             print(exp_id, label, val, "rc", out.returncode, flush=True)
 
@@ -93,7 +101,7 @@ def main():
     path = os.path.join(EXP, "analysis/zeroshot_summary.csv")
     write_header = not os.path.exists(path)
     with open(path, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["exp_id", "seed", "opponent", "eval_reward", "rc"])
+        w = csv.DictWriter(f, fieldnames=["exp_id", "seed", "opponent", "checkpoint_step", "checkpoint_dir", "eval_reward", "rc"])
         if write_header:
             w.writeheader()
         w.writerows(rows)

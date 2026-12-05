@@ -1,0 +1,238 @@
+[
+  {
+    "name": "happo_nw_hself",
+    "algo": "happo",
+    "task": "NoWeapon/HierarchySelfplay",
+    "paper_run": "seed-00001-2025-06-16-02-57-00",
+    "paper_node": 1500000,
+    "paper_expected": 31.61217567050533,
+    "our_observed": 31.612175670505348,
+    "abs_diff": 1.7763568394002505e-14,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/happo/run_formal/seed-00001-2025-06-16-02-57-00/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 94282,
+        "sha256": "97a0cab172d60e1f37c304a5341bf16492088ecbd8fb8db57dac8471bb2e94d2"
+      },
+      "actor_agent1.pt": {
+        "bytes": 94282,
+        "sha256": "d3f56e76d7ff8a5005438ec1f17744025e3b4b265018055aa6a4a21abcee027a"
+      },
+      "actor_agent2.pt": {
+        "bytes": 94282,
+        "sha256": "5a9fdd1e742b3bcdfc73c230cceeddf8dfa6e93997a05d2066be6158ee383066"
+      },
+      "actor_agent3.pt": {
+        "bytes": 94282,
+        "sha256": "3e41a9fc66c42ea8247c2324d38ff5e26c02c2c0e6db3305b25bc8dba3c044eb"
+      },
+      "critic_agent.pt": {
+        "bytes": 129858,
+        "sha256": "c12a026f199a7243638e9040d86b6d60f6ba73885514332d1f0517ee5aa16a42"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_happo_nw_hself/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/happo/eval_paper_happo_nw_hself/seed-00001-2026-12-06-02-43-18",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_happo_nw_hself/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/happo/eval_paper_happo_nw_hself/seed-00001-2026-12-06-02-43-18/config.json",
+    "note": "4-agent selfplay; final checkpoint saved at 1.5M eval"
+  },
+  {
+    "name": "happo_nw_self",
+    "algo": "happo",
+    "task": "NoWeapon/Selfplay",
+    "paper_run": "seed-00001-2025-06-16-00-37-43",
+    "paper_node": 1500000,
+    "paper_expected": -66.92494571074502,
+    "our_observed": -66.92494571074494,
+    "abs_diff": 8.526512829121202e-14,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/run_formal/seed-00001-2025-06-16-00-37-43/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 168142,
+        "sha256": "182d38f0607307840a1e2702178f548e55a318bec718d021589889f42619e0bd"
+      },
+      "actor_agent1.pt": {
+        "bytes": 168142,
+        "sha256": "65b2522d9daf5ee72b8abbf6615d6e3abd3614167a583affb3e1bdbbc1590fef"
+      },
+      "actor_agent2.pt": {
+        "bytes": 168142,
+        "sha256": "ca9ac8a8a9a15b92bafd82460a69a0c711c8c30eab05d6066f44fc648a86050d"
+      },
+      "actor_agent3.pt": {
+        "bytes": 168142,
+        "sha256": "8e009c75499134294ba1ffc55c1a7ffe415882af71e04db12117124f188bee98"
+      },
+      "critic_agent.pt": {
+        "bytes": 129858,
+        "sha256": "6786636cf90f77181717b5d896871c186501e96c0b41a37e0de8b8d9cbc0487f"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_happo_nw_self/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/eval_paper_happo_nw_self/seed-00001-2026-12-06-04-01-15",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_happo_nw_self/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/eval_paper_happo_nw_self/seed-00001-2026-12-06-04-01-15/config.json",
+    "note": "4-agent non-hierarchical; final checkpoint"
+  },
+  {
+    "name": "happo_nw_vsbase",
+    "algo": "happo",
+    "task": "NoWeapon/vsBaseline",
+    "paper_run": "seed-00001-2025-06-15-22-15-49",
+    "paper_node": 1500000,
+    "paper_expected": -96.68077337291965,
+    "our_observed": -96.68077337291965,
+    "abs_diff": 0.0,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/run_formal/seed-00001-2025-06-15-22-15-49/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 94282,
+        "sha256": "15bf760095d1d014f40e98c409d4ca25760c13f53489d03e47ffbb7190eb3b65"
+      },
+      "actor_agent1.pt": {
+        "bytes": 94282,
+        "sha256": "961563a57c04586490112b718094c700dd9e374dda6d2a1880ae811c24d88986"
+      },
+      "critic_agent.pt": {
+        "bytes": 129858,
+        "sha256": "f6931e2c1a91bdf6a427f6182a9c689503aa461f966006ce0eb57ec7395ee99e"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_happo_nw_vsbase/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/eval_paper_happo_nw_vsbase/seed-00001-2026-12-06-03-34-07",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_happo_nw_vsbase/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/eval_paper_happo_nw_vsbase/seed-00001-2026-12-06-03-34-07/config.json",
+    "note": "2-agent red vs pursue baseline; final checkpoint"
+  },
+  {
+    "name": "happo_sm_hself",
+    "algo": "happo",
+    "task": "ShootMissile/HierarchySelfplay",
+    "paper_run": "seed-00001-2025-06-16-05-50-32",
+    "paper_node": 1500000,
+    "paper_expected": 782.458947775652,
+    "our_observed": 782.458947775652,
+    "abs_diff": 0.0,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/happo/run_formal/seed-00001-2025-06-16-05-50-32/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 99214,
+        "sha256": "0385610ddb0aba49476b5df6a2803bdba52f395f3b6888df71c2fc6e8acbb265"
+      },
+      "actor_agent1.pt": {
+        "bytes": 99214,
+        "sha256": "f0a6aad7da03982096678396322af2b45caaaecdcbb4d375566dd03186fb41bf"
+      },
+      "actor_agent2.pt": {
+        "bytes": 99214,
+        "sha256": "400aedfde346a7c162277ed8943b130763255f991b30f555b71b25b472937fb1"
+      },
+      "actor_agent3.pt": {
+        "bytes": 99214,
+        "sha256": "d28f7daef26fba01e2fcc03c9540965e6b7b81df51b201986a3c1e157e0abfa4"
+      },
+      "critic_agent.pt": {
+        "bytes": 142402,
+        "sha256": "3d5653d9b3dd47fe50e72aa0e70e90e4958ec7a091375431175a9a77f6855ce7"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_happo_sm_hself/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/happo/eval_paper_happo_sm_hself/seed-00001-2026-12-06-04-00-25",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_happo_sm_hself/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/happo/eval_paper_happo_sm_hself/seed-00001-2026-12-06-04-00-25/config.json",
+    "note": "4-agent selfplay with missiles; final checkpoint"
+  },
+  {
+    "name": "happo_sm_hvsbase",
+    "algo": "happo",
+    "task": "ShootMissile/HierarchyVsBaseline",
+    "paper_run": "seed-00001-2025-06-15-17-28-30",
+    "paper_node": 1500000,
+    "paper_expected": 1090.1721866508549,
+    "our_observed": 1090.1721866508674,
+    "abs_diff": 1.2505552149377763e-11,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/happo/run_formal/seed-00001-2025-06-15-17-28-30/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 99214,
+        "sha256": "b1aae6f1cc6d06a3b6774622e8b2ab8bc08b3feeb535b7251921b4e1bbc5dfc5"
+      },
+      "actor_agent1.pt": {
+        "bytes": 99214,
+        "sha256": "f54f8303654429fe772db14c9e72a571c330f72932176aad5f3cab190e4e5d59"
+      },
+      "critic_agent.pt": {
+        "bytes": 142402,
+        "sha256": "12f70d77aec5d5136204739e84a515453800dd92a006c2ef0d16eaaf0043f928"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_happo_sm_hvsbase/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/happo/eval_paper_happo_sm_hvsbase/seed-00001-2026-12-06-03-35-29",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_happo_sm_hvsbase/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/happo/eval_paper_happo_sm_hvsbase/seed-00001-2026-12-06-03-35-29/config.json",
+    "note": "2-agent vs maneuver baseline; final checkpoint"
+  },
+  {
+    "name": "hasac_nw_hself",
+    "algo": "hasac",
+    "task": "NoWeapon/HierarchySelfplay",
+    "paper_run": "seed-00001-2025-06-16-16-13-51",
+    "paper_node": 610000,
+    "paper_expected": 30.1965154985616,
+    "our_observed": 30.1965154985616,
+    "abs_diff": 0.0,
+    "checkpoint_dir": "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/run_formal/seed-00001-2025-06-16-16-13-51/models",
+    "checkpoint_files": {
+      "actor_agent0.pt": {
+        "bytes": 175242,
+        "sha256": "fa7c2324f94a731986e1a7c974b0b8f250c87efdfd8a6652694a45c645f8391f"
+      },
+      "actor_agent1.pt": {
+        "bytes": 175242,
+        "sha256": "ea8d007e941fe21a816c360911c4a607c0016b224d94018b24ad34f36b0397ee"
+      },
+      "actor_agent2.pt": {
+        "bytes": 175242,
+        "sha256": "bea556917d6e0dc8c6280e411e0c7f24ee8884f393a0f5c47f5283de2c24cb12"
+      },
+      "actor_agent3.pt": {
+        "bytes": 175242,
+        "sha256": "886f4b48dead16cc9d251f85d9833bea66a68a69533e76ef514a421f68fa2996"
+      },
+      "critic_agent.pt": {
+        "bytes": 291642,
+        "sha256": "f2efc62a5b352790aef5b91209c20802c9c3c5c946f0c2ce831beb6bb1de6639"
+      },
+      "critic_agent2.pt": {
+        "bytes": 291652,
+        "sha256": "b13183421f6c5472def0d4b79574725a96fff1d88896fc57700d7b4281b77960"
+      },
+      "target_critic_agent.pt": {
+        "bytes": 291712,
+        "sha256": "7790591c1f7fadabc86126c8fed4109d7dc746c6d2f8d768a5647d1414feb439"
+      },
+      "target_critic_agent2.pt": {
+        "bytes": 291722,
+        "sha256": "4e6317200756d87223de4a35e175020bf08d51d46aaab4e3e30129417e485204"
+      },
+      "value_normalizer.pt": {
+        "bytes": 964,
+        "sha256": "114590f3fc56bd19923881d246f086b92fb9140902ce08a9935e5bbce274a42f"
+      }
+    },
+    "eval_run_dir": "experiments/2026-12-06/runs/eval_paper_hasac_nw_hself/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/eval_paper_hasac_nw_hself/seed-00001-2026-12-06-02-45-29",
+    "eval_config": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/eval_paper_hasac_nw_hself/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/eval_paper_hasac_nw_hself/seed-00001-2026-12-06-02-45-29/config.json",
+    "note": "checkpoint saved at the 610K eval (runner saves only inside eval block); our eval log's step label is 700000 from --eval-step, not checkpoint metadata"
+  }
+]

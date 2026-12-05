@@ -8,42 +8,52 @@
 ## 0. 环境保真度验证（先于正式结果）
 
 在启动正式训练后，我们做了一次独立的**环境保真度测试**：加载论文作者在
-`xiaxiaoguang/LightAircraftGame` 中保存的 HAPPO checkpoint，用**本仓库移植的
-环境 + 官方 HARL runner + 论文评估协议（seed=1、20 回合、10 eval 线程、
-确定性动作）**重新评估。
+`xiaxiaoguang/LightAircraftGame` 中保存的 checkpoint，用**本仓库移植的环境 +
+官方 HARL runner + 论文评估协议**重新评估。HAPPO 用 20 回合 / 10 eval 线程，
+HASAC 用 40 回合 / 20 eval 线程（与各自论文 config 一致），动作确定性。
 
-| 算法 / 任务 | 受控 agent | 论文 `progress.txt` | 本次复算 |
-|---|---:|---:|---:|
-| HAPPO NoWeapon HierarchySelfplay | 4（红蓝） | 31.61217567050533 | **31.612175670505348** |
-| HAPPO NoWeapon vsBaseline | 2（红） | -96.68077337291965 | **-96.68077337291965** |
-| HAPPO Shoot HierarchyVsBaseline | 2（红） | 1090.1721866508549 | **1090.1721866508674** |
-| HAPPO Shoot HierarchySelfplay | 4（红蓝） | 782.458947775652 | **782.458947775652** |
-| HAPPO NoWeapon Selfplay（非层次化） | 4（红蓝） | -66.92494571074502 | **-66.92494571074494** |
-| HASAC NoWeapon HierarchySelfplay（610K checkpoint） | 4（红蓝） | 30.1965154985616 | **30.1965154985616** |
+| 算法 / 任务 | 受控 agent | 论文 `progress.txt` | 本次复算 | 绝对差 |
+|---|---:|---:|---:|---:|
+| HAPPO NoWeapon HierarchySelfplay | 4（红蓝） | 31.61217567050533 | 31.612175670505348 | 1.8e-14 |
+| HAPPO NoWeapon vsBaseline | 2（红） | -96.68077337291965 | -96.68077337291965 | 0 |
+| HAPPO Shoot HierarchyVsBaseline | 2（红） | 1090.1721866508549 | 1090.1721866508674 | 1.3e-11 |
+| HAPPO Shoot HierarchySelfplay | 4（红蓝） | 782.458947775652 | 782.458947775652 | 0 |
+| HAPPO NoWeapon Selfplay（非层次化） | 4（红蓝） | -66.92494571074502 | -66.92494571074494 | 8.5e-14 |
+| HASAC NoWeapon HierarchySelfplay（610K checkpoint） | 4（红蓝） | 30.1965154985616 | 30.1965154985616 | 0 |
 
 **FACT**：六条验证覆盖了 2-agent/4-agent、层次化/非层次化、NoWeapon/Shoot、
-HAPPO/HASAC，全部在双精度下一致（最大差 ≈ 1.2e-11）。这证明：
-1. 本仓库的 LAG 环境（4-agent 自博弈、obs 27/share 108、评估种子与回合切分）
+HAPPO/HASAC，**最大绝对差 1.3e-11（约 52 ulp @ 1090，非逐位相同）**。这证明：
+1. 本仓库的 LAG 环境（4-agent 自博弈、obs 27/share 108、评估回合切分）
    与论文官方仓库在数值上等价；
 2. `gym 0.26.2` / `numpy 2.3.2` / `torch 2.8.0` 的环境替代没有改变评估行为；
 3. checkpoint 加载与论文评估口径（均值、回合集合）一致。
 
-该测试只验证环境与评估路径，不是我们的训练结果。脚本：
-`experiments/2026-12-06/scripts/eval_paper_checkpoint.py`。
+**证据清单**：每条验证的 checkpoint 文件 SHA256、论文预期值、实测值、
+评估协议与运行目录见
+`experiments/2026-12-06/analysis/paper_ckpt_validation/MANIFEST.json`
+（由 `make_paper_validation_manifest.py` 生成）。这些验证只验证环境与评估路径，
+不是我们的训练结果。
 
-**HASAC 同类验证**：加载论文作者 NoWeapon HierarchySelfplay 的最终 checkpoint
-（该 checkpoint 保存于 610K 评估点），用相同评估协议复算：
+**checkpoint 节点来源（重要）**：论文 runner 只在 eval 区间内保存模型，
+HASAC NoWeapon HierarchySelfplay 的最后一次保存发生在 610K 评估点；
+我们的评估脚本用 `--eval-step 700000` 作为日志标签，因此该次评估的
+`progress.txt` 第一列是 700000，而不是 checkpoint 的元数据。
+610K 的对应关系由“保存时机 + 与论文 610K 值完全相等”共同确认
+（独立审计指出这是推断而非 checkpoint 元数据）。
 
-| 项 | 论文 `progress.txt`（610K） | 本次复算 |
-|---|---:|---:|
-| HASAC NoWeapon HierarchySelfplay | 30.1965154985616 | **30.1965154985616** |
+**配置核对（限定范围）**：
+- 对本次 HAPPO 训练运行，`config.json` 与论文官方 `config.json` 逐字段比较，
+  算法与 env 参数仅 `device.torch_threads`（4→2）、`logger.log_dir` 不同，
+  另有 `main_args.load_config`/`exp_name` 的簿记差异；
+- HASAC 两个 vsBaseline 任务的预算为 **700K**（论文 2M，已披露为 D1）；
+- 保真度评估的 config 还会改 `train.model_dir` 与 `train.n_rollout_threads=1`
+  （评估专用，不改变评估环境/回合数）。
 
-**FACT**：逐位一致。HAPPO 与 HASAC 两条评估路径（on-policy / off-policy runner、
-4-agent 自博弈、确定性动作、40 回合）均与论文官方仓库数值等价。
-
-**配置核对**：将本次运行的 `config.json` 与论文官方 `config.json` 逐字段比较，
-仅有 `device.torch_threads`（4→2）与 `logger.log_dir`（路径）不同；
-`algo_args` 其余全部字段与 `env_args` 完全一致。
+**确定性范围（避免过度概括）**：`LAGEnv.seed` 是空实现（`lag_env.py` 中
+`def seed(self, seed): pass`），因此 `make_eval_env` 传入的 seed 实际被丢弃；
+评估确定性来自 `MultipleCombatEnv` 的 reset 不使用 `np_random`。
+SingleCombatEnv/SingleControlEnv 确实使用 `np_random`（初始状态 shuffle/采样），
+不在本复现的 2v2 任务范围内。
 
 ### 0.1 评估口径的重要发现（FACT）
 
@@ -53,12 +63,17 @@ HAPPO/HASAC，全部在双精度下一致（最大差 ≈ 1.2e-11）。这证明
 
 - 自博弈 4-agent 任务：评估值 =（红队回报 + 蓝队回报）/2，
   `eval_max` = 较好一队的回报；
-- vsBaseline 2-agent 任务：只能看到红队，评估值 = 红队回报，
+- vsBaseline 任务：只记录 2 架红方受控飞机的回报（蓝方 baseline 飞机仍在仿真，
+  但其回报被 `_pack(data[:num_agents])` 截断），评估值 = 红队回报，
   且 `eval_max == eval_average`。
 
 论文官方日志证实：2-agent 任务的 avg 与 max 逐点相等；4-agent 任务不等。
-另外，LAG 的 reset 无随机性、策略评估是确定性 argmax，因此
-20/40 个评估回合是**同一条轨迹的重复**，回合间没有方差。
+另外，`MultipleCombatEnv`（本复现的 2v2 任务）的 reset **不使用 `np_random`**，
+策略评估是确定性 argmax，因此评估回合是**同一条轨迹的重复**，回合间没有方差。
+（对 4-agent 任务，“回合相同”由代码语义 + avg/max 的精确复现推断；
+没有逐 agent/逐回合的原始日志。`LAGEnv.seed` 是空实现，评估 seed 实际不起作用；
+`eval_seed2_test` 证明的是 seed/config 路径不改变结果，而不是“不同 env seed
+产生了相同轨迹”。）
 
 **含义**：Table 1 中自博弈任务的数值不是红队性能；评估误差只能来自训练轨迹
 （种子/硬件/软件），不能靠增加 eval_episodes 降低。详见
@@ -259,8 +274,11 @@ campaign 完成后与论文日志的同一指标并排报告（`analysis/figures
 
 ### 4.3 论文“critic 不稳定导致评估下跌”的核查
 
-- 论文自身日志的窗口相关分析：5 个任务的 Spearman 系数在 −0.58 到 +0.38，
-  方向不一致（`analysis/paper_stability/summary.json`）。
+- 论文自身日志的窗口相关分析：**critic** 指标与评估跌幅的 Spearman 系数都很弱
+  （有符号跌幅 vs value-loss std：[-0.089, +0.138]；vs critic grad max：
+  [-0.033, +0.136]；|跌幅| vs value-loss std：[-0.447, +0.134]），方向不一致
+  （`analysis/paper_stability/summary.json`）。更大幅度的 [-0.578, +0.377]
+  来自 **actor** grad，不属于 critic 证据。
 - 自博弈评估值是（红+蓝）/2，评估下跌可能只是弱队变化，而非 critic。
 - 结论（HYPOTHESIS）：**“critic 不稳定 → 评估下跌”目前没有被定量证据支持**；
   需要在本项目完整运行上做更细粒度（6K 步）的滞后相关分析后再判断。

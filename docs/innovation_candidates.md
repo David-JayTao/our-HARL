@@ -26,8 +26,13 @@
   **21–109×**；`critic_grad_norm` 最大 1.8–7.9，spike ratio 5.9–19.7×。
 - 评估奖励的最大单次跌幅：NoWeapon 三个任务 −81.5/−102/−121；
   Shoot 两个任务 −705/−803。
-- 但将每个评估节点前 30K 步内的 critic 波动（std / max grad）与评估跌幅做
-  Spearman 相关，**5 个任务的系数在 −0.58 到 +0.38 之间，方向不一致**。
+- 但将每个评估节点前 30K 步内的 critic 波动与评估跌幅做 Spearman 相关，
+  **critic 指标的相关性都很弱且方向不一致**：
+  - 有符号跌幅 vs value-loss std：[-0.089, +0.138]；
+  - 有符号跌幅 vs critic grad max：[-0.033, +0.136]；
+  - |跌幅| vs value-loss std：[-0.447, +0.134]。
+  （另有一组 actor grad 的 |跌幅| 相关性范围 [-0.578, +0.377]，但那是
+  **actor** 指标，不能当作 critic 证据。）
 
 **OBSERVATION**：论文的“critic 不稳定”在单指标意义上成立（loss 与 grad 的
 相对波动很大），但“critic 波动与评估下跌在时间上重合”这一因果性断言，
@@ -110,9 +115,21 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 | 固定 pursue | 1.5M | **+32.5482** | **-75.5939** |
 
 早期 checkpoint 没有明显特化；但训练到 1.5M 后，对训练对手 +32.55、
-对未见对手 -75.59，**固定 baseline 训练确实产生了显著的对手特化**。
-这支持 B1 的问题定义。混合训练模型的固定对手评估（同一 2×2 协议）
-将用于判断 B1 是否改善 worst-case；在其结果出来前，不宣称 B1 有效。
+对未见对手 -75.59。**HYPOTHESIS**：固定 baseline 训练产生了对手特化。
+在下结论前必须排除两个混淆：
+
+1. **对手内在难度不同**：pursue 是主动追踪，maneuver 是固定 180° 航向的
+   规则机动。需要控制实验：同一 checkpoint 在两个对手上的相对变化、
+   论文 checkpoint 对 maneuver 的评估、以及 held-out `straight` 对手。
+   （30K 近随机策略对 maneuver 反而更好，+17.9 vs -52.0，说明 maneuver
+   并非对任意策略都更难；这是弱控制，不是证明。）
+2. **评估是 in-distribution**：B1 的训练池包含 pursue 与 maneuver，
+   在这两个对手上评估只能说明多任务鲁棒性，不是泛化。因此新增
+   held-out `straight` 对手（训练池不含），并要求混合模型在它上面也不劣。
+
+相应控制实验已在进行：论文 vsBaseline checkpoint 对 maneuver、固定/混合
+模型对 held-out straight。混合训练模型的 2×2 + straight 评估完成后，
+再判断 B1 是否改善 worst-case。
 
 ### B.2 最小实验设计
 

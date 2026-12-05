@@ -22,7 +22,13 @@
 | 02:30–02:34 | HAPPO 冒烟 | RC=0；eval、checkpoint、progress 均正常 |
 | 02:33–02:38 | HASAC 冒烟 | 发现小 warmup 触发 buffer IndexError；正式配置不受影响 |
 | 02:35–02:42 | 吞吐基准 | HAPPO 线性扩展至 20 线程；4 泳道 aggregate 888 FPS |
-| 02:4x | 正式 campaign 启动 | 见 `manifests/campaign_status.json` |
+| 02:42:50 | 正式 campaign 启动 | 5 泳道 × 12 worker；HAPPO 五任务 |
+| 02:45–02:50 | 首轮评估 | 同步评估导致 load≈50、单次 eval 15–95 s；随后自然错开 |
+| 02:48:53 | 方向 B 创新实验并行启动 | `happo_nw_vsbase_mix`，利用约 10 核余量 |
+| 02:50 | 零样本对手偏移（30K 模型） | pursue -52.0019（复现训练期值）；maneuver +17.9454 |
+| 02:52 | 评估口径审计 | 确认 avg 为“回合×agent”均值；自博弈表值=(红+蓝)/2；评估回合确定性重复 |
+| 03:0x→05:5x | HAPPO 阶段 | 预计最慢 lane（sm_hself）约 05:55 完成 |
+| 05:5x→07:5x | HASAC 阶段 | 每 lane 接续 700K HASAC |
 
 ## 2. 启动检查清单
 
@@ -56,7 +62,18 @@ cat /sys/fs/cgroup/cpu.stat | grep -E 'usage_usec|nr_throttled'
 | 磁盘不足 | 清理 `runs/_bench*` 与旧 smoke；正式实验目录保留 |
 | 时间不足 | 优先保证 10 组第一种子覆盖；论文节点优先于补充种子 |
 
-## 5. 已知问题
+## 5. 调度决策记录
+
+| 决策 | 依据 |
+|---|---|
+| 5 泳道 ×12 worker，而非 3 泳道 | 实测 5 泳道单 lane 仍 210–229 FPS、聚合 1082 FPS；3 泳道会浪费 CPU |
+| 首轮评估风暴后不重启 campaign | 各 lane 迭代时长/评估时长不同，评估相位会自然错开；重启损失 5+ 分钟且不保证更好 |
+| 不降低 `n_eval_rollout_threads` | 评估线程数影响评估环境的集合，必须保持论文协议 |
+| HASAC vsBaseline 预算 700K | 覆盖 Table 1 的 610K 节点；2M 会在 10h 窗口内挤掉其他实验 |
+| 并行第 6 条创新 lane | 稳态 CPU 约 36/48 核，余量约 10 核；不挤占复现 lane 的关键路径 |
+| 跑 seed2 的时机 | campaign 完成后；优先保证 seed1 十组完整 |
+
+## 6. 已知问题
 
 ### F-PUSH：our-HARL 推送被拒
 

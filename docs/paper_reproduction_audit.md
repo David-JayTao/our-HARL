@@ -166,18 +166,28 @@ eval_avg_rew = np.mean(self.eval_episode_rewards)
 | NoWeapon HierarchySelfplay | 4（红蓝） | -19.17 | +13.83 | avg=(红+蓝)/2 |
 | NoWeapon Selfplay | 4（红蓝） | -18.46 | -16.00 | 不等 |
 
-**另一个事实**：LAG 的 reset 初始条件、规则 baseline、评估策略（确定性 argmax）
-都不含随机性；因此在 vsBaseline 任务中 `eval_max == eval_average` 说明
-20 个评估回合是**同一条确定性轨迹的重复**。`eval_episodes=20/40` 并不提供
-随机性意义上的方差缩减；它只是把同一条轨迹重复采样。**单 seed 的训练结果，
-其评估值没有“回合级”误差棒，只有训练轨迹之间的方差。**
+**另一个事实**：在**本复现的 `MultipleCombatEnv`（2v2）**中，reset 初始条件、
+规则 baseline、评估策略（确定性 argmax）都不含随机性；因此在 vsBaseline 任务中
+`eval_max == eval_average` 说明 20 个评估回合是**同一条确定性轨迹的重复**。
+`eval_episodes=20/40` 并不提供随机性意义上的方差缩减；它只是把同一条轨迹
+重复采样。**单 seed 的训练结果，其评估值没有“回合级”误差棒，只有训练轨迹
+之间的方差。**
+
+**范围限定**：`SingleCombatEnv` 用 `np_random.shuffle` 打乱初始状态，
+`SingleControlEnv` 用 `np_random.uniform` 采样初始朝向/高度/速度；
+“LAG reset 无随机性”只对 `MultipleCombatEnv` 成立，不能外推到其他 scenario。
 
 **直接验证（本仓库）**：把同一个 30K checkpoint 分别用 eval env seed=1 与
 seed=2 评估（其余配置不变），两次结果都是
-**-52.0019094618266**，逐位一致。这证明：
-- 评估环境没有随机性，eval seed 不改变回合；
-- 20/40 个评估回合确实是同一条轨迹的重复；
-- 论文 Table 1 的数值是**一条确定性评估轨迹**的结果，不是“多回合平均”的统计量。
+**-52.0019094618266**。需要注意：`LAGEnv.seed` 是空实现（`pass`），
+`make_eval_env` 传入的 seed 被丢弃，因此该测试证明的是“config/seed 路径
+不改变结果”，确定性本身由 `MultipleCombatEnv` 不使用 `np_random` 保证。
+它支持：
+- 评估环境没有随机性来源；
+- 论文 Table 1 的数值是**一条确定性评估轨迹**的结果，而不是多回合统计量。
+
+对 4-agent 自博弈任务，“回合相同”是由代码语义与 avg/max 的精确复现推断的，
+没有逐 agent/逐回合的原始日志。
 
 **对复现的含义**：
 1. 自博弈任务的 Table 1 数值**不是红队性能**，而是红蓝两队回报的平均；

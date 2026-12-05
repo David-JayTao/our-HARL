@@ -1,0 +1,22 @@
+{
+  "dir": "experiments/2026-12-06/analysis/zeroshot_ckpt/happo_nw_vsbase_at30k",
+  "label": "happo_nw_vsbase @30K (saved at first eval)",
+  "files": {
+    "actor_agent0.pt": {
+      "bytes": 94753,
+      "sha256": "58ff4567f0fe608c0546fde73f6f85e38a18e51871d32e2e7d521cd43a2109b2"
+    },
+    "actor_agent1.pt": {
+      "bytes": 94753,
+      "sha256": "c54ece6c7e287f59d38ef87b3c1bbb86bf2210470053dd454f528357f6f163f1"
+    },
+    "critic_agent.pt": {
+      "bytes": 130265,
+      "sha256": "2e6c674dc6046f713a4a38955b6e25757fe011b65cb181e9a9793666bd4cd912"
+    },
+    "value_normalizer.pt": {
+      "bytes": 1379,
+      "sha256": "6ad064ecf635b45d352c14fc8592cb7f3a50a405bcae15c7420ded8f054b46ba"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+# 失败与修复记录（2026-12-06 campaign）
+
+格式：Failure ID / 实验 / 现象 / 原因 / 修复 / 验证 / 分类。
+
+---
+
+## F-PUSH — our-HARL 推送被 GitHub 拒绝
+
+- **现象**：`git push origin main` 返回
+  `ERROR: Permission to David-JayTao/our-HARL.git denied to deploy key`。
+- **原因**：`/root/.ssh/seu_srtp_deploy` 是仅授权 SEU-SRTP 仓库的 deploy key，
+  没有 our-HARL 的写权限。
+- **修复**：无法在会话内修复（需要用户提供 our-HARL 可写的 PAT 或新的
+  deploy key / SSH key）。所有工作在本地完整提交，未 force push。
+- **验证**：`git log` 完整；`git status` 干净（除运行产物）。
+- **分类**：权限/环境。
+
+## F-EVAL-1 — 首次 HASAC checkpoint 评估缺少 prep_rollout
+
+- **实验**：`eval_paper_hasac_nw_hself` 的第一次尝试
+  （失败目录：`.../seed-00001-2026-12-06-02-45-12/`，progress 为空）。
+- **现象**：构造 OffPolicyHARunner 后调用 `runner.prep_rollout()` 抛
+  `AttributeError: 'OffPolicyHARunner' object has no attribute 'prep_rollout'`。
+- **原因**：`prep_rollout` 只存在于 on-policy runner；off-policy actor
+  通过 `turn_on_grad/turn_off_grad` 管理，评估前不需要调用。
+- **修复**：`eval_paper_checkpoint.py` 中把 `runner.prep_rollout()` 移入
+  `algo == "happo"` 分支；HASAC 直接 `runner.eval(step)`。
+- **验证**：成功复算 30.1965154985616，与论文 610K 值一致。
+  （失败的目录仍在 `runs/eval_paper_hasac_nw_hself/.../seed-00001-2026-12-06-02-45-12/`，
+  progress 为空；成功的是之后的 seed-…-02-45-29。）
+- **分类**：工程/接口误用。
+
+## F-EVAL-2 — 零样本结果解析把句点当作数字
+
+- **实验**：`run_zeroshot_evals.py` 首次运行。
+- **现象**：`ValueError: could not convert string to float: '32.548245084502696.'`
+- **原因**：正则 `([-\d.eE+]+)` 把输出句末的句点也吞进数值。
+- **修复**：改为 `(-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)`。
+- **验证**：pursue 32.548245084502696 / maneuver -75.59392770758683 正常写入 CSV。
+- **分类**：工程/解析。
+
+## F-BUF — HASAC 小 warmup 时 replay buffer 越界
+
+- **实验**：HASAC 冒烟（warmup=200 < batch_size=1000）。
+- **现象**：`OffPolicyBufferEP.sample()` 抛
+  `IndexError: boolean index did not match indexed array ... size 300 vs 1000`。
+- **原因**：buffer 在 `cur_size < batch_size` 时未做保护。
+- **修复**：不修改上游代码；正式配置 warmup=10,000 > batch=1,000，不触发；
+  基准脚本将 warmup 固定为 4,000。
+- **验证**：正式 HASAC 运行正常完成 warmup 与更新。
+- **分类**：上游代码鲁棒性限制。
+
+## F-SYNC-EVAL — 首轮评估同步造成拥堵
+
+- **实验**：campaign 首轮评估（5 lane 同时到达 25 次迭代）。
+- **现象**：单次评估从约 26 s 拉长到 15–95 s，load 接近 50。
+- **原因**：5 条 lane 同时启动、迭代时长接近，评估窗口重叠；
+  评估环境 workers 与训练 workers 争抢 CPU。
+- **修复**：不重启 campaign；各 lane 的迭代/评估时长不同，评估相位自然错开；
+  监控显示后续评估均值回落到 20–80 s。
+- **验证**：`analysis/cost_summary.csv` 的 eval 均值与 `status_history.log`。
+- **分类**：调度/资源竞争。
