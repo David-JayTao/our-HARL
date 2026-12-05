@@ -18,9 +18,10 @@
 | HAPPO NoWeapon vsBaseline | 2（红） | -96.68077337291965 | **-96.68077337291965** |
 | HAPPO Shoot HierarchyVsBaseline | 2（红） | 1090.1721866508549 | **1090.1721866508674** |
 | HAPPO Shoot HierarchySelfplay | 4（红蓝） | 782.458947775652 | **782.458947775652** |
+| HAPPO NoWeapon Selfplay（非层次化） | 4（红蓝） | -66.92494571074502 | **-66.92494571074494** |
 | HASAC NoWeapon HierarchySelfplay（610K checkpoint） | 4（红蓝） | 30.1965154985616 | **30.1965154985616** |
 
-**FACT**：五条验证覆盖了 2-agent/4-agent、NoWeapon/Shoot、
+**FACT**：六条验证覆盖了 2-agent/4-agent、层次化/非层次化、NoWeapon/Shoot、
 HAPPO/HASAC，全部在双精度下一致（最大差 ≈ 1.2e-11）。这证明：
 1. 本仓库的 LAG 环境（4-agent 自博弈、obs 27/share 108、评估种子与回合切分）
    与论文官方仓库在数值上等价；
