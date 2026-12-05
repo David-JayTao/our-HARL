@@ -262,7 +262,21 @@ campaign 完成后与论文日志的同一指标并排报告（`analysis/figures
 
 ---
 
-## 5. DEVIATIONS（与论文官方配置的差异）
+## 5. 论文定性结论的复现检验（进行中）
+
+| # | 论文结论 | 本次证据（seed=1） | 判定 |
+|---|---|---|---|
+| C1 | NoWeapon 上 HASAC 全面优于 HAPPO | HAPPO 本次在 NoWeapon 上明显强于论文（vsBaseline +32.5 vs -96.7；Selfplay -28.1 vs -66.9）；需与本次 HASAC 同点比较 | 待 HASAC |
+| C2 | HAPPO 在 NoWeapon SelfPlay 出现性能崩溃 | 本次 HAPPO Selfplay 在 510K 为正（+5.2），最终 -28.1，弱于论文的 -66.9；有波动但非同样形态的崩溃 | 未复现（单 seed） |
+| C3 | HAPPO 在 ShootMissile 上更强、可达 1090+ | 本次 HAPPO Shoot vsBaseline 在 1.02M 已达 +1266.8（论文同点 25.1、1.5M 才 1090）；Hself 同点也更高 | 方向一致，幅度/时间不同 |
+| C4 | HAPPO 训练不稳定、评估强烈波动 | 本次与论文的 sd(Δeval) 同量级（NoWeapon 25–53，Shoot 199–346） | 一致 |
+| C5 | Critic 不稳定与评估下跌时间重合 | 论文自身日志的相关性弱且方向不一致；自博弈评估值是红蓝平均 | 不成立/需重做（HYPOTHESIS） |
+
+**LIMITATION**：C1–C3 都建立在单 seed 上；论文同样只有 seed=1。
+本次与论文的差异足以说明：**在该代码 + 不同软件栈下，单 seed 的算法排序
+不可外推**。这本身就是复现工作的重要结论，而不是“谁对谁错”。
+
+## 6. DEVIATIONS（与论文官方配置的差异）
 
 | ID | 差异 | 原因 | 影响 |
 |---|---|---|---|
@@ -275,7 +289,7 @@ campaign 完成后与论文日志的同一指标并排报告（`analysis/figures
 
 ---
 
-## 6. 证据分级速记
+## 7. 证据分级速记
 
 - **FACT**：文件/日志直接可查（步数、评估值、耗时、checkpoint 复算）。
 - **OBSERVATION**：跨任务/跨算法的趋势（如 HAPPO vs HASAC 差异）。
@@ -284,7 +298,7 @@ campaign 完成后与论文日志的同一指标并排报告（`analysis/figures
 
 ---
 
-## 7. 十小时任务最终问题清单（收尾时填写）
+## 8. 十小时任务最终问题清单（收尾时填写）
 
 1. 十组实验分别完成了多少？（见 §2 表与 `analysis/results_summary.csv`）
 2. 哪些实验完整达到论文训练预算？
