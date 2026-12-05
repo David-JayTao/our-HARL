@@ -414,3 +414,8 @@ Sessionx.vim
 tags
 # Persistent undo
 [._]*.un~
+
+# ==== LAG paper reproduction (2026-12-06) ====
+# Full run directories contain checkpoints/logs; only selected small artifacts
+# are archived into git by the campaign scripts.
+experiments/*/runs/

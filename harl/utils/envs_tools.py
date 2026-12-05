@@ -55,6 +55,10 @@ def make_train_env(env_name, seed, n_threads, env_args):
 
     def get_env_fn(rank):
         def init_env():
+            # Each environment worker runs one JSBSim instance; the built-in
+            # low-level policy is a tiny MLP/RNN, so extra intra-op threads only
+            # cause contention when many rollout workers run in parallel.
+            torch.set_num_threads(1)
             if env_name == "smac":
                 from harl.envs.smac.StarCraft2_Env import StarCraft2Env
 
@@ -114,6 +118,10 @@ def make_eval_env(env_name, seed, n_threads, env_args):
 
     def get_env_fn(rank):
         def init_env():
+            # Each environment worker runs one JSBSim instance; the built-in
+            # low-level policy is a tiny MLP/RNN, so extra intra-op threads only
+            # cause contention when many rollout workers run in parallel.
+            torch.set_num_threads(1)
             if env_name == "smac":
                 from harl.envs.smac.StarCraft2_Env import StarCraft2Env
 

@@ -20,6 +20,7 @@ from harl.utils.envs_tools import (
 )
 from harl.utils.models_tools import init_device
 from harl.utils.configs_tools import init_dir, save_config
+from harl.utils.profiler import Profiler
 from harl.envs import LOGGER_REGISTRY
 
 
@@ -59,6 +60,14 @@ class OnPolicyBaseRunner:
         # set the title of the process
         setproctitle.setproctitle(
             str(args["algo"]) + "-" + str(args["env"]) + "-" + str(args["exp_name"])
+        )
+        self.profiler = Profiler()
+        self.profiler.record(
+            "runner_init",
+            algo=args["algo"],
+            env=args["env"],
+            exp_name=args["exp_name"],
+            run_dir=getattr(self, "run_dir", None),
         )
 
         # set the config of env
@@ -174,7 +183,9 @@ class OnPolicyBaseRunner:
             self.render()
             return
         print("start running")
+        _t_warmup = time.perf_counter()
         self.warmup()
+        self.profiler.record("ppo_warmup", seconds=time.perf_counter() - _t_warmup)
 
         episodes = (
             int(self.algo_args["train"]["num_env_steps"])
@@ -185,6 +196,7 @@ class OnPolicyBaseRunner:
         self.logger.init(episodes)  # logger callback at the beginning of training
 
         for episode in range(1, episodes + 1):
+            self._current_episode = episode
             if self.algo_args["train"][
                 "use_linear_lr_decay"
             ]:  # linear decay of learning rate
@@ -200,6 +212,7 @@ class OnPolicyBaseRunner:
             )  # logger callback at the beginning of each episode
 
             self.prep_rollout()  # change to eval mode
+            _t_rollout = time.perf_counter()
             for step in range(self.algo_args["train"]["episode_length"]):
                 # Sample actions from actors and values from critics
                 (
@@ -241,12 +254,17 @@ class OnPolicyBaseRunner:
                 self.logger.per_step(data)  # logger callback at each step
 
                 self.insert(data)  # insert data into buffer
+            _rollout_s = time.perf_counter() - _t_rollout
 
             # compute return and update network
+            _t_compute = time.perf_counter()
             self.compute()
+            _compute_s = time.perf_counter() - _t_compute
             self.prep_training()  # change to train mode
 
+            _t_train = time.perf_counter()
             actor_train_infos, critic_train_info = self.train()
+            _train_s = time.perf_counter() - _t_train
 
             # log information
             if episode % self.algo_args["train"]["log_interval"] == 0:
@@ -258,11 +276,30 @@ class OnPolicyBaseRunner:
                 )
 
             # eval
+            _eval_s = 0.0
+            _save_s = 0.0
             if episode % self.algo_args["train"]["eval_interval"] == 0:
                 if self.algo_args["eval"]["use_eval"]:
                     self.prep_rollout()
+                    _t_eval = time.perf_counter()
                     self.eval()
+                    _eval_s = time.perf_counter() - _t_eval
+                _t_save = time.perf_counter()
                 self.save()
+                _save_s = time.perf_counter() - _t_save
+
+            self.profiler.record(
+                "ppo_iteration",
+                episode=episode,
+                total_num_steps=episode
+                * self.algo_args["train"]["episode_length"]
+                * self.algo_args["train"]["n_rollout_threads"],
+                rollout_s=_rollout_s,
+                compute_s=_compute_s,
+                train_s=_train_s,
+                eval_s=_eval_s,
+                save_s=_save_s,
+            )
 
             self.after_update()
 
@@ -773,3 +810,4 @@ class OnPolicyBaseRunner:
             self.writter.export_scalars_to_json(str(self.log_dir + "/summary.json"))
             self.writter.close()
             self.logger.close()
+        self.profiler.close()

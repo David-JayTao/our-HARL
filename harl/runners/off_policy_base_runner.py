@@ -16,6 +16,7 @@ from harl.utils.envs_tools import (
 )
 from harl.utils.models_tools import init_device
 from harl.utils.configs_tools import init_dir, save_config, get_task_name
+from harl.utils.profiler import Profiler
 from harl.algorithms.actors import ALGO_REGISTRY
 from harl.algorithms.critics import CRITIC_REGISTRY
 from harl.common.buffers.off_policy_buffer_ep import OffPolicyBufferEP
@@ -63,6 +64,16 @@ class OffPolicyBaseRunner:
             )
         setproctitle.setproctitle(
             str(args["algo"]) + "-" + str(args["env"]) + "-" + str(args["exp_name"])
+        )
+        self.profiler = Profiler()
+        self._prof_critic_s = 0.0
+        self._prof_actor_s = 0.0
+        self.profiler.record(
+            "runner_init",
+            algo=args["algo"],
+            env=args["env"],
+            exp_name=args["exp_name"],
+            run_dir=getattr(self, "run_dir", None),
         )
 
         # env
@@ -217,7 +228,13 @@ class OffPolicyBaseRunner:
         self.done_episodes_rewards = []
         # warmup
         print("start warmup")
+        _t_warmup = time.perf_counter()
         obs, share_obs, available_actions = self.warmup()
+        self.profiler.record(
+            "op_warmup",
+            seconds=time.perf_counter() - _t_warmup,
+            warmup_steps=self.algo_args["train"]["warmup_steps"],
+        )
         print("finish warmup, start training")
         # train and eval
         steps = (
@@ -228,10 +245,14 @@ class OffPolicyBaseRunner:
             self.algo_args["train"]["update_per_train"]
             * self.algo_args["train"]["train_interval"]
         )
+        _prof = {"action_s": 0.0, "env_s": 0.0, "insert_s": 0.0, "train_s": 0.0, "train_calls": 0}
         for step in range(1, steps + 1):
+            _t_action = time.perf_counter()
             actions = self.get_actions(
                 obs, available_actions=available_actions, add_random=True
             )
+            _prof["action_s"] += time.perf_counter() - _t_action
+            _t_env = time.perf_counter()
             (
                 new_obs,
                 new_share_obs,
@@ -242,6 +263,7 @@ class OffPolicyBaseRunner:
             ) = self.envs.step(
                 actions
             )  # rewards: (n_threads, n_agents, 1); dones: (n_threads, n_agents)
+            _prof["env_s"] += time.perf_counter() - _t_env
             # available_actions: (n_threads, ) of None or (n_threads, n_agents, action_number)
             next_obs = new_obs.copy()
             next_share_obs = new_share_obs.copy()
@@ -262,7 +284,9 @@ class OffPolicyBaseRunner:
                 if len(np.array(available_actions).shape) == 3
                 else None,
             )
+            _t_insert = time.perf_counter()
             self.insert(data)
+            _prof["insert_s"] += time.perf_counter() - _t_insert
             obs = new_obs
             share_obs = new_share_obs
             available_actions = new_available_actions
@@ -274,18 +298,24 @@ class OffPolicyBaseRunner:
                         for agent_id in range(self.num_agents):
                             self.actor[agent_id].lr_decay(step, steps)
                     self.critic.lr_decay(step, steps)
+                _t_train = time.perf_counter()
                 for _ in range(update_num):
                     self.train()
+                    _prof["train_calls"] += 1
+                _prof["train_s"] += time.perf_counter() - _t_train
             if step % self.algo_args["train"]["eval_interval"] == 0:
                 cur_step = (
                     self.algo_args["train"]["warmup_steps"]
                     + step * self.algo_args["train"]["n_rollout_threads"]
                 )
+                _eval_s = 0.0
                 if self.algo_args["eval"]["use_eval"]:
                     print(
                         f"Env {self.args['env']} Task {self.task_name} Algo {self.args['algo']} Exp {self.args['exp_name']} Evaluation at step {cur_step} / {self.algo_args['train']['num_env_steps']}:"
                     )
+                    _t_eval = time.perf_counter()
                     self.eval(cur_step)
+                    _eval_s = time.perf_counter() - _t_eval
                 else:
                     print(
                         f"Env {self.args['env']} Task {self.task_name} Algo {self.args['algo']} Exp {self.args['exp_name']} Step {cur_step} / {self.algo_args['train']['num_env_steps']}, average step reward in buffer: {self.buffer.get_mean_rewards()}.\n"
@@ -302,7 +332,32 @@ class OffPolicyBaseRunner:
                         )
                         self.log_file.flush()
                         self.done_episodes_rewards = []
+                _t_save = time.perf_counter()
                 self.save()
+                _save_s = time.perf_counter() - _t_save
+                self.profiler.record(
+                    "op_interval",
+                    step=step,
+                    env_steps=cur_step,
+                    action_s=_prof["action_s"],
+                    env_s=_prof["env_s"],
+                    insert_s=_prof["insert_s"],
+                    train_s=_prof["train_s"],
+                    train_calls=_prof["train_calls"],
+                    critic_s=self._prof_critic_s,
+                    actor_s=self._prof_actor_s,
+                    eval_s=_eval_s,
+                    save_s=_save_s,
+                )
+                self._prof_critic_s = 0.0
+                self._prof_actor_s = 0.0
+                _prof = {
+                    "action_s": 0.0,
+                    "env_s": 0.0,
+                    "insert_s": 0.0,
+                    "train_s": 0.0,
+                    "train_calls": 0,
+                }
 
     def warmup(self):
         """Warmup the replay buffer with random actions"""
@@ -528,7 +583,7 @@ class OffPolicyBaseRunner:
             eval_score_cnt = 0
         episode_lens = []
         one_episode_len = np.zeros(
-            self.algo_args["eval"]["n_eval_rollout_threads"], dtype=np.int
+            self.algo_args["eval"]["n_eval_rollout_threads"], dtype=np.int32
         )
 
         eval_obs, eval_share_obs, eval_available_actions = self.eval_envs.reset()
@@ -744,3 +799,4 @@ class OffPolicyBaseRunner:
             self.writter.export_scalars_to_json(str(self.log_dir + "/summary.json"))
             self.writter.close()
             self.log_file.close()
+        self.profiler.close()

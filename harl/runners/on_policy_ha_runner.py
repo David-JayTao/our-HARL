@@ -1,4 +1,6 @@
 """Runner for on-policy HARL algorithms."""
+import time
+
 import numpy as np
 import torch
 from harl.utils.trans_tools import _t2n
@@ -22,6 +24,7 @@ class OnPolicyHARunner(OnPolicyBaseRunner):
             dtype=np.float32,
         )
 
+        _t_adv = time.perf_counter()
         # compute advantages
         if self.value_normalizer is not None:
             advantages = self.critic_buffer.returns[
@@ -44,11 +47,18 @@ class OnPolicyHARunner(OnPolicyBaseRunner):
             std_advantages = np.nanstd(advantages_copy)
             advantages = (advantages - mean_advantages) / (std_advantages + 1e-5)
 
+        self.profiler.record(
+            "ppo_advantages",
+            episode=getattr(self, "_current_episode", -1),
+            seconds=time.perf_counter() - _t_adv,
+        )
+
         if self.fixed_order:
             agent_order = list(range(self.num_agents))
         else:
             agent_order = list(torch.randperm(self.num_agents).numpy())
         for agent_id in agent_order:
+            _t_agent = time.perf_counter()
             self.actor_buffer[agent_id].update_factor(
                 factor
             )  # current actor save factor
@@ -123,8 +133,20 @@ class OnPolicyHARunner(OnPolicyBaseRunner):
                 )
             )
             actor_train_infos.append(actor_train_info)
+            self.profiler.record(
+                "ppo_actor_update",
+                episode=getattr(self, "_current_episode", -1),
+                agent=int(agent_id),
+                seconds=time.perf_counter() - _t_agent,
+            )
 
         # update critic
+        _t_critic = time.perf_counter()
         critic_train_info = self.critic.train(self.critic_buffer, self.value_normalizer)
+        self.profiler.record(
+            "ppo_critic_update",
+            episode=getattr(self, "_current_episode", -1),
+            seconds=time.perf_counter() - _t_critic,
+        )
 
         return actor_train_infos, critic_train_info

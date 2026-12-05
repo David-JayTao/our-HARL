@@ -11,7 +11,6 @@ from ..termination_conditions import ExtremeState, LowAltitude, Overload, Timeou
 from ..utils.utils import get_AO_TA_R, LLA2NEU, get_root_dir
 from ..model.baseline_actor import BaselineActor
 
-
 class MultipleCombatTask(SingleCombatTask):
     def __init__(self, config):
         super().__init__(config)
@@ -32,8 +31,7 @@ class MultipleCombatTask(SingleCombatTask):
 
     @property
     def num_agents(self) -> int:
-        # return 4 if not self.use_baseline else 2
-        return 2
+        return 4
 
     def load_variables(self):
         self.state_var = [
@@ -70,9 +68,9 @@ class MultipleCombatTask(SingleCombatTask):
         ]
 
     def load_observation_space(self):
-        self.obs_length = 9 + (self.num_agents - 1 + 2) * 6  # modified
+        self.obs_length = 9 + (self.num_agents - 1) * 6
         self.observation_space = spaces.Box(low=-10, high=10., shape=(self.obs_length,))
-        self.share_observation_space = spaces.Box(low=-10, high=10., shape=((self.num_agents + 2) * self.obs_length,))
+        self.share_observation_space = spaces.Box(low=-10, high=10., shape=(self.num_agents * self.obs_length,))
 
     def load_action_space(self):
         # aileron, elevator, rudder, throttle
@@ -113,16 +111,12 @@ class MultipleCombatTask(SingleCombatTask):
     def normalize_action(self, env, agent_id, action):
         """Convert discrete action index into continuous value.
         """
-        if self.use_baseline and agent_id in env.enm_ids:
-            action = self.baseline_agent.get_action(env.agents[agent_id])
-            return action
-        else:
-            norm_act = np.zeros(4)
-            norm_act[0] = action[0] * 2. / (self.action_space.nvec[0] - 1.) - 1.
-            norm_act[1] = action[1] * 2. / (self.action_space.nvec[1] - 1.) - 1.
-            norm_act[2] = action[2] * 2. / (self.action_space.nvec[2] - 1.) - 1.
-            norm_act[3] = action[3] * 0.5 / (self.action_space.nvec[3] - 1.) + 0.4
-            return norm_act
+        norm_act = np.zeros(4)
+        norm_act[0] = action[0] * 2. / (self.action_space.nvec[0] - 1.) - 1.
+        norm_act[1] = action[1] * 2. / (self.action_space.nvec[1] - 1.) - 1.
+        norm_act[2] = action[2] * 2. / (self.action_space.nvec[2] - 1.) - 1.
+        norm_act[3] = action[3] * 0.5 / (self.action_space.nvec[3] - 1.) + 0.4
+        return norm_act
 
     def get_reward(self, env, agent_id, info: dict = ...) -> Tuple[float, dict]:
         if env.agents[agent_id].is_alive:
@@ -131,8 +125,10 @@ class MultipleCombatTask(SingleCombatTask):
             return 0.0, info
 
 
+
+
 class HierarchicalMultipleCombatTask(MultipleCombatTask):
-    
+
     def __init__(self, config: str):
         super().__init__(config)
         self.lowlevel_policy = BaselineActor()
@@ -178,6 +174,7 @@ class HierarchicalMultipleCombatTask(MultipleCombatTask):
 
 
 
+
 class HierarchicalMultipleCombatShootTask(HierarchicalMultipleCombatTask):
     def __init__(self, config: str):
         super().__init__(config)
@@ -190,12 +187,12 @@ class HierarchicalMultipleCombatShootTask(HierarchicalMultipleCombatTask):
             AltitudeReward(self.config),
             EventDrivenReward(self.config)
         ]
-    
+
     def load_observation_space(self):
-        self.obs_length = 9 + self.num_agents * 6
+        self.obs_length = 9 + self.num_agents  * 6
         self.observation_space = spaces.Box(low=-10, high=10., shape=(self.obs_length,))
         self.share_observation_space = spaces.Box(low=-10, high=10., shape=(self.num_agents * self.obs_length,))
-    
+
     def load_action_space(self):
         self.action_space = spaces.MultiDiscrete([3, 5, 3, 2])
 

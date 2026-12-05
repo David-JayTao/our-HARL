@@ -1,4 +1,6 @@
 """Runner for off-policy HARL algorithms."""
+import time
+
 import torch
 import numpy as np
 import torch.nn.functional as F
@@ -27,6 +29,7 @@ class OffPolicyHARunner(OffPolicyBaseRunner):
             sp_gamma,  # EP: (batch_size, 1), FP: (n_agents * batch_size, 1)
         ) = data
         # train critic
+        _t_critic = time.perf_counter()
         self.critic.turn_on_grad()
         if self.args["algo"] == "hasac":
             next_actions = []
@@ -72,7 +75,9 @@ class OffPolicyHARunner(OffPolicyBaseRunner):
                 sp_gamma,
             )
         self.critic.turn_off_grad()
+        self._prof_critic_s += time.perf_counter() - _t_critic
         sp_valid_transition = torch.tensor(sp_valid_transition, device=self.device)
+        _t_actor = time.perf_counter()
         if self.total_it % self.policy_freq == 0:
             # train actors
             if self.args["algo"] == "hasac":
@@ -237,3 +242,4 @@ class OffPolicyHARunner(OffPolicyBaseRunner):
                 for agent_id in range(self.num_agents):
                     self.actor[agent_id].soft_update()
             self.critic.soft_update()
+        self._prof_actor_s += time.perf_counter() - _t_actor
