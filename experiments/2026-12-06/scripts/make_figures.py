@@ -183,6 +183,49 @@ def fig_cost_breakdown():
     print("saved", path)
 
 
+def fig_stability():
+    """Paper vs ours: critic loss, critic grad norm, evaluation reward."""
+    ps_dir = os.path.join(EXP, "analysis/paper_stability")
+    os_dir = os.path.join(EXP, "analysis/our_stability")
+    slugs = [s for s in TASK_SLUG.values()]
+    fig, axes = plt.subplots(3, len(slugs), figsize=(4 * len(slugs), 9), sharex="row")
+    for j, slug in enumerate(slugs):
+        pp = os.path.join(ps_dir, f"{slug}.npz")
+        op = os.path.join(os_dir, f"{slug}_critic.npz")
+        oe = os.path.join(os_dir, f"{slug}_eval.npz")
+        if not os.path.exists(pp):
+            continue
+        p = np.load(pp)
+        if len(p["value_loss"]):
+            axes[0, j].plot(p["value_loss_steps"], p["value_loss"], color="0.6", lw=0.9)
+        if len(p["critic_grad"]):
+            axes[1, j].plot(p["critic_grad_steps"], p["critic_grad"], color="0.6", lw=0.9)
+        axes[2, j].plot(p["eval_steps"], p["eval_rewards"], "--", color="0.6", lw=1.0)
+        if os.path.exists(op):
+            o = np.load(op)
+            if len(o["value_loss"]):
+                axes[0, j].plot(o["value_loss_steps"], o["value_loss"], color="#1f77b4", lw=0.9)
+            if len(o["critic_grad"]):
+                axes[1, j].plot(o["critic_grad_steps"], o["critic_grad"], color="#1f77b4", lw=0.9)
+        if os.path.exists(oe):
+            oe = np.load(oe)
+            axes[2, j].plot(oe["steps"], oe["rewards"], "-", color="#1f77b4", lw=1.2)
+        axes[0, j].set_title(TASK_LABEL[slug], fontsize=9)
+        axes[2, j].set_xlabel("env steps")
+        axes[2, j].ticklabel_format(axis="x", style="sci", scilimits=(6, 6))
+        for r in range(3):
+            axes[r, j].grid(alpha=0.25)
+    axes[0, 0].set_ylabel("critic value loss")
+    axes[1, 0].set_ylabel("critic grad norm")
+    axes[2, 0].set_ylabel("eval reward")
+    fig.suptitle("Critic stability and evaluation: paper (gray dashed) vs ours (blue)", fontsize=13)
+    fig.tight_layout()
+    path = os.path.join(OUT, "stability_comparison.png")
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+    print("saved", path)
+
+
 def fig_resources():
     path = os.path.join(EXP, "analysis/system_monitor.csv")
     if not os.path.exists(path):
@@ -221,6 +264,7 @@ def main():
     fig_learning_curves()
     fig_node_comparison()
     fig_cost_breakdown()
+    fig_stability()
     fig_resources()
 
 
