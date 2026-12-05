@@ -112,8 +112,9 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 | 训练方式 | checkpoint | 对 pursue | 对 maneuver | 对 straight（held-out） |
 |---|---|---:|---:|---:|
 | 论文 HAPPO（pursue 训练） | 1.5M | -96.68 | -58.00 | -55.79 |
-| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | 待补 |
+| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | 补测中 |
 | 固定 pursue（本次） | 1.5M | **+32.5482** | **-75.5939** | **-124.8675** |
+| 混合 pursue+maneuver（本次） | 1.5M | +7.5260 | -48.9470 | **-65.0510** |
 
 早期 checkpoint 没有明显特化；但训练到 1.5M 后，对训练对手 +32.55、
 对未见对手 -75.59。**HYPOTHESIS**：固定 baseline 训练产生了对手特化。
@@ -128,9 +129,20 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
    在这两个对手上评估只能说明多任务鲁棒性，不是泛化。因此新增
    held-out `straight` 对手（训练池不含），并要求混合模型在它上面也不劣。
 
-相应控制实验已在进行：论文 vsBaseline checkpoint 对 maneuver、固定/混合
-模型对 held-out straight。混合训练模型的 2×2 + straight 评估完成后，
-再判断 B1 是否改善 worst-case。
+相应控制实验已完成：论文 checkpoint 对 maneuver/straight 分别为 -58.00/-55.79
+（都优于对 pursue 的 -96.68），排除“held-out 对手固有更难”。
+
+**初步结论（单 seed，OBSERVATION）**：
+
+- 固定 pursue 模型：pursue +32.55，但 maneuver -75.59、straight -124.87，
+  最差 -124.87；
+- 混合 [pursue, maneuver] 模型：pursue +7.53（-25.0），maneuver -48.95（+26.6），
+  straight -65.05（+59.8），最差 -65.05（+59.8）。
+
+B1 以主对手性能为代价，显著改善 held-out 对手与最差条件表现，
+**支持“降低对手特化”的假设**；但这不是免费提升，且只有单 seed。
+下一步：seed 2 重复、混合比例/池组成消融、以及在 Shoot 任务上的混合实验
+（`happo_sm_hvsbase_mix` 已启动，1.5M）。
 
 ### B.2 最小实验设计
 
