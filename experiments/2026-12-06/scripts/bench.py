@@ -64,7 +64,7 @@ def parse_profile(run_dir):
     return recs
 
 
-def summarize(algo, run_dir):
+def summarize(algo, run_dir, threads):
     recs = parse_profile(run_dir)
     if algo == "happo":
         its = [r for r in recs if r.get("event") == "ppo_iteration"]
@@ -83,8 +83,10 @@ def summarize(algo, run_dir):
     ints = [r for r in recs if r.get("event") == "op_interval"]
     if not ints:
         return {"env_steps": 0, "fps_rollout": 0.0}
-    env_steps = ints[-1]["env_steps"] - ints[0].get("env_steps", 0)
-    # env_s is accumulated since the previous record; first record covers warmup? no, warmup separate
+    # Each interval record covers `train_calls` loop steps, each advancing
+    # `threads` environments. Using cumulative env_steps deltas would miss the
+    # first interval (it starts after warmup), so derive it from train calls.
+    env_steps = sum(r["train_calls"] for r in ints) * threads
     env_s = sum(r["env_s"] for r in ints)
     train_s = sum(r["train_s"] for r in ints)
     calls = sum(r["train_calls"] for r in ints)
@@ -153,7 +155,7 @@ def main():
             procs.append((proc, run_dir, threads, tag))
         for proc, run_dir, threads, tag in procs:
             proc.wait()
-            s = summarize(args.algo, run_dir)
+            s = summarize(args.algo, run_dir, threads)
             s.update({"algo": args.algo, "threads": threads, "parallel": args.parallel, "tag": tag})
             results.append(s)
             print(json.dumps(s), flush=True)

@@ -213,6 +213,27 @@ HASAC 的并发基准在启动正式 campaign 前未完整跑完（单次 4 泳�
 4. **LIMITATION**：本机为共享宿主，外部负载（load average 10–27）会污染
    benchmark；表中的数字是多次运行的量级，不应视为精确常数。
 
+### 6.1 Campaign 稳态资源占用（`system_monitor.csv`）
+
+5 条 HAPPO 泳道运行时的 15 s 采样统计：
+
+| 指标 | 均值 | p95 | 最大 |
+|---|---:|---:|---:|
+| GPU0 util | 12.0% | 24.9% | 27% |
+| GPU1 util | 9.0% | 14.9% | 24% |
+| GPU2 util | 7.5% | 23.8% | 24% |
+| 训练进程 CPU 合计 | 3620% | 4163% | 4166% |
+| load average (1 min) | 43.6 | 49.3 | 49.8 |
+| 容器内存 | 34.9 GB | 35.8 GB | 35.9 GB |
+
+**OBSERVATION**：5 条 lane 的 rollout 稳态约占用 **36 个核**，仍有约 10 核余量；
+GPU 仍远未饱和。**FACT**：评估阶段（尤其多条 lane 同步评估）会把 load 推到
+接近 50，evaluation 的 wall-clock 从独占的约 26 s 拉长到 50–95 s。
+这解释了为什么评估开销必须计入成本模型，而不是只算 rollout FPS。
+
+利用该余量，campaign 期间额外并行了一条 12-thread 的方向 B 创新实验
+（混合 baseline），稳态 CPU 合计升到约 42 核，仍在 48 核配额内。
+
 ---
 
 ## 7. 与 SEU-SRTP 历史测量的对比
