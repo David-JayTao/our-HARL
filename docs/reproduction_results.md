@@ -254,9 +254,26 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 **LIMITATION**：以上全部为 seed=1；论文曲线自身在相邻评估点摆动数十到
 数百点。最终结论见 §5 的定性结论检验。
 
-#### HASAC 节点
+#### HASAC 节点（进行中）
 
-<!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
+已有评估点（FACT）：
+
+| 任务 | 本次 step | 本次值 | 论文同点 | 备注 |
+|---|---:|---:|---:|---|
+| NoWeapon vsBaseline | 250K | 30.32 | 32.20 | 接近 |
+| NoWeapon vsBaseline | 370K | 28.08 | 30.68 | 接近 |
+| NoWeapon Selfplay | 130K | -10.18 | -24.88 | 接近（回合长度 244 vs 234） |
+| NoWeapon Selfplay | 250K | -8.14 | -14.04 | 接近 |
+| Shoot HierarchyVsBaseline | 130K | **486.60** | 4.77 | 学习时间线完全不同 |
+| Shoot HierarchyVsBaseline | 250K | 463.07 | 5.25 | 同上；论文到 610K 才 468 |
+
+**OBSERVATION**：NoWeapon 两个任务的 HASAC 与论文逐点接近（差异 2–15 分），
+说明 SAC 在该环境中的学习行为复现良好；Shoot vsBaseline 则出现“本次早早
+达到 ~460、论文在 610K 才达到 ~468”的时间线差异。两者最终平台可能相近，
+但训练过程不同。**LIMITATION**：单 seed；Shoot 任务的导弹发射/命中对轨迹
+更敏感。
+
+完整 610K 节点对照在 campaign 完成后由 `collect_results.py` 生成。
 
 ---
 
