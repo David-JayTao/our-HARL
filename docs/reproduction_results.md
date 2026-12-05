@@ -81,22 +81,25 @@ SingleCombatEnv/SingleControlEnv 确实使用 `np_random`（初始状态 shuffle
 
 ### 0.2 零样本对手偏移（方向 B 证据）
 
-把 `happo_nw_vsbase`（只用 pursue 训练）的两个 checkpoint 用同一评估协议
-分别对 pursue 与 maneuver 评估：
+把不同策略用同一评估协议分别对 pursue（训练对手）与 maneuver（未见对手）
+评估。为排除“maneuver 固有更难”的混淆，加入论文作者的 pursue 训练
+checkpoint 作为对照：
 
-| checkpoint | 对 pursue（训练对手） | 对 maneuver（未见对手） |
-|---|---:|---:|
-| 30K | -52.0019 | +17.9454 |
-| 1.5M（最终） | **+32.5482** | **-75.5939** |
+| 策略 | 训练对手 | 对 pursue | 对 maneuver | maneuver − pursue |
+|---|---|---|---:|---:|---:|
+| 论文 HAPPO checkpoint | pursue | -96.68 | **-58.00** | **+38.68** |
+| 本次 HAPPO 30K | pursue | -52.00 | +17.95 | +69.95 |
+| 本次 HAPPO 1.5M（最终） | pursue | **+32.55** | **-75.59** | **-108.14** |
 
-两个 pursue 评估值都与训练期对应评估**逐位一致**（30K：-52.0019；
-1.5M：+32.5482），验证评估脚本与训练期口径一致。
+两个“本次”checkpoint 的 pursue 评估值都与训练期对应评估**逐位一致**
+（30K：-52.0019；1.5M：+32.5482），验证评估脚本与训练期口径一致。
 
-**OBSERVATION**：早期 checkpoint 对两个对手都不强，未见明显特化；
-但训练到 1.5M 后，策略对训练对手 pursue 达到 +32.55，而对未见过的
-maneuver 跌到 -75.59。**固定 baseline 训练确实产生了显著的对手特化**。
-这正是方向 B（混合 baseline）要解决的问题；混合训练模型的固定对手评估
-将在其完成后补充。
+**OBSERVATION / HYPOTHESIS**：
+- maneuver 不是固有更难：论文的 pursue 训练策略对 maneuver 反而高 +38.7 分。
+- 本次策略在 1.5M 时对 pursue 很强、对 maneuver 很差（相对劣化 -108 分），
+  比论文策略表现出更强的**对手特化**。这支持方向 B 的问题定义，
+  但仍受“不同策略/不同训练轨迹”混淆；混合模型与 held-out straight 的
+  结果出来前，只把它当作 HYPOTHESIS。
 
 **LIMITATION（训练轨迹）**：评估路径逐位一致，不等于训练轨迹逐位可复现。
 PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 seed 的训练轨迹
