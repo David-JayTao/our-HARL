@@ -109,11 +109,11 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 
 **初步证据（零样本对手偏移）**：
 
-| 训练方式 | checkpoint | 对 pursue | 对 maneuver |
-|---|---|---:|---:|
-| 论文 HAPPO（pursue 训练） | 1.5M | -96.68 | -58.00 |
-| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 |
-| 固定 pursue（本次） | 1.5M | **+32.5482** | **-75.5939** |
+| 训练方式 | checkpoint | 对 pursue | 对 maneuver | 对 straight（held-out） |
+|---|---|---:|---:|---:|
+| 论文 HAPPO（pursue 训练） | 1.5M | -96.68 | -58.00 | 进行中 |
+| 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | 待补 |
+| 固定 pursue（本次） | 1.5M | **+32.5482** | **-75.5939** | **-124.8675** |
 
 早期 checkpoint 没有明显特化；但训练到 1.5M 后，对训练对手 +32.55、
 对未见对手 -75.59。**HYPOTHESIS**：固定 baseline 训练产生了对手特化。

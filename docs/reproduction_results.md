@@ -85,11 +85,11 @@ SingleCombatEnv/SingleControlEnv 确实使用 `np_random`（初始状态 shuffle
 评估。为排除“maneuver 固有更难”的混淆，加入论文作者的 pursue 训练
 checkpoint 作为对照：
 
-| 策略 | 训练对手 | 对 pursue | 对 maneuver | maneuver − pursue |
-|---|---|---|---:|---:|---:|
-| 论文 HAPPO checkpoint | pursue | -96.68 | **-58.00** | **+38.68** |
-| 本次 HAPPO 30K | pursue | -52.00 | +17.95 | +69.95 |
-| 本次 HAPPO 1.5M（最终） | pursue | **+32.55** | **-75.59** | **-108.14** |
+| 策略 | 训练对手 | 对 pursue | 对 maneuver | 对 straight（held-out） |
+|---|---|---:|---:|---:|
+| 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | 控制实验进行中 |
+| 本次 HAPPO 30K | pursue | -52.00 | +17.95 | 待补 |
+| 本次 HAPPO 1.5M（最终） | pursue | **+32.55** | **-75.59** | **-124.87** |
 
 两个“本次”checkpoint 的 pursue 评估值都与训练期对应评估**逐位一致**
 （30K：-52.0019；1.5M：+32.5482），验证评估脚本与训练期口径一致。
