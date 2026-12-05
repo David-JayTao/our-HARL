@@ -83,7 +83,8 @@ def read_progress(path):
 def paper_progress(algo, slug):
     pats = glob.glob(os.path.join(REF, "*", "*", algo, "run_formal", "seed-*", "progress.txt"))
     for p in pats:
-        task = "/".join(p.split("/")[-5:-3])
+        # .../<NoWeapon|ShootMissile>/<Task>/<algo>/run_formal/<seed>/progress.txt
+        task = "/".join(p.split("/")[-6:-4])
         if TASK_SLUG.get(task) == slug:
             return read_progress(p)
     return [], []

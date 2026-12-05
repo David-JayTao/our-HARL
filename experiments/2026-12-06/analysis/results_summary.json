@@ -1,0 +1,407 @@
+[
+  {
+    "exp_id": "happo_nw_hself",
+    "algo": "happo",
+    "task": "2v2/NoWeapon/HierarchySelfplay",
+    "seed": "1",
+    "planned_steps": 1500000,
+    "run_dir": "experiments/2026-12-06/runs/happo_nw_hself/results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/happo/happo_nw_hself/seed-00001-2026-12-06-02-42-52",
+    "status": "finished",
+    "evals": 50,
+    "last_step": 1500000,
+    "last_reward": -16.242948894886077,
+    "peak_reward": 31.32985897454091,
+    "rollout_s": 7311.722950620577,
+    "train_s": 386.0120142977685,
+    "compute_s": 97.65105178765953,
+    "eval_s": 4000.457506824285,
+    "env_fps_rollout": 205.15000501662726,
+    "iters": 1250,
+    "paper_nodes": [
+      {
+        "node": 510000,
+        "ours": -49.460566698687856,
+        "our_step": 510000,
+        "paper": -54.13,
+        "delta": 4.6694333013121465
+      },
+      {
+        "node": 1020000,
+        "ours": -68.72702529560661,
+        "our_step": 1020000,
+        "paper": -37.56,
+        "delta": -31.167025295606607
+      },
+      {
+        "node": 1500000,
+        "ours": -16.242948894886077,
+        "our_step": 1500000,
+        "paper": 31.61,
+        "delta": -47.852948894886076
+      }
+    ]
+  },
+  {
+    "exp_id": "happo_nw_self",
+    "algo": "happo",
+    "task": "2v2/NoWeapon/Selfplay",
+    "seed": "1",
+    "planned_steps": 1500000,
+    "run_dir": "experiments/2026-12-06/runs/happo_nw_self/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/happo_nw_self/seed-00001-2026-12-06-02-42-52",
+    "status": "finished",
+    "evals": 50,
+    "last_step": 1500000,
+    "last_reward": -28.10647740083524,
+    "peak_reward": 12.268753981512871,
+    "rollout_s": 7467.80755396001,
+    "train_s": 446.75381723977625,
+    "compute_s": 97.67532132565975,
+    "eval_s": 993.5804590471089,
+    "env_fps_rollout": 200.8621659250691,
+    "iters": 1250,
+    "paper_nodes": [
+      {
+        "node": 510000,
+        "ours": 5.155414986619353,
+        "our_step": 510000,
+        "paper": -13.81,
+        "delta": 18.965414986619354
+      },
+      {
+        "node": 1020000,
+        "ours": -8.815020013870141,
+        "our_step": 1020000,
+        "paper": -41.23,
+        "delta": 32.41497998612986
+      },
+      {
+        "node": 1500000,
+        "ours": -28.10647740083524,
+        "our_step": 1500000,
+        "paper": -66.92,
+        "delta": 38.81352259916476
+      }
+    ]
+  },
+  {
+    "exp_id": "happo_nw_vsbase",
+    "algo": "happo",
+    "task": "2v2/NoWeapon/vsBaseline",
+    "seed": "1",
+    "planned_steps": 1500000,
+    "run_dir": "experiments/2026-12-06/runs/happo_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase/seed-00001-2026-12-06-02-42-52",
+    "status": "finished",
+    "evals": 50,
+    "last_step": 1500000,
+    "last_reward": 32.548245084502696,
+    "peak_reward": 33.462927314538405,
+    "rollout_s": 5528.2075974904,
+    "train_s": 211.38707087375224,
+    "compute_s": 101.31297614052892,
+    "eval_s": 3510.6043597403914,
+    "env_fps_rollout": 271.33568585248935,
+    "iters": 1250,
+    "paper_nodes": [
+      {
+        "node": 510000,
+        "ours": 31.696113202299376,
+        "our_step": 510000,
+        "paper": -109.71,
+        "delta": 141.40611320229937
+      },
+      {
+        "node": 1020000,
+        "ours": 31.78898827624471,
+        "our_step": 1020000,
+        "paper": -95.81,
+        "delta": 127.59898827624471
+      },
+      {
+        "node": 1500000,
+        "ours": 32.548245084502696,
+        "our_step": 1500000,
+        "paper": -96.68,
+        "delta": 129.2282450845027
+      }
+    ]
+  },
+  {
+    "exp_id": "happo_sm_hself",
+    "algo": "happo",
+    "task": "2v2/ShootMissile/HierarchySelfplay",
+    "seed": "1",
+    "planned_steps": 1500000,
+    "run_dir": "experiments/2026-12-06/runs/happo_sm_hself/results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/happo/happo_sm_hself/seed-00001-2026-12-06-02-42-52",
+    "status": "finished",
+    "evals": 50,
+    "last_step": 1500000,
+    "last_reward": 418.6534916761895,
+    "peak_reward": 1424.776601737364,
+    "rollout_s": 9395.642910277471,
+    "train_s": 441.1926231570542,
+    "compute_s": 102.8035389110446,
+    "eval_s": 2581.95725081861,
+    "env_fps_rollout": 159.6484683724216,
+    "iters": 1250,
+    "paper_nodes": [
+      {
+        "node": 510000,
+        "ours": 661.4778879190371,
+        "our_step": 510000,
+        "paper": 385.27,
+        "delta": 276.20788791903715
+      },
+      {
+        "node": 1020000,
+        "ours": 1188.2393041842101,
+        "our_step": 1020000,
+        "paper": 910.5,
+        "delta": 277.73930418421014
+      },
+      {
+        "node": 1500000,
+        "ours": 418.6534916761895,
+        "our_step": 1500000,
+        "paper": 782.46,
+        "delta": -363.80650832381053
+      }
+    ]
+  },
+  {
+    "exp_id": "happo_sm_hvsbase",
+    "algo": "happo",
+    "task": "2v2/ShootMissile/HierarchyVsBaseline",
+    "seed": "1",
+    "planned_steps": 1500000,
+    "run_dir": "experiments/2026-12-06/runs/happo_sm_hvsbase/results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/happo/happo_sm_hvsbase/seed-00001-2026-12-06-02-42-52",
+    "status": "finished",
+    "evals": 50,
+    "last_step": 1500000,
+    "last_reward": 1540.3500951796625,
+    "peak_reward": 1746.059745088937,
+    "rollout_s": 7180.6174397375435,
+    "train_s": 239.6121078170836,
+    "compute_s": 107.28626419045031,
+    "eval_s": 2769.47903191112,
+    "env_fps_rollout": 208.89568516754542,
+    "iters": 1250,
+    "paper_nodes": [
+      {
+        "node": 510000,
+        "ours": 24.469712144246756,
+        "our_step": 510000,
+        "paper": 13.52,
+        "delta": 10.949712144246757
+      },
+      {
+        "node": 1020000,
+        "ours": 1266.8324465443127,
+        "our_step": 1020000,
+        "paper": 25.07,
+        "delta": 1241.7624465443128
+      },
+      {
+        "node": 1500000,
+        "ours": 1540.3500951796625,
+        "our_step": 1500000,
+        "paper": 1090.17,
+        "delta": 450.18009517966243
+      }
+    ]
+  },
+  {
+    "exp_id": "hasac_nw_hself",
+    "algo": "hasac",
+    "task": "2v2/NoWeapon/HierarchySelfplay",
+    "seed": "1",
+    "planned_steps": 700000,
+    "run_dir": "experiments/2026-12-06/runs/hasac_nw_hself/results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/hasac_nw_hself/seed-00001-2026-12-06-05-59-47",
+    "status": "partial",
+    "evals": 0,
+    "last_step": 0,
+    "last_reward": null,
+    "peak_reward": null,
+    "paper_nodes": [
+      {
+        "node": 130000,
+        "ours": null,
+        "our_step": null,
+        "paper": 30.14,
+        "delta": null
+      },
+      {
+        "node": 370000,
+        "ours": null,
+        "our_step": null,
+        "paper": 30.25,
+        "delta": null
+      },
+      {
+        "node": 610000,
+        "ours": null,
+        "our_step": null,
+        "paper": 30.2,
+        "delta": null
+      }
+    ]
+  },
+  {
+    "exp_id": "hasac_nw_self",
+    "algo": "hasac",
+    "task": "2v2/NoWeapon/Selfplay",
+    "seed": "1",
+    "planned_steps": 700000,
+    "run_dir": "experiments/2026-12-06/runs/hasac_nw_self/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/hasac/hasac_nw_self/seed-00001-2026-12-06-05-13-17",
+    "status": "partial",
+    "evals": 2,
+    "last_step": 250000,
+    "last_reward": -8.137035461162668,
+    "peak_reward": -8.137035461162668,
+    "rollout_s": 693.7997938301414,
+    "train_s": 1767.5953802932054,
+    "eval_s": 46.664256574586034,
+    "env_fps_rollout": 172.96055874784366,
+    "train_calls": 20000,
+    "paper_nodes": [
+      {
+        "node": 130000,
+        "ours": -10.181842987575578,
+        "our_step": 130000,
+        "paper": -24.88,
+        "delta": 14.69815701242442
+      },
+      {
+        "node": 370000,
+        "ours": null,
+        "our_step": null,
+        "paper": -31.12,
+        "delta": null
+      },
+      {
+        "node": 610000,
+        "ours": null,
+        "our_step": null,
+        "paper": 7.82,
+        "delta": null
+      }
+    ]
+  },
+  {
+    "exp_id": "hasac_nw_vsbase",
+    "algo": "hasac",
+    "task": "2v2/NoWeapon/vsBaseline",
+    "seed": "1",
+    "planned_steps": 700000,
+    "run_dir": "experiments/2026-12-06/runs/hasac_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/hasac/hasac_nw_vsbase/seed-00001-2026-12-06-05-19-02",
+    "status": "partial",
+    "evals": 3,
+    "last_step": 370000,
+    "last_reward": 28.07678763678775,
+    "peak_reward": 30.548659904960935,
+    "rollout_s": 1056.5543524473906,
+    "train_s": 1255.864623868838,
+    "eval_s": 263.9418418612331,
+    "env_fps_rollout": 227.1534819236386,
+    "train_calls": 30000,
+    "paper_nodes": [
+      {
+        "node": 130000,
+        "ours": 30.548659904960935,
+        "our_step": 130000,
+        "paper": 31.53,
+        "delta": -0.9813400950390658
+      },
+      {
+        "node": 370000,
+        "ours": 28.07678763678775,
+        "our_step": 370000,
+        "paper": 30.68,
+        "delta": -2.6032123632122506
+      },
+      {
+        "node": 610000,
+        "ours": null,
+        "our_step": null,
+        "paper": 29.38,
+        "delta": null
+      }
+    ]
+  },
+  {
+    "exp_id": "hasac_sm_hself",
+    "algo": "hasac",
+    "task": "2v2/ShootMissile/HierarchySelfplay",
+    "seed": "1",
+    "planned_steps": 700000,
+    "run_dir": "experiments/2026-12-06/runs/hasac_sm_hself/results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/hasac/hasac_sm_hself/seed-00001-2026-12-06-06-11-52",
+    "status": "partial",
+    "evals": 0,
+    "last_step": 0,
+    "last_reward": null,
+    "peak_reward": null,
+    "paper_nodes": [
+      {
+        "node": 130000,
+        "ours": null,
+        "our_step": null,
+        "paper": -6.79,
+        "delta": null
+      },
+      {
+        "node": 370000,
+        "ours": null,
+        "our_step": null,
+        "paper": 735.59,
+        "delta": null
+      },
+      {
+        "node": 610000,
+        "ours": null,
+        "our_step": null,
+        "paper": 918.7,
+        "delta": null
+      }
+    ]
+  },
+  {
+    "exp_id": "hasac_sm_hvsbase",
+    "algo": "hasac",
+    "task": "2v2/ShootMissile/HierarchyVsBaseline",
+    "seed": "1",
+    "planned_steps": 700000,
+    "run_dir": "experiments/2026-12-06/runs/hasac_sm_hvsbase/results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/hasac/hasac_sm_hvsbase/seed-00001-2026-12-06-05-34-47",
+    "status": "partial",
+    "evals": 2,
+    "last_step": 250000,
+    "last_reward": 463.07230685097727,
+    "peak_reward": 486.60052621297484,
+    "rollout_s": 885.405688688159,
+    "train_s": 939.994193829596,
+    "eval_s": 134.61792402155697,
+    "env_fps_rollout": 135.53109216837677,
+    "train_calls": 20000,
+    "paper_nodes": [
+      {
+        "node": 130000,
+        "ours": 486.60052621297484,
+        "our_step": 130000,
+        "paper": 4.77,
+        "delta": 481.83052621297486
+      },
+      {
+        "node": 370000,
+        "ours": null,
+        "our_step": null,
+        "paper": 203.8,
+        "delta": null
+      },
+      {
+        "node": 610000,
+        "ours": null,
+        "our_step": null,
+        "paper": 468.34,
+        "delta": null
+      }
+    ]
+  }
+]

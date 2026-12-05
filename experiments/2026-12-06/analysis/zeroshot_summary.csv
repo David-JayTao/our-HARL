@@ -1,0 +1,10 @@
+exp_id,seed,opponent,checkpoint_step,checkpoint_dir,eval_reward,rc
+happo_nw_vsbase,1,pursue(train),final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase/seed-00001-2026-12-06-02-42-52/models,32.548245084502696,0
+happo_nw_vsbase,1,maneuver,final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase/seed-00001-2026-12-06-02-42-52/models,-75.59392770758683,0
+happo_nw_vsbase,1,straight(heldout),final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase/seed-00001-2026-12-06-02-42-52/models,-124.8674989531273,0
+happo_nw_vsbase_mix,1,pursue,final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase_mix/results/lag/MultipleCombat-2v2/NoWeapon/vsBaselineMix/happo/happo_nw_vsbase_mix/seed-00001-2026-12-06-02-48-53/models,7.526015820319037,0
+happo_nw_vsbase_mix,1,maneuver,final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase_mix/results/lag/MultipleCombat-2v2/NoWeapon/vsBaselineMix/happo/happo_nw_vsbase_mix/seed-00001-2026-12-06-02-48-53/models,-48.9470102313073,0
+happo_nw_vsbase_mix,1,straight(heldout),final,/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/happo_nw_vsbase_mix/results/lag/MultipleCombat-2v2/NoWeapon/vsBaselineMix/happo/happo_nw_vsbase_mix/seed-00001-2026-12-06-02-48-53/models,-65.05096928392108,0
+happo_nw_vsbase,1,pursue(train),30000,experiments/2026-12-06/analysis/zeroshot_ckpt/happo_nw_vsbase_at30k,-52.0019094618266,0
+happo_nw_vsbase,1,maneuver,30000,experiments/2026-12-06/analysis/zeroshot_ckpt/happo_nw_vsbase_at30k,17.94539687912022,0
+happo_nw_vsbase,1,straight(heldout),30000,experiments/2026-12-06/analysis/zeroshot_ckpt/happo_nw_vsbase_at30k,15.716888784347244,0
