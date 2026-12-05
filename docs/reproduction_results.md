@@ -144,9 +144,39 @@ checkpoint 复算逐位一致），而是跨软件版本的训练不可复现性
 
 ---
 
-## 4. 训练稳定性（我们的运行）
+## 4. 训练稳定性（进行中）
 
-<!-- FILL: value loss / critic grad / entropy vs eval drops; compare with paper's logs -->
+### 4.1 评估曲线的逐点波动（FACT）
+
+对相邻评估点的差值取标准差（HAPPO，30K 间隔；paper 用完整 1.5M 曲线，
+ours 用截至当前的部分曲线）：
+
+| 任务 | paper sd(Δeval) | ours sd(Δeval) | paper 全曲线极差 |
+|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 37.3 | 53.3 | 192.9 |
+| NoWeapon Selfplay | 25.2 | 31.4 | 109.9 |
+| NoWeapon vsBaseline | 27.4 | 47.0 | 176.3 |
+| Shoot HierarchySelfplay | 323.2 | 261.0 | 1511.0 |
+| Shoot HierarchyVsBaseline | 346.2 | 199.0 | 1284.6 |
+
+**OBSERVATION**：两边的评估曲线都是高度不稳定的（同量级），
+支持论文“HAPPO 训练不稳定”的定性描述；NoWeapon 任务上我们的波动甚至更大。
+这不能归因于环境/评估实现（§0 已证明逐位一致），而是 HAPPO 在该环境中的
+训练动力学 + 单 seed 轨迹。
+
+### 4.2 Critic 指标（我们的运行，早期）
+
+`analysis/our_stability/summary.md` 持续更新：value loss 的 spike ratio、
+critic/actor grad norm、per-agent entropy 与评估跌幅的相关性。
+campaign 完成后与论文日志的同一指标并排报告（`analysis/figures/stability_comparison.png`）。
+
+### 4.3 论文“critic 不稳定导致评估下跌”的核查
+
+- 论文自身日志的窗口相关分析：5 个任务的 Spearman 系数在 −0.58 到 +0.38，
+  方向不一致（`analysis/paper_stability/summary.json`）。
+- 自博弈评估值是（红+蓝）/2，评估下跌可能只是弱队变化，而非 critic。
+- 结论（HYPOTHESIS）：**“critic 不稳定 → 评估下跌”目前没有被定量证据支持**；
+  需要在本项目完整运行上做更细粒度（6K 步）的滞后相关分析后再判断。
 
 ---
 
