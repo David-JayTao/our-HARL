@@ -173,7 +173,30 @@ checkpoint 逐位验证（§0），这些差异来自训练轨迹，而不是评
 Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强一弱 /
 两队均正）与论文一致。
 
-#### 1.02M / 1.5M / HASAC 节点
+#### 1.02M（HAPPO，seed=1，FACT）
+
+| 任务 | 本次 @1.02M | 论文 @1.02M | Δ (ours−paper) |
+|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | -68.73 | -37.56 | -31.17 |
+| NoWeapon Selfplay | -8.82 | -41.23 | +32.41 |
+| NoWeapon vsBaseline | **+31.79** | -95.81 | **+127.60** |
+| ShootMissile HierarchySelfplay | **+1188.24** | 910.50 | +277.74 |
+| ShootMissile HierarchyVsBaseline | **+1266.83** | 25.07 | **+1241.76** |
+
+队伍拆分（自博弈）：
+
+| 任务 | 来源 | avg | 较好队 | 较差队 |
+|---|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 论文 | -37.56 | +31.78 | -106.90 |
+| NoWeapon HierarchySelfplay | 本次 | -68.73 | **+30.45** | -167.90 |
+| NoWeapon Selfplay | 论文 | -41.23 | +8.70 | -91.17 |
+| NoWeapon Selfplay | 本次 | -8.82 | +18.71 | -36.34 |
+
+**OBSERVATION**：`nw_hself` 的“较好队”在论文（+31.78）与本次（+30.45）几乎相同，
+说明两边都学到了一个稳定的 ~+31 强队；平均值的差异来自弱队崩溃深度的不同
+（论文 -106.9 vs 本次 -167.9）。这进一步支持“训练动力学结构被复现、具体轨迹不同”。
+
+#### 1.5M / HASAC 节点
 
 <!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
 
