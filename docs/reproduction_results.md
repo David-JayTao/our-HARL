@@ -87,7 +87,7 @@ checkpoint 作为对照：
 
 | 策略 | 训练对手 | 对 pursue | 对 maneuver | 对 straight（held-out） |
 |---|---|---:|---:|---:|
-| 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | 控制实验进行中 |
+| 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | **-55.79** |
 | 本次 HAPPO 30K | pursue | -52.00 | +17.95 | 待补 |
 | 本次 HAPPO 1.5M（最终） | pursue | **+32.55** | **-75.59** | **-124.87** |
 
@@ -95,11 +95,12 @@ checkpoint 作为对照：
 （30K：-52.0019；1.5M：+32.5482），验证评估脚本与训练期口径一致。
 
 **OBSERVATION / HYPOTHESIS**：
-- maneuver 不是固有更难：论文的 pursue 训练策略对 maneuver 反而高 +38.7 分。
-- 本次策略在 1.5M 时对 pursue 很强、对 maneuver 很差（相对劣化 -108 分），
-  比论文策略表现出更强的**对手特化**。这支持方向 B 的问题定义，
-  但仍受“不同策略/不同训练轨迹”混淆；混合模型与 held-out straight 的
-  结果出来前，只把它当作 HYPOTHESIS。
+- maneuver 与 straight 都不是固有更难：论文的 pursue 训练策略对两者的评估
+  分别为 -58.00 / -55.79，都高于对 pursue 的 -96.68。
+- 本次策略在 1.5M 时对 pursue 很强，而对 maneuver/straight 分别劣化
+  -108 / -157 分。对照组排除了“对手固有难度”的解释，支持**本次策略
+  对训练对手产生特化**。这仍受“不同策略/不同训练轨迹”混淆，
+  在混合模型结果出来前保持 HYPOTHESIS。
 
 **LIMITATION（训练轨迹）**：评估路径逐位一致，不等于训练轨迹逐位可复现。
 PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 seed 的训练轨迹
