@@ -134,9 +134,27 @@ checkpoint 复算逐位一致），而是跨软件版本的训练不可复现性
 
 ### 2.1 论文节点对照
 
-<!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
+#### 510K（HAPPO，seed=1，FACT）
 
-（campaign 完成后由 `collect_results.py` 生成逐项对照。）
+| 任务 | 本次 @510K | 论文 @510K | Δ (ours−paper) |
+|---|---:|---:|---:|
+| NoWeapon HierarchySelfplay | -49.46 | -54.13 | +4.67 |
+| NoWeapon Selfplay | +5.16 | -13.81 | +18.97 |
+| NoWeapon vsBaseline | **+31.70** | -109.71 | **+141.41** |
+| ShootMissile HierarchySelfplay | **+661.48** | 385.27 | **+276.21** |
+| ShootMissile HierarchyVsBaseline | +24.47 | 13.52 | +10.95 |
+
+**OBSERVATION**：在 510K 节点，5 个任务的评估值均不低于论文同点；
+NoWeapon vsBaseline 与 Shoot 自博弈的差异最大。由于评估实现已由 4 个
+checkpoint 逐位验证（§0），这些差异来自训练轨迹，而不是评估口径。
+**LIMITATION**：单 seed；论文自身的曲线在相邻节点可摆动数十到数百点，
+因此不能据此声称我们的训练“优于”论文，只能说明两个 seed 轨迹不同。
+`nw_vsbase` 的 +31.70 与论文 HASAC 的稳定 ~30 形成有趣对照，
+需要 seed 2 验证是否为可重复现象。
+
+#### 1.02M / 1.5M / HASAC 节点
+
+<!-- AUTO-RESULTS: filled from analysis/paper_comparison.md at campaign end -->
 
 ---
 
