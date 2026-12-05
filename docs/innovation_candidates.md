@@ -37,6 +37,12 @@
 以及相关性不等于因果，都会影响结论。需要在本项目的 HAPPO 运行中，用更细的
 日志（每 5 次迭代）与多种滞后窗口重做，并检查具体下跌事件前后的 critic 值。
 
+**进一步证据（评估口径）**：论文 HAPPO 的评估值在自博弈任务上是
+（红队+蓝队）/2；例如 Shoot HierarchySelfplay 1.02M 的 910.50 实际由
++1852.17 与 -31.17 平均而来。因此“评估下跌”可能只是较弱一队的变化，
+未必由 critic 引起。方向 A 的前提需要同时检查队伍拆分后的曲线
+（本项目已有 `eval_team_split.py`）。
+
 ### A.1 候选干预（按成本从低到高）
 
 | ID | 干预 | 理论动机 | 实现成本 | 验证成本 |
@@ -88,6 +94,25 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 选择 `baseline_type`，不改观测/动作/奖励；评估协议可保持固定 baseline 分别报告。
 这是“分布外泛化”检验，不需要复杂模块。
 
+**实现状态（已完成）**：
+- 新增 `harl/envs/lag/JSBSim/tasks/mixed_baseline_task.py`；
+- `MultipleCombatEnv` 新增 `*_mix` task 分发；
+- 配置：NoWeapon `baseline_pool=[pursue, maneuver]`，
+  Shoot `baseline_pool=[maneuver, dodge, pursue]`；
+- 已验证 4 个 episode 的 baseline 序列随机切换、obs/动作维度不变；
+- `happo_nw_vsbase_mix` 1.5M 实验已与复现 campaign 并行运行（seed=1）。
+
+**初步证据（零样本对手偏移，30K checkpoint）**：
+
+| 训练对手 | 评估对手 | 评估奖励 |
+|---|---|---:|
+| pursue（固定） | pursue | -52.0019 |
+| pursue（固定） | maneuver（未见） | +17.9454 |
+
+在该早期 checkpoint 上，策略对未见对手**更好**，没有“固定 baseline 过拟合”
+的证据。需要等 1.5M 模型重复该 2×2 评估后才能下结论；若最终模型仍如此，
+B1 的前提（固定对手导致泛化差）不成立，应放弃该方向或改为“对手难度课程”。
+
 ### B.2 最小实验设计
 
 - 任务：`2v2/NoWeapon/vsBaseline` 与 `2v2/ShootMissile/HierarchyVsBaseline`。
@@ -123,6 +148,14 @@ for ego_id in self.ego_ids: rewards[ego_id] = [ego_reward]
   导致协作冗余（例如两机追同一目标）。
 - H2：将团队奖励替换为“个体态势奖励 + 团队事件奖励”的混合，能提升
   协作效率或至少不劣化。
+
+**已有证据**：
+- 队伍拆分分析显示自博弈的两队能力可以严重不对称（论文 HAPPO
+  Shoot 1.02M：+1852 与 -31；本项目早期 nw_self 90K：+16.6 与 -28.8）。
+  共享团队奖励并不能保证两队均衡，也不能保证同队两机行为互补。
+- 本项目 HAPPO 早期（30–90K）的 `entropy_within_team_std` 约为 0.005–0.009，
+  即同队两机的熵几乎相同；这只是诊断代理，不能直接证明行为冗余，
+  需要动作分布/轨迹层面的分析。
 
 ### C.2 最小实验
 
