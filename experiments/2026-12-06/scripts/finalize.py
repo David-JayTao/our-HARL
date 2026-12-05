@@ -13,6 +13,7 @@ STEPS = [
     "analyze_our_stability.py",
     "analyze_costs.py",
     "eval_team_split.py",
+    "make_experiment_manifest.py",
     "make_figures.py",
     "archive_artifacts.py",
 ]
