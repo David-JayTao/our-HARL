@@ -54,7 +54,7 @@
       "log_interval": null,
       "model_dir": null,
       "n_rollout_threads": 12,
-      "num_env_steps": 2000000,
+      "num_env_steps": 700000,
       "train_interval": 50,
       "update_per_train": 1,
       "use_linear_lr_decay": false,

@@ -5,28 +5,35 @@
       "gpu": 0,
       "threads": 12,
       "torch_threads": 2,
-      "queue": ["happo_sm_hvsbase", "hasac_nw_hself", "hasac_nw_self"]
+      "queue": ["happo_sm_hvsbase", "hasac_sm_hvsbase"]
     },
     {
       "lane": 1,
       "gpu": 1,
       "threads": 12,
       "torch_threads": 2,
-      "queue": ["happo_sm_hself", "hasac_sm_hself", "hasac_nw_vsbase"]
+      "queue": ["happo_sm_hself", "hasac_sm_hself"]
     },
     {
       "lane": 2,
       "gpu": 2,
       "threads": 12,
       "torch_threads": 2,
-      "queue": ["happo_nw_hself", "hasac_sm_hvsbase"]
+      "queue": ["happo_nw_hself", "hasac_nw_hself"]
     },
     {
       "lane": 3,
       "gpu": 0,
       "threads": 12,
       "torch_threads": 2,
-      "queue": ["happo_nw_self", "happo_nw_vsbase"]
+      "queue": ["happo_nw_self", "hasac_nw_self"]
+    },
+    {
+      "lane": 4,
+      "gpu": 1,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": ["happo_nw_vsbase", "hasac_nw_vsbase"]
     }
   ],
   "extra_args": []

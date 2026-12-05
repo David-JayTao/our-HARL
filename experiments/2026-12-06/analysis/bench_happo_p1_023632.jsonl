@@ -1,0 +1,5 @@
+{"env_steps": 1200, "rollout_s": 15.78314490802586, "train_s": 1.3154672961682081, "fps_rollout": 76.0304747243238, "iters": 3, "algo": "happo", "threads": 4, "parallel": 1, "tag": "bench_happo_t4_p1_023632_0"}
+{"env_steps": 2400, "rollout_s": 16.42393384873867, "train_s": 1.2950738463550806, "fps_rollout": 146.12820668321893, "iters": 3, "algo": "happo", "threads": 8, "parallel": 1, "tag": "bench_happo_t8_p1_023632_0"}
+{"env_steps": 3600, "rollout_s": 15.97576472721994, "train_s": 1.1560215801000595, "fps_rollout": 225.34132553080372, "iters": 3, "algo": "happo", "threads": 12, "parallel": 1, "tag": "bench_happo_t12_p1_023632_0"}
+{"env_steps": 4800, "rollout_s": 16.877764370292425, "train_s": 1.3445754777640104, "fps_rollout": 284.39785594167734, "iters": 3, "algo": "happo", "threads": 16, "parallel": 1, "tag": "bench_happo_t16_p1_023632_0"}
+{"env_steps": 6000, "rollout_s": 18.126225169748068, "train_s": 1.3886202666908503, "fps_rollout": 331.012107805753, "iters": 3, "algo": "happo", "threads": 20, "parallel": 1, "tag": "bench_happo_t20_p1_023632_0"}

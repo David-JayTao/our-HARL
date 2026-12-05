@@ -76,6 +76,8 @@ def main():
         cfg = os.path.join(EXP, row["config"])
         tag = f"{exp_id}"
         cmd = [
+            "timeout",
+            str(plan.get("job_timeout_s", 21600)),
             "bash",
             RUN_ONE,
             tag,

@@ -31,14 +31,19 @@ def make_bench_config(algo, tag, episode_length=100):
     cfg_path = PAPER_CFG[algo]
     cfg = json.load(open(cfg_path))
     cfg["main_args"]["exp_name"] = tag
-    cfg["algo_args"]["train"]["use_eval"] = False
+    # Correct key: the runner reads eval.use_eval. Disable evaluation so the
+    # benchmark measures training throughput only.
+    cfg["algo_args"]["eval"]["use_eval"] = False
     if algo == "happo":
         cfg["algo_args"]["train"]["episode_length"] = episode_length
         cfg["algo_args"]["train"]["eval_interval"] = 10**9
         cfg["algo_args"]["train"]["log_interval"] = 10**9
     else:
-        cfg["algo_args"]["train"]["eval_interval"] = 10**9
-        cfg["algo_args"]["train"]["warmup_steps"] = 200
+        # With use_eval=False this only triggers a profiler record + save every
+        # 1000 loop steps (no evaluation episodes).
+        cfg["algo_args"]["train"]["eval_interval"] = 1000
+        # Must exceed batch_size; the replay buffer is not robust below it.
+        cfg["algo_args"]["train"]["warmup_steps"] = 4000
     out = os.path.join(EXP_ROOT, "configs/bench", f"{tag}.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     json.dump(cfg, open(out, "w"), indent=2)

@@ -41,9 +41,10 @@
 | `hasac_sm_hvsbase` | HASAC | 2v2/ShootMissile/HierarchyVsBaseline | 700K¹ | 同上 |
 
 ¹ 论文官方 config 对两个 HASAC vsBaseline 任务设为 2,000,000 步，但 Table 1 只报告
-到 610K。本轮的**首要目标是对齐 Table 1 节点**，因此把这两个任务的预算截断为
-700K（评估点仍覆盖 130K/370K/490K/610K）。若时间允许，再补跑 2M 版本；
-结果文档会区分 `700K 截断` 与 `2M 完整`。
+到 610K。本轮的**首要目标是对齐 Table 1 节点**，因此这两个任务的预算**已冻结为
+700K**（评估点覆盖 130K/370K/490K/610K），并在
+`docs/reproduction_results.md` 的 `DEVIATIONS` 中明确记录为“预算截断，非算法改动”。
+如后续时间允许，再补跑 2M 版本并另行标注。
 
 配置来源：`experiments/2026-12-06/configs/paper/*.json`，
 逐份从 `xiaxiaoguang/LightAircraftGame/results/**/config.json` 复制；
