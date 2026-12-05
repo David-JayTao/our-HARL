@@ -33,6 +33,9 @@ def main():
     algo_args["train"]["model_dir"] = os.path.abspath(args.checkpoint)
     algo_args["eval"]["use_eval"] = True
     algo_args["render"]["use_render"] = False
+    # Evaluation only: one training-env worker is enough (actors/critic are
+    # restored from the checkpoint). Eval parallelism stays at the paper value.
+    algo_args["train"]["n_rollout_threads"] = 1
     algo_args["logger"]["log_dir"] = os.path.join(
         ROOT, "experiments/2026-12-06/runs", args.exp_name
     )
