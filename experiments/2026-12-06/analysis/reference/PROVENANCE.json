@@ -1,0 +1,52 @@
+[
+  {
+    "file": "happo_nw_hself_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/happo/run_formal/seed-00001-2025-06-16-02-57-00/progress.txt",
+    "sha256": "a768bab049647a2bab2c4d40078a63a672889df8ca53ed9678443f05c568bd42"
+  },
+  {
+    "file": "happo_nw_self_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/run_formal/seed-00001-2025-06-16-00-37-43/progress.txt",
+    "sha256": "3372ad84e0a9eead8e0519bd330640252a438b2c64cebff0d5410335d72a2a09"
+  },
+  {
+    "file": "happo_nw_vsbase_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/run_formal/seed-00001-2025-06-15-22-15-49/progress.txt",
+    "sha256": "f606e03aea27bc299b02a2ed555d777ef9005c71629734ea55ef4347c6aba51a"
+  },
+  {
+    "file": "happo_sm_hself_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/happo/run_formal/seed-00001-2025-06-16-05-50-32/progress.txt",
+    "sha256": "8d177cd4f26765309139682172ab254545c5df9b59e8636d52e67559878745c5"
+  },
+  {
+    "file": "happo_sm_hvsbase_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/happo/run_formal/seed-00001-2025-06-15-17-28-30/progress.txt",
+    "sha256": "0d5ea81e48676aeff457c98e940d0e9a448c2633854de605b883524983684db6"
+  },
+  {
+    "file": "hasac_nw_hself_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/run_formal/seed-00001-2025-06-16-16-13-51/progress.txt",
+    "sha256": "9852061bcbf7cad0ce945096380b9cabb5e6d42b13563417f81ae55ac300b30a"
+  },
+  {
+    "file": "hasac_nw_self_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/hasac/run_formal/seed-00001-2025-06-16-13-59-38/progress.txt",
+    "sha256": "befee51900711609fc87564096acbff509a7e093fc0b8582eeaa1c00147d0f3f"
+  },
+  {
+    "file": "hasac_nw_vsbase_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/hasac/run_formal/seed-00001-2025-06-16-09-06-15/progress.txt",
+    "sha256": "563869ae8d6c76d1b0ecf3f94482a47cd7066ce5de2eaac6e4b5604938fc21a6"
+  },
+  {
+    "file": "hasac_sm_hself_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/hasac/run_formal/seed-00001-2025-06-16-18-10-31/progress.txt",
+    "sha256": "0761e7c629635993a2c746311286d8fb3e0c94c24cadee2b3184a27f926b5838"
+  },
+  {
+    "file": "hasac_sm_hvsbase_paper_progress.txt",
+    "source": "results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/hasac/run_formal/seed-00001-2025-06-15-11-37-59/progress.txt",
+    "sha256": "a61e8b4ff475217f6882964238f9a1553378619a3415d9c6db3edce477cbf558"
+  }
+]
