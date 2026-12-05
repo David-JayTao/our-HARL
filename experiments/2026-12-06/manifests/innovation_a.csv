@@ -1,0 +1,6 @@
+exp_id,algo,task,seed,budget_steps,n_rollout_threads,eval_interval,config,config_sha256,paper_source
+a2_critic_epoch3,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a2_critic_epoch3.json,7d76b7de8961967c6c3dbca8681048c0d5ead30b79df9ae9e0a009a71116a79b,derived from happo_nw_self paper config
+a2_critic_epoch8,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a2_critic_epoch8.json,98252cce50922c9b4026b3ab256966f7ba8cce9f24a7d723371c4cbdfb9c30be,derived from happo_nw_self paper config
+a3_no_valuenorm,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a3_no_valuenorm.json,f3010592ba5d7194cbfd43f91064e0326fc9fb9a0b54bc3a08aa62f809f7d76f,derived from happo_nw_self paper config
+a3_huber_delta1,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a3_huber_delta1.json,0a5d089c0523910ca628fda5c9bd8fc75da8e00d9419aee111bbc38d84c2637b,derived from happo_nw_self paper config
+a4_critic_lr2.5e-4,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a4_critic_lr2.5e-4.json,0ed890d6b3f03a8bdbfc8a32ba22c6147c46f5ffe61ba5ca62a0fe2156a04e56,derived from happo_nw_self paper config
