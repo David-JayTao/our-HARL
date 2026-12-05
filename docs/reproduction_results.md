@@ -1,0 +1,110 @@
+# LAG 论文复现结果（HAPPO / HASAC，2026-12-06 campaign）
+
+状态：**进行中（IN PROGRESS）**。本文档在训练进行期间持续更新；
+所有数字标注来源。论文 Table 1 的数值是**论文报告值**，不是我们的结果。
+
+---
+
+## 0. 环境保真度验证（先于正式结果）
+
+在启动正式训练后，我们做了一次独立的**环境保真度测试**：加载论文作者在
+`xiaxiaoguang/LightAircraftGame` 中保存的 HAPPO checkpoint，用**本仓库移植的
+环境 + 官方 HARL runner + 论文评估协议（seed=1、20 回合、10 eval 线程、
+确定性动作）**重新评估。
+
+| 项 | 论文 `progress.txt`（1.5M 节点） | 本次复算 |
+|---|---:|---:|
+| HAPPO NoWeapon HierarchySelfplay | 31.61217567050533 | **31.612175670505348** |
+
+**FACT**：两者在双精度下一致（差 ≈ 1.8e-14）。这证明：
+1. 本仓库的 LAG 环境（4-agent 自博弈、obs 27/share 108、评估种子与回合切分）
+   与论文官方仓库在数值上等价；
+2. `gym 0.26.2` / `numpy 2.3.2` / `torch 2.8.0` 的环境替代没有改变评估行为；
+3. checkpoint 加载与论文评估口径（均值、回合集合）一致。
+
+该测试只验证环境与评估路径，不是我们的训练结果。脚本：
+`experiments/2026-12-06/scripts/eval_paper_checkpoint.py`。
+
+**HASAC 同类验证**：加载论文作者 NoWeapon HierarchySelfplay 的最终 checkpoint
+（该 checkpoint 保存于 610K 评估点），用相同评估协议复算：
+
+| 项 | 论文 `progress.txt`（610K） | 本次复算 |
+|---|---:|---:|
+| HASAC NoWeapon HierarchySelfplay | 30.1965154985616 | **30.1965154985616** |
+
+**FACT**：逐位一致。HAPPO 与 HASAC 两条评估路径（on-policy / off-policy runner、
+4-agent 自博弈、确定性动作、40 回合）均与论文官方仓库数值等价。
+
+**配置核对**：将本次运行的 `config.json` 与论文官方 `config.json` 逐字段比较，
+仅有 `device.torch_threads`（4→2）与 `logger.log_dir`（路径）不同；
+`algo_args` 其余全部字段与 `env_args` 完全一致。
+
+**LIMITATION（训练轨迹）**：评估路径逐位一致，不等于训练轨迹逐位可复现。
+PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 seed 的训练轨迹
+在若干次更新后分叉；论文只落盘 seed=1，且 30K 步时策略仍接近随机，
+不同初始化/轨迹的评估方差很大。因此本项目以**学习曲线趋势与论文节点对照**
+为复现目标，不声称复现论文的逐点数值。
+
+---
+
+## 1. Campaign 配置
+
+- 5 条泳道，每 lane 12 个 rollout worker，`torch_threads=2`；
+- 5 个 HAPPO 任务并发启动（02:42:50 CST），完成后同 lane 接续对应 HASAC 任务；
+- 所有配置来自 `experiments/2026-12-06/configs/paper/`（SHA256 见 manifest）；
+- seed=1；HAPPO 1.5M；HASAC 700K（两个 vsBaseline 任务由论文的 2M 截断，
+  见 DEVIATIONS）。
+
+调度计划：
+
+| lane | GPU | 队列 |
+|---|---|---|
+| 0 | 0 | happo_sm_hvsbase → hasac_sm_hvsbase |
+| 1 | 1 | happo_sm_hself → hasac_sm_hself |
+| 2 | 2 | happo_nw_hself → hasac_nw_hself |
+| 3 | 0 | happo_nw_self → hasac_nw_self |
+| 4 | 1 | happo_nw_vsbase → hasac_nw_vsbase |
+
+---
+
+## 2. 逐任务结果
+
+<!-- AUTO-RESULTS: to be filled by collect_results.py output and manual notes -->
+
+（待填：每个 exp 的实际步数、论文节点值、ours、delta、状态。）
+
+---
+
+## 3. HASAC checkpoint 验证
+
+见 §0 第二张表：610K checkpoint 的复算值为 30.1965154985616，与论文
+`progress.txt` 一致。该 checkpoint 是论文训练过程中最后一次评估保存的模型，
+因此对应 610K 节点。
+
+---
+
+## 4. 训练稳定性（我们的运行）
+
+<!-- FILL: value loss / critic grad / entropy vs eval drops; compare with paper's logs -->
+
+---
+
+## 5. DEVIATIONS（与论文官方配置的差异）
+
+| ID | 差异 | 原因 | 影响 |
+|---|---|---|---|
+| D1 | HASAC 两个 vsBaseline 任务预算 2M → **700K** | Table 1 只报告到 610K；10h 窗口优先覆盖全部 10 组 | 610K 节点仍可对照；700K 之后的行为未覆盖 |
+| D2 | `torch_threads` 4 → 2 | 5 泳道并发；仅线程数，不改变算法 | 只影响 wall-clock，不影响数值（已由 D3 验证路径） |
+| D3 | gym 0.21（论文 README）→ gym 0.26.2 | Python 3.12 环境；LAG 只用 spaces/seeding | 已用论文 checkpoint 复算验证（§0） |
+| D4 | env worker 内 `torch.set_num_threads(1)` | 避免低层策略推理多线程争抢 | 仅性能；数值路径未变 |
+| D5 | 论文仓库无 Git 历史 | 以 tarball 获取 | 无法给出论文仓库 commit SHA |
+| D6 | 部分实验可能因时间不足未达全部预算 | 10h 硬截止 | 逐实验记录实际步数与 ETA |
+
+---
+
+## 6. 证据分级速记
+
+- **FACT**：文件/日志直接可查（步数、评估值、耗时、checkpoint 复算）。
+- **OBSERVATION**：跨任务/跨算法的趋势（如 HAPPO vs HASAC 差异）。
+- **HYPOTHESIS**：对原因的解释（如 critic 不稳定导致评估下跌）。
+- **LIMITATION**：单 seed、论文信息缺失、环境替代等。

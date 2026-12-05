@@ -8,6 +8,7 @@ one job at a time. Writes status to manifests/campaign_status.json.
 This scheduler never modifies training arguments beyond GPU / thread
 assignment; each job's config JSON is the traceable source of truth.
 """
+import argparse
 import csv
 import json
 import os
@@ -19,10 +20,17 @@ import time
 ROOT = "/root/autodl-tmp/our-HARL"
 EXP = os.path.join(ROOT, "experiments/2026-12-06")
 RUN_ONE = os.path.join(EXP, "scripts/run_one.sh")
-PLAN = os.path.join(EXP, "configs/campaign_plan.json")
-MANIFEST = os.path.join(EXP, "manifests/experiments.csv")
-STATUS = os.path.join(EXP, "manifests/campaign_status.json")
-LOG = os.path.join(EXP, "analysis/campaign.log")
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--plan", default=os.path.join(EXP, "configs/campaign_plan.json"))
+_ap.add_argument("--manifest", default=os.path.join(EXP, "manifests/experiments.csv"))
+_ap.add_argument("--status", default=os.path.join(EXP, "manifests/campaign_status.json"))
+_ap.add_argument("--log", default=os.path.join(EXP, "analysis/campaign.log"))
+_args, _ = _ap.parse_known_args()
+PLAN = _args.plan
+MANIFEST = _args.manifest
+STATUS = _args.status
+LOG = _args.log
 
 
 def load_manifest():

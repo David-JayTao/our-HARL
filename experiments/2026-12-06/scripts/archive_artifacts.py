@@ -16,7 +16,7 @@ ARCH = os.path.join(EXP, "artifacts")
 
 
 def latest_run_dir(exp_id):
-    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "seed-*"))
+    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "*", "*", "seed-*"))
     return max(pats, key=os.path.getmtime) if pats else None
 
 

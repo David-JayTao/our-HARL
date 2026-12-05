@@ -31,7 +31,7 @@ PAPER = {
 
 
 def latest_run_dir(exp_id):
-    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "seed-*"))
+    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "*", "*", "seed-*"))
     if not pats:
         return None
     return max(pats, key=os.path.getmtime)

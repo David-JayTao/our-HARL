@@ -44,9 +44,9 @@ def main():
 
     run_args = {"algo": args.algo, "env": "lag", "exp_name": args.exp_name}
     runner = RUNNER_REGISTRY[args.algo](run_args, algo_args, env_args)
-    runner.prep_rollout()
 
     if args.algo == "happo":
+        runner.prep_rollout()
         episodes = (
             int(algo_args["train"]["num_env_steps"])
             // int(algo_args["train"]["episode_length"])

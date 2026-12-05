@@ -60,7 +60,7 @@ PAPER["hasac"]["nw_self"] = [(-24.88, 130000), (-31.12, 370000), (7.82, 610000)]
 
 
 def find_run(exp_id):
-    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "seed-*"))
+    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "*", "*", "seed-*"))
     return max(pats, key=os.path.getmtime) if pats else None
 
 

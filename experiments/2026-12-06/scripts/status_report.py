@@ -10,7 +10,7 @@ EXP = os.path.join(ROOT, "experiments/2026-12-06")
 
 
 def latest_run(exp_id):
-    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "seed-*"))
+    pats = glob.glob(os.path.join(EXP, "runs", exp_id, "results", "lag", "*", "*", "*", "*", "*", "seed-*"))
     return max(pats, key=os.path.getmtime) if pats else None
 
 
@@ -89,7 +89,8 @@ def main():
             for line in open(launch):
                 if line.startswith("start="):
                     ts = line.strip().split("=", 1)[1]
-                    t0 = time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%S"))
+                    from datetime import datetime
+                    t0 = datetime.fromisoformat(ts).timestamp()
                     elapsed = f"{(time.time()-t0)/3600:.1f}h"
         except OSError:
             pass
