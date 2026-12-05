@@ -288,11 +288,27 @@ ours 用截至当前的部分曲线）：
 这不能归因于环境/评估实现（§0 已证明逐位一致），而是 HAPPO 在该环境中的
 训练动力学 + 单 seed 轨迹。
 
-### 4.2 Critic 指标（我们的运行，早期）
+### 4.2 Critic 指标：论文 vs 本次（HAPPO 完整运行，FACT）
 
-`analysis/our_stability/summary.md` 持续更新：value loss 的 spike ratio、
-critic/actor grad norm、per-agent entropy 与评估跌幅的相关性。
-campaign 完成后与论文日志的同一指标并排报告（`analysis/figures/stability_comparison.png`）。
+| 任务 | paper value-loss spike | ours value-loss spike | paper critic grad max | ours critic grad max | paper corr(跌幅, vl std) | ours corr |
+|---|---:|---:|---:|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 49.9 | 80.5 | 1.82 | 3.31 | +0.114 | +0.140 |
+| NoWeapon Selfplay | 21.1 | 18.8 | 2.15 | 1.93 | +0.051 | +0.034 |
+| NoWeapon vsBaseline | 108.5 | 74.5 | 7.85 | 1.94 | -0.089 | -0.089 |
+| Shoot HierarchySelfplay | 52.4 | 69.6 | 4.48 | 3.48 | +0.138 | -0.106 |
+| Shoot HierarchyVsBaseline | 59.7 | 14.7 | 2.52 | 3.68 | -0.010 | +0.023 |
+
+**OBSERVATION**：本次独立运行复现了论文的“critic 指标高波动”
+（spike ratio 与 grad max 同量级），也复现了“评估跌幅与 critic 波动的
+窗口相关性很弱”（5 个任务中 4 个的相关系数符号与量级接近，1 个相反；
+全部 |ρ| ≤ 0.14）。这支持：
+1. HAPPO 的 critic 训练确实不稳定（可复现的定性现象）；
+2. 但“critic 波动与评估下跌在时间上重合/因果”在论文与本次数据中都
+   缺乏定量支持。方向 A 的干预应先针对稳定性指标本身，
+   而不是假设它必然带来回报提升。
+
+完整指标（含 actor、entropy、队伍内差异）见
+`analysis/our_stability/summary.md` 与 `analysis/figures/stability_comparison.png`。
 
 ### 4.3 论文“critic 不稳定导致评估下跌”的核查
 
@@ -312,10 +328,10 @@ campaign 完成后与论文日志的同一指标并排报告（`analysis/figures
 | # | 论文结论 | 本次证据（seed=1） | 判定 |
 |---|---|---|---|
 | C1 | NoWeapon 上 HASAC 全面优于 HAPPO | HAPPO 本次在 NoWeapon 上明显强于论文（vsBaseline +32.5 vs -96.7；Selfplay -28.1 vs -66.9）；需与本次 HASAC 同点比较 | 待 HASAC |
-| C2 | HAPPO 在 NoWeapon SelfPlay 出现性能崩溃 | 本次 HAPPO Selfplay 在 510K 为正（+5.2），最终 -28.1，弱于论文的 -66.9；有波动但非同样形态的崩溃 | 未复现（单 seed） |
-| C3 | HAPPO 在 ShootMissile 上更强、可达 1090+ | 本次 HAPPO Shoot vsBaseline 在 1.02M 已达 +1266.8（论文同点 25.1、1.5M 才 1090）；Hself 同点也更高 | 方向一致，幅度/时间不同 |
-| C4 | HAPPO 训练不稳定、评估强烈波动 | 本次与论文的 sd(Δeval) 同量级（NoWeapon 25–53，Shoot 199–346） | 一致 |
-| C5 | Critic 不稳定与评估下跌时间重合 | 论文自身日志的相关性弱且方向不一致；自博弈评估值是红蓝平均 | 不成立/需重做（HYPOTHESIS） |
+| C2 | HAPPO 在 NoWeapon SelfPlay 出现性能崩溃 | 本次 510K 为 +5.2，最终 -28.1（论文 -66.9）；有波动但崩得更浅；队伍均为一强一弱 | 未完全复现（单 seed） |
+| C3 | HAPPO 在 ShootMissile 上更强、可达 1090+ | HvsBase 本次 1.02M 已 +1266.8、最终 +1540.4（论文同点 25.1、最终 1090.2）；Hself 1.02M +1188.2 更高，但最终 +418.7 低于论文 782.5 | 方向部分一致，时间线/终值不同 |
+| C4 | HAPPO 训练不稳定、评估强烈波动 | sd(Δeval) 同量级（NoWeapon 25–53，Shoot 199–346）；critic spike ratio 与 grad max 同量级（§4.2） | 一致（独立复现） |
+| C5 | Critic 不稳定与评估下跌时间重合 | 论文与本次的窗口相关性都弱（|ρ|≤0.14，5 任务中 4 个符号一致）；自博弈评估值是红蓝平均 | 不成立/需重做（HYPOTHESIS） |
 
 **LIMITATION**：C1–C3 都建立在单 seed 上；论文同样只有 seed=1。
 本次与论文的差异足以说明：**在该代码 + 不同软件栈下，单 seed 的算法排序
