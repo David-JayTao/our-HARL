@@ -31,13 +31,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--npz", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--nvec", default="3,5,3",
+                    help="comma-separated action cardinalities (length = action dims)")
     args = ap.parse_args()
 
     d = np.load(args.npz)
     acts = d["actions"]
     rews = d["rewards"]
     T, A, D = acts.shape
-    nvec = [3, 5, 3]
+    nvec = [int(x) for x in args.nvec.split(",")]
+    if len(nvec) != D:
+        raise SystemExit(f"--nvec has {len(nvec)} dims but actions have {D}")
 
     pairs = [(i, j) for i in range(A) for j in range(i + 1, A)]
     within = [(0, 1), (2, 3)]
