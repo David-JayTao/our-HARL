@@ -16,26 +16,27 @@
 | hasac_nw_vsbase | completed_no_final_eval | 610000/700000 | 31.111046520276027 | 1.6 |
 | hasac_sm_hself | completed_no_final_eval | 610000/700000 | 641.0545277611691 | 2.6125 |
 | hasac_sm_hvsbase | completed_no_final_eval | 610000/700000 | 396.4689649930592 | 1.8647222222222222 |
-| happo_nw_hself_s2 | partial | 690000/1500000 | -69.7859279250458 | — |
-| happo_nw_self_s2 | partial | 960000/1500000 | -16.81028702567176 | — |
+| happo_nw_hself_s2 | completed | 1500000/1500000 | -89.67320987603271 | 3.483888888888889 |
+| happo_nw_self_s2 | completed | 1500000/1500000 | 9.260527270699908 | 2.567222222222222 |
 | happo_nw_vsbase_s2 | completed | 1500000/1500000 | 30.6786053121286 | 2.671666666666667 |
 | happo_sm_hself_s2 | missing | 0/1500000 | — | — |
 | happo_sm_hvsbase_s2 | missing | 0/1500000 | — | — |
 | hasac_nw_hself_s2 | missing | 0/700000 | — | — |
-| hasac_nw_self_s2 | partial | 490000/700000 | -19.74112606372393 | — |
+| hasac_nw_self_s2 | completed_no_final_eval | 610000/700000 | 0.19966109626768969 | 2.6058333333333334 |
 | hasac_nw_vsbase_s2 | missing | 0/700000 | — | — |
-| hasac_sm_hself_s2 | partial | 250000/700000 | 589.0861222234238 | — |
+| hasac_sm_hself_s2 | completed_no_final_eval | 610000/700000 | 851.334026428826 | 2.5855555555555556 |
 | hasac_sm_hvsbase_s2 | completed_no_final_eval | 610000/700000 | 606.6316905740761 | 1.9088888888888889 |
-| a2_critic_epoch3 | partial | 120000/510000 | 6.509314290682658 | — |
+| a2_critic_epoch3 | completed | 510000/510000 | -15.671023727474402 | 0.935 |
 | a2_critic_epoch8 | missing | 0/510000 | — | — |
-| a3_no_valuenorm | partial | 120000/510000 | 1.5025752743464935 | — |
-| a3_huber_delta1 | missing | 0/510000 | — | — |
-| a4_critic_lr2.5e-4 | missing | 0/510000 | — | — |
+| a3_no_valuenorm | completed | 510000/510000 | 7.527264716327862 | 0.8480555555555556 |
+| a3_huber_delta1 | completed | 510000/510000 | -5.622552615430656 | 0.8913888888888889 |
+| a4_critic_lr2.5e-4 | completed | 510000/510000 | 10.347670995701316 | 0.8077777777777778 |
+| a3_no_valuenorm_s2 | completed | 510000/510000 | -10.322035745332514 | 0.8636111111111111 |
 
-- 完成计划预算（末次评估到达计划步数）：['happo_nw_hself', 'happo_nw_self', 'happo_nw_vsbase', 'happo_sm_hself', 'happo_sm_hvsbase', 'happo_nw_vsbase_s2']
-- 训练完成但末次评估低于计划步数（HASAC 每 120K 才评估）：['hasac_nw_hself', 'hasac_nw_self', 'hasac_nw_vsbase', 'hasac_sm_hself', 'hasac_sm_hvsbase', 'hasac_sm_hvsbase_s2']
-- 部分完成（仍在运行或已停止）：['happo_nw_hself_s2', 'happo_nw_self_s2', 'hasac_nw_self_s2', 'hasac_sm_hself_s2', 'a2_critic_epoch3', 'a3_no_valuenorm']
-- 未启动：['happo_sm_hself_s2', 'happo_sm_hvsbase_s2', 'hasac_nw_hself_s2', 'hasac_nw_vsbase_s2', 'a2_critic_epoch8', 'a3_huber_delta1', 'a4_critic_lr2.5e-4']
+- 完成计划预算（末次评估到达计划步数）：['happo_nw_hself', 'happo_nw_self', 'happo_nw_vsbase', 'happo_sm_hself', 'happo_sm_hvsbase', 'happo_nw_hself_s2', 'happo_nw_self_s2', 'happo_nw_vsbase_s2', 'a2_critic_epoch3', 'a3_no_valuenorm', 'a3_huber_delta1', 'a4_critic_lr2.5e-4', 'a3_no_valuenorm_s2']
+- 训练完成但末次评估低于计划步数（HASAC 每 120K 才评估）：['hasac_nw_hself', 'hasac_nw_self', 'hasac_nw_vsbase', 'hasac_sm_hself', 'hasac_sm_hvsbase', 'hasac_nw_self_s2', 'hasac_sm_hself_s2', 'hasac_sm_hvsbase_s2']
+- 部分完成（仍在运行或已停止）：无
+- 未启动：['happo_sm_hself_s2', 'happo_sm_hvsbase_s2', 'hasac_nw_hself_s2', 'hasac_nw_vsbase_s2', 'a2_critic_epoch8']
 
 ## Q4 与论文节点的对照
 
@@ -58,7 +59,7 @@
 
 ## Q8 全量耗时
 
-- 已完成/已运行实验的 wall-clock 总和：30.1 lane-hours；
+- 已完成/已运行实验的 wall-clock 总和：45.6 lane-hours；
 - 5 泳道并行时的 campaign 实际跨度见 `campaign_status.json` 的起止时间；
 - 单 lane 理论总和 = Σ(HAPPO 1.5M + HASAC 700K) ≈ 21 h（见 hardware_benchmark.md）。
 
@@ -70,8 +71,8 @@
 
 ## Q10 瓶颈
 
-- campaign 窗口均值：GPU0/1/2 = 20.6/18.7/15.1% 利用率；
-- 训练进程 CPU 合计 3215%（约 32 核），load1 46.1，内存 41.8 GB；
+- campaign 窗口均值：GPU0/1/2 = 20.3/18.5/14.9% 利用率；
+- 训练进程 CPU 合计 3186%（约 32 核），load1 45.7，内存 41.6 GB；
 - HAPPO：CPU 侧 JSBSim + 主进程串行数据搬运是瓶颈；
 - HASAC：每步约 1 次梯度更新，5 泳道下 actor 单次更新约 65–80 ms，GPU/主进程是瓶颈。
 

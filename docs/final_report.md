@@ -97,8 +97,8 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
 
 **种子方差（seed1 vs seed2）**：HAPPO NoWeapon vsBaseline 在 seed1/seed2
 的 1.02M 为 31.79/29.82（稳定在 +30 附近），支持“本次 HAPPO 学会该任务”
-不是单 seed 偶发；自博弈 HierarchySelfplay 在 270K 为 -67.6/-177.3，
-方差 >100；NoWeapon Selfplay 1.5M 为 -28.1/+9.3（论文 -66.9）；
+不是单 seed 偶发；自博弈 HierarchySelfplay 在 270K 为 -67.6/-177.3、1.44M 为 -14.0/-146.8、
+1.47M 为 -9.5/-90.9、1.5M 为 -16.2/-89.7（论文 31.6），方差 >70；NoWeapon Selfplay 1.5M 为 -28.1/+9.3（论文 -66.9）；
 HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）；HASAC Shoot HierarchySelfplay 610K 为 641.1/851.3（论文 918.7），seed 差 210。
 **HASAC/自博弈的单 seed 节点值不能作为算法结论**。
 
@@ -247,7 +247,7 @@ HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）；HASAC Shoot Hier
 - **偏差 D2–D4**：torch_threads 4→2、gym 0.21→0.26、env worker
   `torch.set_num_threads(1)`；仅性能/环境替代，六条 checkpoint 复算证明
   评估路径不变。
-- **限制**：seed1 全量、seed2 4 完成/2 部分；A 消融为单任务（A3NV 已补 seed2 复现，见 §5.1）；论文缺失超参数/硬件/种子说明；
+- **限制**：seed1 全量、seed2 6/6 完成；A 消融为单任务（A4 仅单 seed；A3NV 有 seed2 但回报未复现）；论文缺失超参数/硬件/种子说明；
   训练轨迹跨软件版本不可逐位复现；Shoot 任务对轨迹敏感。
 - **失败记录**：`docs/failures.md`（F-PUSH 权限、F-EVAL-1/2、F-BUF、
   F-SYNC-EVAL）。
@@ -269,14 +269,13 @@ HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）；HASAC Shoot Hier
 
 1. **十组实验分别完成多少？** seed1 十组全部完成计划预算
    （HAPPO 5×1.5M；HASAC 5×700K；HASAC 最后评估在 610K，训练跑满 700K）。
-   seed2 运行 6 个任务：5 个完成（happo_nw_vsbase、happo_nw_self、
-   hasac_nw_self、hasac_sm_hvsbase、hasac_sm_hself），1 个部分
-   （happo_nw_hself），实际步数见 `analysis/results_summary.csv`。
-2. **哪些完整达到论文训练预算？** seed1 全部；seed2 为上面 5 个任务
-   （HASAC 三个的末次评估在 610K，训练跑满 700K）。
-3. **哪些没完成？** 未启动：happo_sm_hself_s2、happo_sm_hvsbase_s2、
-   hasac_nw_hself_s2、hasac_nw_vsbase_s2；部分：happo_nw_hself_s2
-   （按实际步数记录，未把截断当完成）。
+   seed2 运行 6 个任务：**6 个全部完成**（happo_nw_vsbase、happo_nw_self、
+   happo_nw_hself、hasac_nw_self、hasac_sm_hvsbase、hasac_sm_hself）。
+2. **哪些完整达到论文训练预算？** seed1 十组、seed2 六组全部训练完成
+   （HAPPO 1.5M；HASAC 700K；HASAC 末次评估在 610K）。
+3. **哪些没完成？** 未启动的 4 个任务：happo_sm_hself_s2、
+   happo_sm_hvsbase_s2、hasac_nw_hself_s2、hasac_nw_vsbase_s2；
+   已运行的 16 组（seed1 10 + seed2 6）无部分完成。
 4. **与论文差多少？** 见 §2 与 `analysis/paper_comparison.md`：
    HASAC NoWeapon 在 seed1 为 +0.3～+1.7（seed2 Selfplay +0.20）；HAPPO −364～+1242（单 seed，方差大）。
 5. **HAPPO 每轮多少秒？** rollout 4.42–7.52 s + train 0.17–0.36 s

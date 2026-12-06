@@ -1,8 +1,7 @@
 # LAG 论文复现结果（HAPPO / HASAC，2026-12-06 campaign）
 
 状态：**seed1 十组已完成**（2026-12-06 08:48:36，总时长 6.10 h）；
-seed2 运行 6 个任务：4 个完成、2 个部分（截至 11:45，见 §2.2）。所有数字
-标注来源。论文 Table 1 的数值是**论文报告值**，不是我们的结果。
+seed2 运行 6 个任务，**全部完成**（RC=0；见 §2.2）。所有数字标注来源。论文 Table 1 的数值是**论文报告值**，不是我们的结果。
 
 ---
 
@@ -307,6 +306,8 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | HAPPO NoWeapon vsBaseline @510K | +31.70 | **+31.36** | 差异 -0.33，跨种子稳定 |
 | HAPPO NoWeapon HierarchySelfplay @270K | -67.63 | **-177.31** | 单点差异 >100，轨迹方差大 |
 | HAPPO NoWeapon HierarchySelfplay @600K | -58.36 | -81.89 | 差 23.5 |
+| HAPPO NoWeapon HierarchySelfplay @1.5M | -16.24 | **-89.67** | 论文 31.61；seed 差 73.4 |
+| HAPPO NoWeapon HierarchySelfplay @1.44M | -13.99 | **-146.76** | 单点差 132.8，极端种子方差 |
 | HAPPO NoWeapon Selfplay @360K | -12.0（390K） | +9.20 | 自博弈方差大 |
 | HAPPO NoWeapon Selfplay @510K | +5.16 | **+6.95** | 差 1.8，该节点跨种子稳定 |
 | HAPPO NoWeapon Selfplay @840K | -16.36 | +6.94 | 差 23.3 |
@@ -323,17 +324,18 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 **OBSERVATION**：
 - `NoWeapon vsBaseline` 的 HAPPO 结果在两个 seed 下都稳定在 +30 左右，
   说明“本次 HAPPO 能学会该任务”不是单 seed 偶发（与论文的 -95 形成对比）。
-- 自博弈任务的训练曲线在种子间差异很大（尤其 HierarchySelfplay），
-  单 seed 的节点数值不可作为算法结论。
+- 自博弈任务的训练曲线在种子间差异很大：`nw_hself` 1.5M 为 -16.2/-89.7
+  （论文 +31.6），`nw_self` 1.5M 为 -28.1/+9.3（论文 -66.9）。单 seed 的
+  节点数值不可作为算法结论。
 - HASAC NoWeapon Selfplay 在两个 seed 下分别为 -8.14/+3.37（250K）、
   +8.12/+0.20（610K）；论文为 -14.04、最终 7.82。量级一致但轨迹不同；
   610K 的 seed 差 7.9 分，说明“HASAC 高度复现”是 seed1 的结论，
   不能当作逐点可重复。
 - **NoWeapon Selfplay @510K 的跨种子差仅 1.8 分**，因此方向 A 的 510K
   消融可以与该节点比较；但这是两个 seed 的观察，不是置信区间。
-- **seed2 完成情况（11:30）**：`happo_nw_vsbase`、`happo_nw_self`、
-  `hasac_nw_self`、`hasac_sm_hvsbase`、`hasac_sm_hself` 已完成（RC=0）；
-  仅 `happo_nw_hself` 仍在运行，按实际步数记录。
+- **seed2 完成情况（11:40）**：6 个任务全部完成（RC=0）：
+  `happo_nw_vsbase`、`happo_nw_self`、`happo_nw_hself`、`hasac_nw_self`、
+  `hasac_sm_hvsbase`、`hasac_sm_hself`。
 
 ## 3. HASAC checkpoint 验证
 
