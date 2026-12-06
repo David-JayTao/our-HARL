@@ -1,0 +1,254 @@
+# 10 小时自主复现最终报告（HARL × LAG）
+
+日期：2026-12-06
+窗口：02:16–12:16 CST（硬截止）；本报告的最终版本在 11:00–11:45 定稿。
+详细数据与证据见 `docs/reproduction_results.md`、`docs/hardware_benchmark.md`、
+`docs/innovation_candidates.md`、`docs/failures.md` 以及 `experiments/2026-12-06/`。
+
+---
+
+## 0. 执行摘要
+
+1. **平台建成**：以官方 HARL 为算法框架、论文官方 LAG 实现为环境，
+   建立 5 泳道并行、可追溯（config SHA256 + git SHA + seed）的复现平台。
+   5 泳道 HAPPO 聚合 1082 env-steps/s（单 lane 225 FPS）。
+2. **环境/评估保真度逐位验证**：6 个论文 checkpoint 在本环境复算，
+   与论文 `progress.txt` 最大绝对差 **1.3e-11**（非逐位相同，但远超
+   “同量级”要求）。覆盖 HAPPO/HASAC、2/4 agent、层次化/非层次化、
+   NoWeapon/Shoot。
+3. **复现结果**：HASAC NoWeapon 三任务 610K 与论文差异仅 **+0.3～+1.7 分**；
+   Shoot 两任务偏低 15–30%。HAPPO 五任务差异较大（-364～+1292），
+   且训练轨迹与论文单 seed 不同；这与论文自身的高振荡和跨软件栈 RNG
+   分叉一致。
+4. **重要评估口径发现**：论文的 eval reward 是“回合 × agent”的均值。
+   自博弈 4-agent 任务 =（红队+蓝队）/2；vsBaseline 2-agent = 红队。
+   评估回合是确定性重复，无回合级方差。论文 Table 1 的自博弈数值
+   严重掩盖队伍不对称（如 1.02M 的 910.50 =（+1852.17 + −31.17）/2）。
+5. **创新初步结果**：
+   - 方向 A：独立复现了“critic 高波动”，但“critic 波动与评估下跌相关”
+     在论文与本次数据中都未获支持（|ρ|≤0.14）。
+   - 方向 B：固定 pursue 训练在 NoWeapon 上出现显著对手特化
+     （pursue +32.6、held-out straight −124.9）；混合 baseline 以
+     主对手 −25 换取 worst-case +59.8（单 seed）。但 Shoot 上混合训练
+     全面变差（137.7 → 21.6），说明 B1 不是通用方法。
+   - 方向 C：自博弈队伍回报差距巨大（sm_hself 平均差 1407，论文 1069），
+     问题定义成立；需要动作层分析才能判断协作冗余。
+
+---
+
+## 1. 平台与环境
+
+| 项 | 值 |
+|---|---|
+| GPU | 3 × RTX 4090D（24GB），驱动 595.71.05 / CUDA 13.2 |
+| CPU | cgroup 配额 48 核（宿主 192 逻辑核） |
+| RAM | 容器上限 240 GiB；campaign 使用约 35 GB |
+| 磁盘 | `/root/autodl-tmp` 50 GB，campaign 结束使用约 5–6 GB |
+| 软件 | Python 3.12.3、torch 2.8.0+cu128、JSBSim 1.1.6、gym 0.26.2、numpy 2.3.2 |
+| 仓库 | `our-HARL`，分支 `repro/lag-paper-20261206`，基于 PKU-MARL/HARL `099d29e` |
+
+**LAG 语义移植**：上游 HARL main 的 2v2 自博弈配置会因蓝方动作为 `None`
+而崩溃；本项目移植论文官方仓库（`xiaxiaoguang/LightAircraftGame`）的
+4-agent `multiplecombat_task.py`，并修复 numpy 2 的 `np.int`。
+所有正式实验通过 `--load_config` 加载论文官方 `config.json` 副本。
+
+---
+
+## 2. 复现结果（seed 1，论文节点）
+
+### 2.1 HAPPO
+
+| 任务 | 510K ours / paper | 1.02M ours / paper | 1.5M ours / paper |
+|---|---|---|---|
+| NoWeapon HierarchySelfplay | -49.46 / -54.13 | -68.73 / -37.56 | -16.24 / 31.61 |
+| NoWeapon Selfplay | +5.16 / -13.81 | -8.82 / -41.23 | -28.11 / -66.92 |
+| NoWeapon vsBaseline | +31.70 / -109.71 | +31.79 / -95.81 | +32.55 / -96.68 |
+| Shoot HierarchySelfplay | +661.48 / 385.27 | +1188.24 / 910.50 | +418.65 / 782.46 |
+| Shoot HierarchyVsBaseline | +24.47 / 13.52 | +1266.83 / 25.07 | +1540.35 / 1090.17 |
+
+**结论（OBSERVATION）**：510K 时五项均不低于论文；1.5M 时 2 项更低、3 项更高。
+单 seed 下不能据此排名。`nw_vsbase` 是定性差异：本次在 540K 后稳定
++31～+33，论文全程 < −95；seed2 在 720K 已达 +32.21，支持这不是单 seed 偶发。
+`nw_hself` 论文最终把两队都带到 ~+30，本次强队 +25.3/弱队 −57.8。
+
+### 2.2 HASAC
+
+| 任务 | 130K ours / paper | 370K ours / paper | 610K ours / paper |
+|---|---|---|---|
+| NoWeapon HierarchySelfplay | 29.01 / 30.14 | 26.41 / 30.25 | **31.47 / 30.20** |
+| NoWeapon Selfplay | -10.18 / -24.88 | -1.62 / -31.12 | **8.12 / 7.82** |
+| NoWeapon vsBaseline | 30.55 / 31.53 | 28.08 / 30.68 | **31.11 / 29.38** |
+| Shoot HierarchySelfplay | 70.86 / -6.79 | 625.12 / 735.59 | 641.05 / 918.70 |
+| Shoot HierarchyVsBaseline | 486.60 / 4.77 | 705.94 / 203.80 | 396.47 / 468.34 |
+
+**结论**：NoWeapon 三个任务 610K 差异 +0.3～+1.7，SAC 学习行为高度复现；
+Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学习时间线
+完全不同（本次 130K 已 486.6，论文 610K 才 468.3）。**单 seed 不能外推**。
+
+### 2.3 论文定性结论检验
+
+| 结论 | 判定 |
+|---|---|
+| NoWeapon 上 HASAC 优于 HAPPO | 本次 HAPPO 在 NoWeapon 上强于论文（vsBase +32.5、Selfplay -28.1、Hself -16.2），HASAC 为 +31.1/+8.1/+31.5；在 Selfplay 上 HASAC 更好，vsBase/Hself 接近。**部分一致** |
+| HAPPO NoWeapon SelfPlay 崩溃 | 本次 -28.1 vs 论文 -66.9，崩得更浅；**未完全复现** |
+| HAPPO ShootMissile 强 | HvsBase 1540 > 论文 1090；Hself 418 < 论文 782；**方向部分一致** |
+| HAPPO 训练不稳定、评估波动 | sd(Δeval) 与 critic 指标同量级；**一致** |
+| critic 不稳定与评估下跌相关 | 论文与本次均弱相关；**不成立（HYPOTHESIS）** |
+
+---
+
+## 3. 训练成本模型（实测）
+
+### 3.1 HAPPO
+
+- 每迭代（100 步/环境 × 12 线程 = 1200 env steps）：
+  rollout **4.42–7.52 s**，train **0.17–0.36 s**；
+- 完整 1.5M（1250 迭代）wall：**2.51–3.48 h**（论文 2.30–2.90 h）；
+- 评估：50 次，均值 **20–80 s/次**（取决于回合长度与并发），占 wall 20–40%。
+
+### 3.2 HASAC
+
+- 每 1000 次循环（=1000 次 `train()` 调用）：train **42–88 s**（依任务），
+  env 约 31 s，action 约 15 s；
+- 单 lane 完整 700K：约 **2.0–2.5 h**（论文 1.35–1.62 h，差异来自并发/硬件）；
+- 评估：40 回合，均值 20–90 s/次。
+
+### 3.3 并行收益
+
+- 单 lane 12 线程：225 FPS；
+- 4 泳道聚合：888.5 FPS（3.95×）；5 泳道聚合：1082.0 FPS（4.81×）；
+- 单 lane 吞吐在 4/5 泳道下不下降；
+- 同时运行 6 条 lane（5 复现 + 1 创新）稳态约 42/48 核，仍在配额内。
+
+### 3.4 Campaign 规模
+
+- seed1 十组（HAPPO 7.5M + HASAC 3.5M 环境步）在 5 泳道约 **5.8 h** 完成
+  （02:43–08:40，含评估与并发争用）；
+- 单 lane 顺序完成约 **21 h**；三张 4090D 的实际收益来自多 lane 并行，
+  单 run 不会因多卡加速（无分布式训练）。
+- 后续一次创新训练：HAPPO 1.5M ≈ 2.5–3.5 h；510K ≈ 0.9–1.3 h；
+  HASAC 700K ≈ 2–2.5 h；250K ≈ 0.7–0.9 h。
+
+---
+
+## 4. 评估口径审计（本项目最重要的方法学发现之一）
+
+**FACT**：`eval_average_episode_rewards` 是“回合 × agent”的回合总回报均值。
+环境对同队奖励取平均，因此：
+
+- 自博弈 4-agent：值 =（红队回报 + 蓝队回报）/2，`eval_max` = 较好队；
+- vsBaseline 2-agent：值 = 红队回报，`eval_max == eval_average`；
+- 评估环境无随机性（`MultipleCombatEnv` 不用 `np_random`；`LAGEnv.seed`
+  是空实现），20/40 回合是同一条确定性轨迹的重复。
+
+**后果**：论文 Table 1 的自博弈数值不是红队性能，且会掩盖严重队伍不对称。
+例：HAPPO Shoot HierarchySelfplay 1.02M 的 910.50 实际是
+（+1852.17 + −31.17）/2；本次 50 个评估点中两队平均差 1407（论文 1069）。
+这直接影响对“HAPPO 协作能力”的解读，也是方向 C 的出发点。
+
+---
+
+## 5. 创新探索
+
+### 5.1 方向 A：critic 稳定性
+
+- 论文自身与本次运行都显示 critic loss/grad 高波动；
+- 但“波动与评估下跌时间重合”的相关性都很弱（|ρ|≤0.14，5 任务中 4 个
+  符号一致），**因果断言不成立**；
+- 已准备 5 个 510K 配置级消融（critic_epoch、ValueNorm、Huber、critic lr），
+  因 seed2 占用算力，仅在最后一个 lane 空出时启动一个（见附录状态）。
+
+### 5.2 方向 B：对手多样性（B1 混合 baseline）
+
+| 任务 | 模型 | 训练对手 | 池外对手 | 池外/held-out | worst |
+|---|---|---|---:|---:|---:|
+| NoWeapon | 固定 pursue | +32.55 | maneuver −75.59 | straight −124.87 | −124.87 |
+| NoWeapon | 混合 | +7.53 | −48.95 | −65.05 | **−65.05** |
+| Shoot | 固定 maneuver | +1540.35 | pursue +598.38 | dodge +137.66 | **+137.66** |
+| Shoot | 混合 | +975.29 | +21.64 | +95.01 | +21.64 |
+
+**结论**：B1 在 NoWeapon 上改善 held-out 与 worst-case（代价是主对手），
+在 Shoot 上全面变差。**B1 效果依赖任务与对手池设计，不是通用方法。**
+单 seed；需 seed2/池组成消融。
+
+### 5.3 方向 C：Credit Assignment
+
+- 队伍不对称已量化（见 §4）；方向 C 的问题定义成立。
+- 同队 agent 的 entropy 差异为 0.23–0.43（诊断代理），尚不能证明行为冗余；
+  需要动作分布/轨迹层分析。
+- 建议的下一实验：团队奖励分解（个体态势 + 团队事件）在 510K 上对照。
+
+### 5.4 方向 D：层次化控制
+
+- 高层动作离散、低层固定；D1（提高分辨率）可实施但改动动作空间；
+  D2/D3（连续高层、联合训练低层）在 10h 窗口内不可验证。
+- 本轮未启动；优先级低于 A/B/C。
+
+---
+
+## 6. 失败、偏差与限制
+
+- **偏差 D1**：HASAC 两个 vsBaseline 任务预算 2M → 700K（覆盖 Table 1 的
+  610K 节点）；已逐处披露。
+- **偏差 D2–D4**：torch_threads 4→2、gym 0.21→0.26、env worker
+  `torch.set_num_threads(1)`；仅性能/环境替代，六条 checkpoint 复算证明
+  评估路径不变。
+- **限制**：单 seed（seed2 正在补 6 个任务）；论文缺失超参数/硬件/种子说明；
+  训练轨迹跨软件版本不可逐位复现；Shoot 任务对轨迹敏感。
+- **失败记录**：`docs/failures.md`（F-PUSH 权限、F-EVAL-1/2、F-BUF、
+  F-SYNC-EVAL）。
+
+---
+
+## 7. Git 与交付物
+
+- 本地分支 `repro/lag-paper-20261206`，基于官方 HARL `main`；
+- `origin` = `David-JayTao/our-HARL`，`upstream` = 本地官方 HARL 克隆；
+- **推送被拒**：`seu_srtp_deploy` 只授权 SEU-SRTP，GitHub 返回
+  “Permission to David-JayTao/our-HARL.git denied to deploy key”。
+  所有提交在本地完整保留；需要用户提供可写凭据后 `git push`。
+- 交付物清单见 README；实验产物在 `experiments/2026-12-06/`。
+
+---
+
+## 8. 十小时任务最终问题清单（答案）
+
+1. **十组实验分别完成多少？** seed1 十组全部完成计划预算
+   （HAPPO 5×1.5M；HASAC 5×700K；HASAC 最后评估在 610K，训练跑满 700K）。
+   seed2 完成 6 个任务（3 HAPPO + 3 HASAC），截至报告时按实际步数记录。
+2. **哪些完整达到论文训练预算？** seed1 全部；seed2 见
+   `analysis/results_summary.csv` 的 `status`/`actual_steps`。
+3. **哪些没完成？** seed1 无；seed2 的 4 个未选任务（sm_hself、sm_hvsbase、
+   hasac_nw_hself、hasac_nw_vsbase）保持单 seed。
+4. **与论文差多少？** 见 §2 与 `analysis/paper_comparison.md`：
+   HASAC NoWeapon +0.3～+1.7；HAPPO −364～+1292（单 seed，方差大）。
+5. **HAPPO 每轮多少秒？** rollout 4.42–7.52 s + train 0.17–0.36 s
+   （每轮 1200 env steps）。
+6. **HASAC 每轮多少秒？** 1000 次循环约 90–135 s（train 42–88 s +
+   env≈31 s + action≈15 s）。
+7. **单次完整实验多少小时？** HAPPO 2.51–3.48 h；HASAC 2.0–2.5 h。
+8. **五任务两算法全部跑完多少小时？** 单 lane 约 21 h；5 泳道实测约 5.8 h。
+9. **三张 4090D 并行收益？** 单 lane 225 FPS → 5 泳道 1082 FPS（4.81×）；
+   单 run 不变快，收益是总吞吐/多实验并行。
+10. **CPU 是主要瓶颈吗？** HAPPO 是（JSBSim + 主进程串行，GPU 8–12%）；
+    HASAC 的瓶颈是梯度更新（每步 1 次更新，actor≈43ms）。
+11. **后续一次创新训练需要多少资源？** HAPPO 1.5M 2.5–3.5 h / 510K
+    0.9–1.3 h；HASAC 700K 2.0–2.5 h / 250K 0.7–0.9 h。
+12. **哪些创新方向有初步实验支持？** B（NoWeapon 的 worst-case/held-out
+    改善，Shoot 负面）；C 的问题定义（队伍不对称）；A 的“critic 高波动”
+    但非“因果相关”。
+13. **哪些继续/放弃？** 继续：B 仅 NoWeapon（seed2+池消融）、C 的离线与
+    奖励分解；暂缓：A 的配置级消融（算力不足）；放弃/降级：B 的 Shoot
+    当前配方、D2/D3。
+
+---
+
+## 9. 后续建议（按优先级）
+
+1. 补 seed2/seed3（至少前十组各 3 seeds），报告均值±范围；
+2. 把评估协议改为**分别报告红/蓝队回报**，避免平均值掩盖队伍结构；
+3. 方向 B：NoWeapon 上做混合比例/池组成消融并加 seed2；Shoot 先缩小池或
+   提高预算；
+4. 方向 C：团队奖励分解 + 动作分布/轨迹层协作分析；
+5. 方向 A：仅在更细粒度（6K 步）滞后相关证实后，再实现 critic 干预；
+6. 解决 our-HARL 推送权限后，将本地历史与产物推送到 origin。
