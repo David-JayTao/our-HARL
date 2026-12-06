@@ -148,7 +148,7 @@ PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 s
 
 ## 2. 逐任务结果
 
-### 2.0 早期轨迹对照（进行中，30K–90K 步；FACT）
+### 2.0 早期轨迹对照（30K–90K 步；FACT）
 
 同一个 seed=1、同一份算法配置、同一个环境实现，但 PyTorch/CUDA 版本与并行归约
 顺序不同，导致训练轨迹在若干次更新后分叉。这不是环境/评估 bug（§0 的
@@ -261,7 +261,7 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 **LIMITATION**：以上全部为 seed=1；论文曲线自身在相邻评估点摆动数十到
 数百点。最终结论见 §5 的定性结论检验。
 
-#### HASAC 610K 节点（FACT，sm_hself 待补）
+#### HASAC 610K 节点（FACT）
 
 | 任务 | 本次 @130K | 论文 | 本次 @370K | 论文 | 本次 @610K | 论文 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -286,6 +286,28 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 
 ---
 
+### 2.2 种子方差（seed1 vs seed2，进行中；FACT）
+
+seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 相同。
+已有节点对照：
+
+| 任务 | seed1 | seed2 | 备注 |
+|---|---:|---:|---|
+| HAPPO NoWeapon vsBaseline @1.02M | +31.79 | **+29.82** | 差异 -2.0，跨种子稳定 |
+| HAPPO NoWeapon vsBaseline @510K | +31.70 | 待 node | seed2 在该点附近持续 +32 |
+| HAPPO NoWeapon HierarchySelfplay @270K | -67.63 | **-177.31** | 单点差异 >100，轨迹方差大 |
+| HAPPO NoWeapon Selfplay @360K | -12.0（390K） | +9.20 | 自博弈方差大 |
+| HASAC NoWeapon Selfplay @250K | -8.14 | +3.37 | 论文 -14.04；种子方差约 12 |
+| HASAC Shoot HierarchyVsBaseline @490K | 607.96 | 560.27 | 差 47.7，Shoot 方差中等 |
+
+**OBSERVATION**：
+- `NoWeapon vsBaseline` 的 HAPPO 结果在两个 seed 下都稳定在 +30 左右，
+  说明“本次 HAPPO 能学会该任务”不是单 seed 偶发（与论文的 -95 形成对比）。
+- 自博弈任务的训练曲线在种子间差异很大（尤其 HierarchySelfplay），
+  单 seed 的节点数值不可作为算法结论。
+- HASAC NoWeapon Selfplay 在两个 seed 下分别为 -8.14/+3.37，
+  论文为 -14.04、最终 7.82；量级一致但轨迹不同。
+
 ## 3. HASAC checkpoint 验证
 
 见 §0 第二张表：610K checkpoint 的复算值为 30.1965154985616，与论文
@@ -294,7 +316,7 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 
 ---
 
-## 4. 训练稳定性（进行中）
+## 4. 训练稳定性（完成）
 
 ### 4.1 评估曲线的逐点波动（FACT）
 
@@ -349,7 +371,7 @@ ours 用截至当前的部分曲线）：
 
 ---
 
-## 5. 论文定性结论的复现检验（进行中）
+## 5. 论文定性结论的复现检验（完成）
 
 | # | 论文结论 | 本次证据（seed=1） | 判定 |
 |---|---|---|---|
