@@ -42,7 +42,15 @@ def copy_artifact(rows, exp_id, kind, src, dst_rel):
 
 
 def main():
-    manifest = [r["exp_id"] for r in csv.DictReader(open(os.path.join(EXP, "manifests/experiments.csv")))]
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifests", nargs="+",
+                    default=[os.path.join(EXP, "manifests/experiments.csv")])
+    args = ap.parse_args()
+    manifest = []
+    for mpath in args.manifests:
+        for r in csv.DictReader(open(mpath)):
+            manifest.append(r["exp_id"])
     rows = []
     for exp_id in manifest:
         run = latest_run_dir(exp_id)
