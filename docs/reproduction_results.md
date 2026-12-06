@@ -88,26 +88,31 @@ checkpoint 作为对照：
 
 | 策略 | 训练对手 | 对 pursue | 对 maneuver | 对 straight（held-out） |
 |---|---|---:|---:|---:|
-| 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | **-55.79** |
+| 论文 HAPPO checkpoint | pursue | -96.68 | -58.00 | -55.79 |
 | 本次 HAPPO 30K（近随机策略） | pursue | -52.00 | +17.95 | +15.72 |
-| 本次 HAPPO 1.5M（固定 pursue） | pursue | **+32.55** | **-75.59** | **-124.87** |
-| 本次 HAPPO 1.5M（混合 pursue+maneuver） | 混合 | +7.53 | -48.95 | **-65.05** |
+| 本次 HAPPO 1.5M（固定 pursue，seed1） | pursue | **+32.55** | -75.59 | -124.87 |
+| 本次 HAPPO 1.5M（固定 pursue，seed2） | pursue | **+30.68** | **-4.33** | **-3.57** |
+| 本次 HAPPO 1.5M（混合，seed1） | 混合 | +7.53 | -48.95 | -65.05 |
 
 两个“本次”checkpoint 的 pursue 评估值都与训练期对应评估**逐位一致**
 （30K：-52.0019；1.5M：+32.5482），验证评估脚本与训练期口径一致。
 
-**OBSERVATION / HYPOTHESIS**：
-- maneuver 与 straight 都不是固有更难：论文的 pursue 训练策略对两者的评估
-  分别为 -58.00 / -55.79，都高于对 pursue 的 -96.68。
-- 本次策略在 1.5M 时对 pursue 很强，而对 maneuver/straight 分别劣化
-  -108 / -157 分。对照组排除了“对手固有难度”的解释，支持**本次策略
-  对训练对手产生特化**。
-- **混合 baseline 训练（方向 B1）**：pursue 从 +32.55 降到 +7.53（-25.0），
-  但 maneuver 从 -75.59 升到 -48.95（+26.6），held-out straight 从 -124.87
-  升到 -65.05（+59.8），三对手最差值从 -124.87 改善到 -65.05（+59.8）。
-  **OBSERVATION（单 seed）**：B1 以主对手性能为代价，换取更均衡的跨对手
-  表现；这是 trade-off，不是免费提升。对 pursue 的评估是分布内鲁棒性，
-  straight 是分布外泛化；两者都改善才支持“降低特化”。
+**OBSERVATION（两个种子的关键修正）**：
+- **两个 seed 都复现了“对训练对手强”**：pursue 评估为 +32.55（seed1）
+  与 +30.68（seed2）。
+- 但**跨对手劣化幅度在种子间差异巨大**：seed1 的 maneuver/straight 为
+  -75.59 / -124.87，seed2 为 -4.33 / -3.57。固定 pursue 模型的 worst-case
+  在两个 seed 下分别是 -124.87 与 -4.33。
+- 混合模型只有一个 seed：pursue +7.53、worst-case -65.05。它**落在固定
+  模型两个 seed 的 worst-case 区间 [-124.87, -4.33] 内**，因此
+  **不能把“worst-case 改善 59.8 分”归因于 B1**——它可能只是种子方差。
+- 论文 checkpoint 对 maneuver/straight 的 -58.00 / -55.79 与对 pursue 的
+  -96.68 说明对手难度不是主因，但也不足以建立 B1 的因果效果。
+
+**修正后的判定**：固定 baseline 训练**定性上**产生对手特化（两 seed 一致，
+对训练对手强、对未见对手弱），但其幅度高度依赖种子；**B1 是否降低特化，
+在单 seed 混合实验 + 两 seed 固定实验下无法判定**。需要混合模型的 seed2
+或多种子配对实验。方向 B 的问题定义成立，方法效果未证实。
 
 **Shoot 任务的相反结果**：固定 maneuver 模型对
 maneuver/pursue/dodge = 1540.35 / 598.38 / 137.66（最差 +137.66）；
@@ -115,8 +120,8 @@ maneuver/pursue/dodge = 1540.35 / 598.38 / 137.66（最差 +137.66）；
 **混合训练在 Shoot 上三个对手全部变差**，说明 B1 不是通用方法，
 其效果依赖任务与对手池设计。
 
-**LIMITATION**：以上 1.5M 训练轨迹不同（固定 vs 混合对手分布），
-单 seed 差异可能包含初始化/轨迹噪声；需要 seed 2 与概率/池组成消融。
+**LIMITATION**：固定模型 2 seed、混合模型 1 seed，训练轨迹不同；
+评估 pursue 是分布内，straight 是分布外；混合模型 seed2 未在窗口内完成。
 
 **LIMITATION（训练轨迹）**：评估路径逐位一致，不等于训练轨迹逐位可复现。
 PyTorch/CUDA 版本、并行线程归约顺序与 RNG 实现差异会让相同 seed 的训练轨迹
@@ -298,6 +303,7 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | HAPPO NoWeapon HierarchySelfplay @270K | -67.63 | **-177.31** | 单点差异 >100，轨迹方差大 |
 | HAPPO NoWeapon HierarchySelfplay @600K | -58.36 | -81.89 | 差 23.5 |
 | HAPPO NoWeapon Selfplay @360K | -12.0（390K） | +9.20 | 自博弈方差大 |
+| HAPPO NoWeapon Selfplay @510K | +5.16 | **+6.95** | 差 1.8，该节点跨种子稳定 |
 | HAPPO NoWeapon Selfplay @840K | -16.36 | +6.94 | 差 23.3 |
 | HASAC NoWeapon Selfplay @250K | -8.14 | +3.37 | 论文 -14.04；种子方差约 12 |
 | HASAC NoWeapon Selfplay @490K | +9.22 | **-19.74** | 论文 -22.07；seed2 更接近论文 |
@@ -312,6 +318,8 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
   单 seed 的节点数值不可作为算法结论。
 - HASAC NoWeapon Selfplay 在两个 seed 下分别为 -8.14/+3.37，
   论文为 -14.04、最终 7.82；量级一致但轨迹不同。
+- **NoWeapon Selfplay @510K 的跨种子差仅 1.8 分**，因此方向 A 的 510K
+  消融可以与该节点比较；但这是两个 seed 的观察，不是置信区间。
 
 ## 3. HASAC checkpoint 验证
 

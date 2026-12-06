@@ -113,8 +113,9 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 |---|---|---:|---:|---:|
 | 论文 HAPPO（pursue 训练） | 1.5M | -96.68 | -58.00 | -55.79 |
 | 固定 pursue（本次） | 30K | -52.0019 | +17.9454 | +15.7169 |
-| 固定 pursue（本次） | 1.5M | **+32.5482** | **-75.5939** | **-124.8675** |
-| 混合 pursue+maneuver（本次） | 1.5M | +7.5260 | -48.9470 | **-65.0510** |
+| 固定 pursue（本次 seed1） | 1.5M | **+32.5482** | **-75.5939** | **-124.8675** |
+| 固定 pursue（本次 seed2） | 1.5M | **+30.6786** | **-4.3344** | **-3.5662** |
+| 混合 pursue+maneuver（本次 seed1） | 1.5M | +7.5260 | -48.9470 | **-65.0510** |
 
 早期 checkpoint 没有明显特化；但训练到 1.5M 后，对训练对手 +32.55、
 对未见对手 -75.59。**HYPOTHESIS**：固定 baseline 训练产生了对手特化。
@@ -132,15 +133,21 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 相应控制实验已完成：论文 checkpoint 对 maneuver/straight 分别为 -58.00/-55.79
 （都优于对 pursue 的 -96.68），排除“held-out 对手固有更难”。
 
-**初步结论（单 seed，OBSERVATION）**：
+**初步结论（两 seed 固定模型 vs 单 seed 混合，OBSERVATION）**：
 
-- 固定 pursue 模型：pursue +32.55，但 maneuver -75.59、straight -124.87，
+- 固定 pursue 模型 seed1：pursue +32.55，但 maneuver -75.59、straight -124.87，
   最差 -124.87；
-- 混合 [pursue, maneuver] 模型：pursue +7.53（-25.0），maneuver -48.95（+26.6），
-  straight -65.05（+59.8），最差 -65.05（+59.8）。
+- 固定 pursue 模型 seed2：pursue +30.68，maneuver -4.33、straight -3.57，
+  最差 -4.33；
+- 混合 [pursue, maneuver] 模型（seed1）：pursue +7.53（-25.0），
+  maneuver -48.95（+26.6），straight -65.05（+59.8），最差 -65.05（+59.8）。
 
-B1 以主对手性能为代价，显著改善 held-out 对手与最差条件表现，
-**支持“降低对手特化”的假设**；但这不是免费提升，且只有单 seed。
+**修正（重要）**：两个 seed 的固定模型都表现出“对训练对手强”
+（+32.55/+30.68），因此“对手特化”的方向在两 seed 上一致；但**跨对手
+劣化的幅度从 -124.87 到 -4.33，种子间差 120 分**。混合模型的 worst-case
+（-65.05）恰好落在固定模型两 seed 的区间内，**因此“B1 改善 worst-case
+59.8 分”不能归因于 B1，可能只是种子方差**。单 seed 混合实验不足以下结论。
+B1 目前**未被证实**；需要混合模型 seed2 或配对多种子设计。
 
 **Shoot 任务的相反结果（FACT）**：在
 `2v2/ShootMissile/HierarchyVsBaseline` 上重复同一协议：
@@ -151,14 +158,15 @@ B1 以主对手性能为代价，显著改善 held-out 对手与最差条件表�
 | 混合 maneuver+pursue+dodge | 975.29 | 21.64 | 95.01 | 21.64 |
 
 混合训练在 Shoot 上**三个对手全部变差**（最差从 +137.7 降到 +21.6）。
-结合 NoWeapon 的改善，说明 B1 的效果**高度依赖任务与对手池设计**，
-不能作为通用方法宣称。可能原因（HYPOTHESIS）：Shoot 的 1.5M 预算下
+结合 NoWeapon 的单 seed 改善（尚未证实），说明 B1 即便有效也**高度依赖
+任务与对手池设计**，不能作为通用方法宣称。可能原因（HYPOTHESIS）：Shoot 的 1.5M 预算下
 三对手混合显著增加了策略要覆盖的行为空间，导致欠拟合；而 NoWeapon 的
 对手池仅 2 个且任务更简单。
 
-**结论**：B1 在 NoWeapon 上值得继续（seed2 + 池组成/比例消融）；
-在 Shoot 上应先降低对手池或增加预算，否则不建议继续当前配方。
-下一步：seed 2 重复、混合比例/池组成消融。
+**结论**：B1 在 NoWeapon 上的效果**未被证实**（混合模型 seed1 的
+worst-case 落在固定模型两 seed 的方差范围内）；在 Shoot 上三个对手
+全部变差，当前配方不建议继续。下一步优先级：**混合模型 seed2/seed3**
+（判定 B1 是否超出种子噪声）→ 池组成/比例消融；Shoot 需先降池或加预算。
 
 ### B.2 最小实验设计
 
@@ -208,6 +216,10 @@ for ego_id in self.ego_ids: rewards[ego_id] = [ego_reward]
 - 本项目 HAPPO 的 `entropy_within_team_std` 为 0.23–0.43（同队两机的
   熵差异），但这只是诊断代理，不能直接证明行为冗余；需要动作分布/
   轨迹层面的分析。
+- **seed2 复现了队伍不对称**（不同步数，仅作方向一致性）：
+  nw_self 在 seed2 900K 的 |强队−弱队| = 36.2（seed1 1.5M 为 40.7）；
+  nw_hself 在 seed2 660K 为 89.3（seed1 1.5M 为 83.1）。量级接近，
+  说明这不是单 seed 的评估假象，但不足以证明行为冗余。
 
 ### C.2 最小实验
 

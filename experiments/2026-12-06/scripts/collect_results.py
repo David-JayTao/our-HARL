@@ -142,9 +142,14 @@ def main():
                 rec["env_fps_rollout"] = env_steps / rec["rollout_s"] if rec["rollout_s"] else None
                 rec["train_calls"] = sum(r["train_calls"] for r in ints)
 
-        # paper node values (nearest exact; tolerance one eval interval)
-        tol = 30000 if meta["algo"] == "happo" else 0
+        # paper node values (nearest exact; tolerance one eval interval).
+        # Innovation/ablation exp_ids have no Table-1 reference; keep their
+        # measured rows but no paper comparison.
         paper_base = exp_id if exp_id in PAPER else re.sub(r"_s\d+$", "", exp_id)
+        if paper_base not in PAPER:
+            out.append(rec)
+            continue
+        tol = 30000 if meta["algo"] == "happo" else 0
         paper_rows = []
         for k, v in PAPER[paper_base].items():
             node = int(k)
@@ -178,10 +183,11 @@ def main():
              "数值来自各实验最近一次运行目录的 `progress.txt`；`ours` 为实际评估值，",
              "`paper` 为论文 Table 1 参考值，`delta = ours - paper`。", ""]
     for r in out:
-        lines.append(f"## {r['exp_id']}  ({r['status']}, {r.get('last_step', 0)}/{r['planned_steps']} steps)")
+        # Innovation/ablation arms have no Table-1 reference; they are reported
+        # in analysis/ablation_summary.* instead of this paper comparison.
         if not r.get("paper_nodes"):
-            lines += ["", "无数据。", ""]
             continue
+        lines.append(f"## {r['exp_id']}  ({r['status']}, {r.get('last_step', 0)}/{r['planned_steps']} steps)")
         lines += ["", "| node | our step | ours | paper | delta |", "|---:|---:|---:|---:|---:|"]
         for n in r["paper_nodes"]:
             def fmt(x):

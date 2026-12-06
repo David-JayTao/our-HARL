@@ -60,3 +60,16 @@
   监控显示后续评估均值回落到 20–80 s。
 - **验证**：`analysis/cost_summary.csv` 的 eval 均值与 `status_history.log`。
 - **分类**：调度/资源竞争。
+
+## F-ZS-SEED — seed2 零样本评估的元数据 seed 列误写
+
+- **实验**：`happo_nw_vsbase_s2` 的零样本对手评估。
+- **现象**：`analysis/zeroshot_summary.csv` 中 3 行的 `seed` 为 1，
+  但 `checkpoint_dir` 指向 `seed-00002-...`。
+- **原因**：调用 `run_zeroshot_evals.py` 时用 `--exp-label` 指定 seed2 实验，
+  未同时传 `--seed 2`；脚本只根据 `--seed` 写该列。
+- **修复**：把 3 行 `seed` 改为 2（评估值与 checkpoint 未变）；
+  后续调用必须同时传 `--seed 2`。
+- **验证**：`checkpoint_dir` 路径含 `seed-00002`；pursue 评估值与训练期最后
+  一次评估（30.6786）一致。
+- **分类**：元数据/记录。

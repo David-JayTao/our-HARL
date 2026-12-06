@@ -15,7 +15,8 @@ ROOT = "/root/autodl-tmp/our-HARL"
 EXP = os.path.join(ROOT, "experiments/2026-12-06")
 OUT = os.path.join(EXP, "analysis/team_split")
 
-SELFPLAY = {"happo_nw_hself", "happo_nw_self", "happo_sm_hself"}
+SELFPLAY = {"happo_nw_hself", "happo_nw_self", "happo_sm_hself",
+            "happo_nw_hself_s2", "happo_nw_self_s2", "happo_sm_hself_s2"}
 
 
 def latest_run(exp_id):
@@ -48,7 +49,8 @@ def main():
             a, m = avg[step], mx[step]
             rows.append({"exp_id": exp_id, "step": step, "avg": a, "better_team": m,
                          "other_team": 2 * a - m})
-    for exp_id in ["happo_nw_vsbase", "happo_sm_hvsbase"]:
+    for exp_id in ["happo_nw_vsbase", "happo_sm_hvsbase",
+                   "happo_nw_vsbase_s2", "happo_sm_hvsbase_s2"]:
         run = latest_run(exp_id)
         if not run:
             continue

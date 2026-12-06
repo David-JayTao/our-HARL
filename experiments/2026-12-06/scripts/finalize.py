@@ -12,20 +12,29 @@ STEPS = [
     "analyze_paper_stability.py",
     "analyze_our_stability.py",
     "analyze_costs.py",
+    "analyze_ablations.py",
     "eval_team_split.py",
     "make_experiment_manifest.py",
     "make_paper_validation_manifest.py",
     "final_answers.py",
     "make_figures.py",
+    "make_figures_extra.py",
     "archive_artifacts.py",
 ]
 
 
 def main():
+    manifests = os.path.join(EXP, "manifests")
     for step in STEPS:
         path = os.path.join(EXP, "scripts", step)
         print(f"=== {step} ===", flush=True)
-        r = subprocess.run([PY, path], cwd=ROOT, text=True, capture_output=True)
+        cmd = [PY, path]
+        if step in ("collect_results.py", "archive_artifacts.py"):
+            cmd += ["--manifests",
+                    os.path.join(manifests, "experiments.csv"),
+                    os.path.join(manifests, "experiments_seed2.csv"),
+                    os.path.join(manifests, "innovation_a.csv")]
+        r = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
         tail = (r.stdout or "").strip().splitlines()[-5:]
         for line in tail:
             print(line)

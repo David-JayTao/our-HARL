@@ -419,3 +419,9 @@ tags
 # Full run directories contain checkpoints/logs; only selected small artifacts
 # are archived into git by the campaign scripts.
 experiments/*/runs/
+
+# Checkpoints and raw archive payloads stay on the server; the archive index
+# (ARCHIVE_MANIFEST.csv) is committed so the payload can be located/verified.
+experiments/*/analysis/zeroshot_ckpt/
+experiments/*/artifacts/**
+!experiments/*/artifacts/ARCHIVE_MANIFEST.csv
