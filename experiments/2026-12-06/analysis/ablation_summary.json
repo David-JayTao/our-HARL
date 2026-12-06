@@ -72,17 +72,17 @@
     "exp_id": "a3_no_valuenorm_s2",
     "intervention": "关闭 ValueNorm（seed2 复现）",
     "run_dir": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/a3_no_valuenorm_s2/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/a3_no_valuenorm_s2/seed-00002-2026-12-06-10-37-11",
-    "final_step": 90000,
-    "final_eval": -21.21,
-    "eval_window_mean": -24.2297,
-    "eval_window_std": 3.0197,
-    "eval_last40_delta_std": 0.0,
-    "eval_last40_max_drop": 6.0393,
-    "critic_value_loss_std": 3.1179719052003296,
-    "critic_value_loss_spike": 0.6293655437446142,
-    "critic_grad_std": 3.055551371368629,
-    "critic_grad_p95": 19.944013595581055,
-    "critic_grad_spike": 0.5960269143829285
+    "final_step": 510000,
+    "final_eval": -10.322,
+    "eval_window_mean": 0.5695,
+    "eval_window_std": 7.2664,
+    "eval_last40_delta_std": 9.2892,
+    "eval_last40_max_drop": -13.0293,
+    "critic_value_loss_std": 4.085825284534175,
+    "critic_value_loss_spike": 14.484146729351423,
+    "critic_grad_std": 4.73220553666984,
+    "critic_grad_p95": 17.29826507568359,
+    "critic_grad_spike": 1.5879335303119004
   },
   {
     "arm": "a3_huber_delta1",
@@ -100,5 +100,22 @@
     "critic_grad_std": 0.22741262459134026,
     "critic_grad_p95": 0.48773770928382865,
     "critic_grad_spike": 8.351768440629202
+  },
+  {
+    "arm": "a4_critic_lr2.5e-4",
+    "exp_id": "a4_critic_lr2.5e-4",
+    "intervention": "critic_lr 5e-4→2.5e-4",
+    "run_dir": "/root/autodl-tmp/our-HARL/experiments/2026-12-06/runs/a4_critic_lr2.5e-4/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/happo/a4_critic_lr2.5e-4/seed-00001-2026-12-06-10-45-06",
+    "final_step": 510000,
+    "final_eval": 10.3477,
+    "eval_window_mean": 9.4926,
+    "eval_window_std": 2.6515,
+    "eval_last40_delta_std": 2.7699,
+    "eval_last40_max_drop": -4.4424,
+    "critic_value_loss_std": 0.0295225617361158,
+    "critic_value_loss_spike": 11.621095461773205,
+    "critic_grad_std": 0.2876657095078789,
+    "critic_grad_p95": 0.6866441965103149,
+    "critic_grad_spike": 5.410383473182273
   }
 ]

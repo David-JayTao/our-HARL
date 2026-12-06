@@ -29,9 +29,10 @@
      在论文与本次数据中都未获支持（value-loss std 的 |ρ|≤0.14；
      critic grad max 最大 |ρ|=0.275，仍弱且方向不一致）。510K 消融中
      `critic_epoch=3`（−15.67）与 `Huber δ=1`（−5.62，稳定性改善但回报
-     下降）均失败；**关闭 ValueNorm** 使评估曲线显著更稳（Δeval std
-     4.47 vs 基线 26.7/18.9）且最终回报不劣，但单 seed 且 critic 梯度
-     尺度增大，列为初步假设。
+     下降）均失败；关闭 ValueNorm 的稳定性效应两 seed 复现（Δeval std
+     4.47/9.29 vs 基线 26.7/18.9），但最终回报 +7.53/−10.32，回报效应
+     不可复现；**`critic lr=2.5e-4` 是唯一候选：+10.35（基线
+     +5.16/+6.95），末段 Δeval std 2.77、最大跌幅 −4.44**，但仅单 seed。
    - 方向 B：固定 pursue 训练在两个 seed 上对训练对手都强
      （+32.55/+30.68），定性特化成立；但跨对手劣化幅度种子间差 120 分
      （straight −124.9 vs −3.6），故单 seed 混合实验的 worst-case 改善
@@ -98,7 +99,7 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
 的 1.02M 为 31.79/29.82（稳定在 +30 附近），支持“本次 HAPPO 学会该任务”
 不是单 seed 偶发；自博弈 HierarchySelfplay 在 270K 为 -67.6/-177.3，
 方差 >100；NoWeapon Selfplay 1.5M 为 -28.1/+9.3（论文 -66.9）；
-HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
+HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）；HASAC Shoot HierarchySelfplay 610K 为 641.1/851.3（论文 918.7），seed 差 210。
 **HASAC/自博弈的单 seed 节点值不能作为算法结论**。
 
 ### 2.3 论文定性结论检验
@@ -177,21 +178,26 @@ HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
   +5.16/+6.95）：
   - `critic_epoch 5→3`：−15.67，Δeval std 34.1（基线 26.7/18.9）——
     **回报和稳定性都更差，拒绝**；
-  - **关闭 ValueNorm：+7.53，Δeval std 4.47、最大跌幅 −2.76、最后
-    5 次评估 std 1.11**（基线 18.1/10.8、−46.9/−23.8），评估曲线显著更稳；但 critic grad p95 16.8（基线 0.53），
-    稳定性收益不是来自“梯度变小”，而是尺度/更新机制（全曲线 Δeval std
-    9.68 vs 基线 31.38/29.55；policy entropy 时间 std 0.145 vs
-    0.235/0.267，探索水平相当但更稳）；
+  - **关闭 ValueNorm：稳定性效应可复现，回报效应不可复现**。seed1
+    +7.53、seed2 **−10.32**（基线 +5.16/+6.95）——seed2 未通过“不劣于
+    基线”，**不能称为方法**。但稳定性指标两 seed 都低于两个基线：
+    Δeval std 4.47/9.29 vs 26.7/18.9；最后 5 次 std 1.11/7.02 vs
+    18.1/10.8；最大跌幅 −2.76/−13.03 vs −46.9/−23.8；全曲线 Δeval std
+    9.68/15.77 vs 31.4/29.6。critic grad p95 16.8/17.3（基线 0.53），
+    稳定性收益不是来自“梯度变小”，而是尺度/更新机制；
   - `Huber δ=1`：510K 为 −5.62，虽然 Δeval std 6.73、max drop −7.80、
     grad p95 0.49 都更温和，但最终回报低于基线，**拒绝**（再次说明
     “评估更稳”不等于“最终更好”）；
-  - `critic lr=2.5e-4`：60K 为 −71.99（早期，基线同期 −20.9/−73.4），
-    运行中，尚无 510K 结果。
-- **判定**：关闭 ValueNorm 满足预注册的“不劣于基线 + 评估稳定性改善
-  ≥20%”，但仅单任务/510K（seed1 已完成，seed2 复现在跑），且 critic 梯度尺度变大；列为
-  **HYPOTHESIS（初步支持）**，需 1.5M、第二任务与多种子复现。
-- 已另启 `a3_no_valuenorm_s2`（同配置、seed2、510K）检验可重复性；
-  结果写入最终版。
+  - **`critic lr 5e-4→2.5e-4`：+10.35**，高于基线 +5.16/+6.95；
+    Δeval std 2.77（基线 26.7/18.9）、最后 5 次 std 2.48（基线
+    18.1/10.8）、最大跌幅 −4.44（基线 −46.9/−23.8）；critic grad p95
+    0.687（基线 0.53/0.55，仅温和增大），grad spike 5.4。早期 60K 仍有
+    −72.0 大跌（全曲线 Δeval std 28.2），因此改善集中在末段稳定性和
+    最终回报。**单 seed/单任务/510K，需补 seed2 与 1.5M 复现**；
+- **判定**：方向 A 的 **A4（critic lr 2.5e-4）是唯一候选**，满足
+  “不劣于基线 + 末段稳定性改善 ≥20%”；A2、A3H 拒绝；关闭 ValueNorm
+  只留下“稳定但可能停在更低水平”的 OBSERVATION（seed1 +7.53、
+  seed2 −10.32），不是方法。
 
 ### 5.2 方向 B：对手多样性（B1 混合 baseline）
 
@@ -263,14 +269,14 @@ HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
 
 1. **十组实验分别完成多少？** seed1 十组全部完成计划预算
    （HAPPO 5×1.5M；HASAC 5×700K；HASAC 最后评估在 610K，训练跑满 700K）。
-   seed2 运行 6 个任务：4 个完成（happo_nw_vsbase、happo_nw_self、
-   hasac_nw_self、hasac_sm_hvsbase），2 个部分（happo_nw_hself、
-   hasac_sm_hself），实际步数见 `analysis/results_summary.csv`。
-2. **哪些完整达到论文训练预算？** seed1 全部；seed2 为上面 4 个任务
-   （HASAC 两个的末次评估在 610K，训练跑满 700K）。
+   seed2 运行 6 个任务：5 个完成（happo_nw_vsbase、happo_nw_self、
+   hasac_nw_self、hasac_sm_hvsbase、hasac_sm_hself），1 个部分
+   （happo_nw_hself），实际步数见 `analysis/results_summary.csv`。
+2. **哪些完整达到论文训练预算？** seed1 全部；seed2 为上面 5 个任务
+   （HASAC 三个的末次评估在 610K，训练跑满 700K）。
 3. **哪些没完成？** 未启动：happo_sm_hself_s2、happo_sm_hvsbase_s2、
-   hasac_nw_hself_s2、hasac_nw_vsbase_s2；部分：happo_nw_hself_s2、
-   hasac_sm_hself_s2（均按实际步数记录，未把截断当完成）。
+   hasac_nw_hself_s2、hasac_nw_vsbase_s2；部分：happo_nw_hself_s2
+   （按实际步数记录，未把截断当完成）。
 4. **与论文差多少？** 见 §2 与 `analysis/paper_comparison.md`：
    HASAC NoWeapon 在 seed1 为 +0.3～+1.7（seed2 Selfplay +0.20）；HAPPO −364～+1242（单 seed，方差大）。
 5. **HAPPO 每轮多少秒？** rollout 4.42–7.52 s + train 0.17–0.36 s
@@ -284,19 +290,21 @@ HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
 10. **CPU 是主要瓶颈吗？** HAPPO 是（JSBSim + 主进程串行，GPU 8–12%）；
     HASAC 的瓶颈是梯度更新（每步约 1 次更新，5 泳道下 actor 单次更新约 65–80 ms）。
 11. **后续一次创新训练需要多少资源？** HAPPO 1.5M 2.5–3.5 h / 510K
-    0.9–1.3 h（本次 510K 消融实测 51–56 min）；HASAC 700K 1.6–2.6 h /
+    0.9–1.3 h（本次 510K 消融实测 49–56 min）；HASAC 700K 1.6–2.6 h /
     250K 0.7–0.9 h。
 12. **哪些创新方向有初步实验支持？** B 的**问题定义**（两 seed 均显示
     对训练对手强、对未见对手弱）；C 的问题定义（队伍不对称；本项目 3 个设置
     均显示弱队同队动作更同质，但论文 checkpoint 出现反例（均衡模型两队均约 0.49；Shoot 强队更同质），未外推）；
-    A 的“critic 高波动但非因果相关”，以及**关闭 ValueNorm 的 510K
-    评估稳定性初步改善**（单 seed）；A 的 critic_epoch=3 与 Huber δ=1
-    均失败。B1 的**方法效果未被证实**（单 seed
+    A 的“critic 高波动但非因果相关”；**`critic lr=2.5e-4` 是唯一候选**
+    （+10.35，末段 Δeval std 2.77、最大跌幅 −4.44，单 seed）；关闭
+    ValueNorm 只有稳定性效应可复现（+7.53/−10.32，回报不可复现）；
+    critic_epoch=3 与 Huber δ=1 均失败。B1 的**方法效果未被证实**（单 seed
     改善落在固定模型种子方差内）。
-13. **哪些继续/放弃？** 继续：A 的“关闭 ValueNorm”需 1.5M/第二任务/
-    多种子复现，B1 必须先补混合模型 seed2/seed3 与配对设计，C 的多
-    checkpoint/事件级分析；放弃/降级：A 的 critic_epoch=3 与 Huber δ=1、B 的 Shoot
-    当前混合配方、D2/D3。
+13. **哪些继续/放弃？** 继续（需复现）：A4（critic lr 2.5e-4）
+    需补 seed2、1.5M 与第二任务；B1 需先补混合模型 seed2/seed3 与配对
+    设计，C 的多 checkpoint/事件级分析可继续。放弃/降级：A 的
+    critic_epoch=3、Huber δ=1、ValueNorm 回报效应；B 的 Shoot 当前混合
+    配方、D2/D3。A3NV 只保留“降低评估波动”的机制性观察。
 
 ---
 

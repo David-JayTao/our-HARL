@@ -318,6 +318,7 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | HASAC Shoot HierarchyVsBaseline @490K | 607.96 | 560.27 | 差 47.7 |
 | HASAC Shoot HierarchyVsBaseline @610K | 396.47 | **606.63** | 论文 468.34；种子方差 210 |
 | HASAC Shoot HierarchySelfplay @130K | 70.86 | 104.04 | 论文 -6.79；两边都偏离论文 |
+| HASAC Shoot HierarchySelfplay @610K | 641.05 | **851.33** | 论文 918.70；seed 差 210 |
 
 **OBSERVATION**：
 - `NoWeapon vsBaseline` 的 HAPPO 结果在两个 seed 下都稳定在 +30 左右，
@@ -330,9 +331,9 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
   不能当作逐点可重复。
 - **NoWeapon Selfplay @510K 的跨种子差仅 1.8 分**，因此方向 A 的 510K
   消融可以与该节点比较；但这是两个 seed 的观察，不是置信区间。
-- **seed2 完成情况（10:45）**：`happo_nw_vsbase`、`happo_nw_self`、
-  `hasac_nw_self`、`hasac_sm_hvsbase` 已完成（RC=0）；`happo_nw_hself`、
-  `hasac_sm_hself` 仍在运行，按实际步数记录。
+- **seed2 完成情况（11:30）**：`happo_nw_vsbase`、`happo_nw_self`、
+  `hasac_nw_self`、`hasac_sm_hvsbase`、`hasac_sm_hself` 已完成（RC=0）；
+  仅 `happo_nw_hself` 仍在运行，按实际步数记录。
 
 ## 3. HASAC checkpoint 验证
 

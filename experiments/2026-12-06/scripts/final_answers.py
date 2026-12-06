@@ -134,9 +134,11 @@ def main():
               "- A（critic 稳定性）：论文自身日志的 critic 相关性弱"
               "（有符号跌幅 vs value-loss std：-0.089~+0.138；critic grad max 最大 |ρ|=0.275）。"
               "本项目 510K 消融：critic_epoch=3 失败（-15.67）；Huber δ=1 失败"
-              "（-5.62，虽 Δeval std 6.73 更稳但回报更低）；关闭 ValueNorm "
-              "最终 +7.53（基线 +5.16/+6.95），Δeval std 4.47（基线 26.7/18.9），"
-              "但 critic grad p95 16.8（基线 0.53）——评估稳定性初步改善，单 seed。",
+              "（-5.62）；关闭 ValueNorm 的稳定性效应两 seed 复现"
+              "（Δeval std 4.47/9.29 vs 基线 26.7/18.9），但最终回报"
+              "seed1 +7.53、seed2 -10.32，回报效应不可复现。"
+              "**critic lr=2.5e-4 是唯一候选：+10.35（基线 +5.16/+6.95），"
+              "末段 Δeval std 2.77、最大跌幅 -4.44，单 seed 待复现。**",
               "- C（credit assignment）：队伍拆分显示严重红蓝不对称"
               "（论文 Shoot 1.02M 910.50 = (1852.17 + -31.17)/2；"
               "本次 nw_self 1.5M 为 -7.78 / -48.43，sm_hself 为 +463.09 / +374.22），"
@@ -148,8 +150,9 @@ def main():
               "## Q13 继续/放弃", "",
               "- 继续：B 的问题定义，但 B1 必须先补混合模型 seed2/seed3 与配对设计；"
               "Shoot 当前混合配方放弃；C 的离线分析与奖励分解小实验；",
-              "- 继续（需复现）：A 的“关闭 ValueNorm”；"
-              "- 暂缓/放弃：A1 代码级 critic 裁剪、A 的 critic_epoch=3 与 Huber δ=1；",
+              "- 继续（需复现）：A4（critic lr=2.5e-4）需补 seed2/1.5M/第二任务；"
+              "- 放弃：A 的 critic_epoch=3、Huber δ=1、ValueNorm 回报效应；"
+              "A3NV 只保留“降低评估波动”的机制性观察；暂缓：A1 代码级裁剪；",
               "- 放弃/降低优先级：D2/D3（连续高层动作、联合训练低层）在 10h 窗口内不可验证。", ""]
 
     out = os.path.join(EXP, "analysis/final_answers.md")
