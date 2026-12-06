@@ -63,6 +63,7 @@ def main():
     ap.add_argument("--gpu", default="2")
     ap.add_argument("--checkpoint-dir", default=None, help="Use this model dir instead of the latest checkpoint")
     ap.add_argument("--step-label", default="final", help="Recorded checkpoint label, e.g. 30000 or final")
+    ap.add_argument("--exp-label", default=None, help="Override the exp_id recorded in the CSV")
     args = ap.parse_args()
 
     exp_ids = CASES if args.seed == 1 else {k + f"_s{args.seed}": v for k, v in CASES.items()}
@@ -97,7 +98,7 @@ def main():
                 out.stdout + out.stderr,
             )
             val = float(m.group(1)) if m else None
-            rows.append({"exp_id": exp_id, "seed": args.seed, "opponent": label,
+            rows.append({"exp_id": args.exp_label or exp_id, "seed": args.seed, "opponent": label,
                          "checkpoint_step": args.step_label, "checkpoint_dir": model_dir,
                          "eval_reward": val, "rc": out.returncode})
             print(exp_id, label, val, "rc", out.returncode, flush=True)
