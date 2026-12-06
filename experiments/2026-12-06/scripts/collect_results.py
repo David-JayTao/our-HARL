@@ -75,10 +75,16 @@ def nearest(rows, target, tol):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifests", nargs="+",
+                    default=[os.path.join(EXP, "manifests/experiments.csv")])
+    args = ap.parse_args()
     manifest = {}
-    with open(os.path.join(EXP, "manifests/experiments.csv")) as f:
-        for r in csv.DictReader(f):
-            manifest[r["exp_id"]] = r
+    for mpath in args.manifests:
+        with open(mpath) as f:
+            for r in csv.DictReader(f):
+                manifest[r["exp_id"]] = r
 
     out = []
     for exp_id, meta in manifest.items():
@@ -138,8 +144,9 @@ def main():
 
         # paper node values (nearest exact; tolerance one eval interval)
         tol = 30000 if meta["algo"] == "happo" else 0
+        paper_base = exp_id if exp_id in PAPER else re.sub(r"_s\d+$", "", exp_id)
         paper_rows = []
-        for k, v in PAPER[exp_id].items():
+        for k, v in PAPER[paper_base].items():
             node = int(k)
             r = nearest(progress, node, tol if tol else 1)
             paper_rows.append({
