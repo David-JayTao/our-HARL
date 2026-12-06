@@ -141,8 +141,24 @@ ShootMissile 用 `maneuver`。HAPPO 在 NoWeapon vsBaseline 上长期停留在 �
 
 B1 以主对手性能为代价，显著改善 held-out 对手与最差条件表现，
 **支持“降低对手特化”的假设**；但这不是免费提升，且只有单 seed。
-下一步：seed 2 重复、混合比例/池组成消融、以及在 Shoot 任务上的混合实验
-（`happo_sm_hvsbase_mix` 已启动，1.5M）。
+
+**Shoot 任务的相反结果（FACT）**：在
+`2v2/ShootMissile/HierarchyVsBaseline` 上重复同一协议：
+
+| 模型 | maneuver（训练） | pursue（池外） | dodge（池外） | 最差 |
+|---|---:|---:|---:|---:|
+| 固定 maneuver | **1540.35** | **598.38** | **137.66** | **137.66** |
+| 混合 maneuver+pursue+dodge | 975.29 | 21.64 | 95.01 | 21.64 |
+
+混合训练在 Shoot 上**三个对手全部变差**（最差从 +137.7 降到 +21.6）。
+结合 NoWeapon 的改善，说明 B1 的效果**高度依赖任务与对手池设计**，
+不能作为通用方法宣称。可能原因（HYPOTHESIS）：Shoot 的 1.5M 预算下
+三对手混合显著增加了策略要覆盖的行为空间，导致欠拟合；而 NoWeapon 的
+对手池仅 2 个且任务更简单。
+
+**结论**：B1 在 NoWeapon 上值得继续（seed2 + 池组成/比例消融）；
+在 Shoot 上应先降低对手池或增加预算，否则不建议继续当前配方。
+下一步：seed 2 重复、混合比例/池组成消融。
 
 ### B.2 最小实验设计
 
