@@ -1,0 +1,91 @@
+{
+  "steps": 1000,
+  "num_agents": 4,
+  "action_dims": [
+    3,
+    5,
+    3
+  ],
+  "within_tv_mean": 0.6346666666666667,
+  "cross_tv_mean": 0.7041666666666667,
+  "within_identical_mean": 0.01,
+  "cross_identical_mean": 0.003,
+  "within_temporal_corr_mean": -0.08079490456678906,
+  "cross_temporal_corr_mean": 0.027499239369840375,
+  "team_red_return": -186.9220315128504,
+  "team_blue_return": -88.05395696341081,
+  "pairs": [
+    {
+      "pair": "0-1",
+      "kind": "within",
+      "tv_mean": 0.46233333333333343,
+      "tv_dims": [
+        0.485,
+        0.8160000000000001,
+        0.08600000000000005
+      ],
+      "temporal_corr_mean": 0.14736452210506873,
+      "identical_fraction": 0.02
+    },
+    {
+      "pair": "0-2",
+      "kind": "cross",
+      "tv_mean": 0.48500000000000004,
+      "tv_dims": [
+        0.742,
+        0.296,
+        0.41700000000000004
+      ],
+      "temporal_corr_mean": -0.030631097809748303,
+      "identical_fraction": 0.012
+    },
+    {
+      "pair": "0-3",
+      "kind": "cross",
+      "tv_mean": 0.9046666666666666,
+      "tv_dims": [
+        0.942,
+        0.855,
+        0.917
+      ],
+      "temporal_corr_mean": 0.16876164234647262,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "1-2",
+      "kind": "cross",
+      "tv_mean": 0.6663333333333333,
+      "tv_dims": [
+        0.913,
+        0.7549999999999999,
+        0.33099999999999996
+      ],
+      "temporal_corr_mean": 0.026622820239643945,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "1-3",
+      "kind": "cross",
+      "tv_mean": 0.7606666666666667,
+      "tv_dims": [
+        0.45699999999999996,
+        0.918,
+        0.907
+      ],
+      "temporal_corr_mean": -0.05475640729700675,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "2-3",
+      "kind": "within",
+      "tv_mean": 0.807,
+      "tv_dims": [
+        0.9450000000000001,
+        0.646,
+        0.8300000000000001
+      ],
+      "temporal_corr_mean": -0.30895433123864685,
+      "identical_fraction": 0.0
+    }
+  ]
+}

@@ -59,17 +59,20 @@ def main():
              "解释性结论见 `docs/reproduction_results.md` 与最终报告。", ""]
 
     # Q1/Q2/Q3
-    lines += ["## Q1 十组实验完成度", "",
+    lines += ["## Q1 完成度（seed1 十组 + seed2 六个任务 + 方向 A 消融）", "",
               "| exp_id | 状态 | 实际/计划步数 | 最终奖励 | wall(h) |", "|---|---|---:|---:|---:|"]
     for eid, r in man.items():
         lines.append(f"| {eid} | {r.get('status')} | {r.get('actual_steps',0)}/{r.get('planned_steps')} | "
                      f"{r.get('final_reward') if r.get('final_reward') is not None else '—'} | "
                      f"{r.get('wall_h') if r.get('wall_h') else '—'} |")
     done = [e for e, r in man.items() if r.get("status") == "completed"]
+    done_no_final = [e for e, r in man.items() if r.get("status") == "completed_no_final_eval"]
     partial = [e for e, r in man.items() if r.get("status") == "partial"]
     missing = [e for e, r in man.items() if r.get("status") == "missing"]
-    lines += ["", f"- 完成计划预算：{done or '（见上表）'}",
-              f"- 未完成：{partial + missing or '无'}", ""]
+    lines += ["", f"- 完成计划预算（末次评估到达计划步数）：{done or '无'}",
+              f"- 训练完成但末次评估低于计划步数（HASAC 每 120K 才评估）：{done_no_final or '无'}",
+              f"- 部分完成（仍在运行或已停止）：{partial or '无'}",
+              f"- 未启动：{missing or '无'}", ""]
 
     # Q4
     lines += ["## Q4 与论文节点的对照", "",
@@ -114,7 +117,7 @@ def main():
               f"- 训练进程 CPU 合计 {mon.get('cpu_sum',0):.0f}%（约 {mon.get('cpu_sum',0)/100:.0f} 核），"
               f"load1 {mon.get('load',0):.1f}，内存 {mon.get('mem_gb',0):.1f} GB；",
               "- HAPPO：CPU 侧 JSBSim + 主进程串行数据搬运是瓶颈；",
-              "- HASAC：每步 1 次梯度更新，更新开销（actor 约 43ms/次）主导，GPU/主进程是瓶颈。", ""]
+              "- HASAC：每步约 1 次梯度更新，5 泳道下 actor 单次更新约 65–80 ms，GPU/主进程是瓶颈。", ""]
 
     # Q11
     lines += ["## Q11 一次创新训练的成本", "",
@@ -124,21 +127,23 @@ def main():
 
     # Q12/Q13
     lines += ["## Q12 已获初步支持的创新方向", "",
-              "- B1（混合 baseline）：NoWeapon 上固定 pursue 模型 +32.55/-75.59/-124.87，"
-              "混合模型 +7.53/-48.95/-65.05（worst-case +59.8，单 seed）；"
-              "但 Shoot 上混合模型三个对手全部变差（137.66 -> 21.64），"
-              "说明 B1 效果依赖任务/对手池，不是通用方法。",
+              "- B1（混合 baseline）未被证实：固定 pursue 模型 seed1/seed2 对训练对手"
+              " +32.55/+30.68，但 held-out straight 为 -124.87/-3.57，种子方差 120 分；"
+              "混合模型 worst-case -65.05 落在该区间内，不能归因于 B1。"
+              "Shoot 上混合模型三对手全部变差（137.66 -> 21.64），当前配方不建议继续。",
               "- A（critic 稳定性）：论文自身日志的 critic 相关性弱"
-              "（有符号跌幅 vs value-loss std：-0.089~+0.138）；"
-              "本项目消融包已就绪但尚未运行。",
+              "（有符号跌幅 vs value-loss std：-0.089~+0.138；critic grad max 最大 |ρ|=0.275）；"
+              "本项目的 510K 配置级消融见 analysis/ablation_summary.md。",
               "- C（credit assignment）：队伍拆分显示严重红蓝不对称"
               "（论文 Shoot 1.02M 910.50 = (1852.17 + -31.17)/2；"
-              "本次 nw_self 90K 为 +16.6 / -28.8），支持“平均值掩盖弱队”的问题定义。", "",
+              "本次 nw_self 1.5M 为 -7.78 / -48.43，sm_hself 为 +463.09 / +374.22），"
+              "支持“平均值掩盖弱队”的问题定义。动作层诊断（每 seed 一回合）"
+              "显示两个 seed 的弱队同队动作 TV 都低于强队（0.412<0.799；"
+              "0.462<0.807），但因果方向未定。", "",
               "## Q13 继续/放弃", "",
-              "- 继续：B1 仅限 NoWeapon（seed2 + 混合比例/池消融）；"
-              "Shoot 先缩小对手池或提高预算，否则放弃当前配方；"
-              "C 的离线分析与奖励分解小实验；",
-              "- 暂缓：A1 代码级 critic 裁剪（先做配置级消融）；",
+              "- 继续：B 的问题定义，但 B1 必须先补混合模型 seed2/seed3 与配对设计；"
+              "Shoot 当前混合配方放弃；C 的离线分析与奖励分解小实验；",
+              "- 暂缓：A1 代码级 critic 裁剪（先看 510K 配置级消融结果）；",
               "- 放弃/降低优先级：D2/D3（连续高层动作、联合训练低层）在 10h 窗口内不可验证。", ""]
 
     out = os.path.join(EXP, "analysis/final_answers.md")

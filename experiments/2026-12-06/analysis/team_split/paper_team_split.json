@@ -1,0 +1,1052 @@
+[
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 30000,
+    "avg": -19.164791107177734,
+    "better_team": 13.82870864868164,
+    "other_team": -52.15829086303711
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 60000,
+    "avg": -120.86068725585938,
+    "better_team": -112.72290802001953,
+    "other_team": -128.99846649169922
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 90000,
+    "avg": -160.546875,
+    "better_team": -136.71893310546875,
+    "other_team": -184.37481689453125
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 120000,
+    "avg": -75.4110107421875,
+    "better_team": 11.092679977416992,
+    "other_team": -161.914701461792
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 150000,
+    "avg": -6.440670490264893,
+    "better_team": 28.49290657043457,
+    "other_team": -41.374247550964355
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 180000,
+    "avg": -44.939937591552734,
+    "better_team": 30.109891891479492,
+    "other_team": -119.98976707458496
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 210000,
+    "avg": -35.5106315612793,
+    "better_team": 31.58835792541504,
+    "other_team": -102.60962104797363
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 240000,
+    "avg": -23.410930633544922,
+    "better_team": 30.64533805847168,
+    "other_team": -77.46719932556152
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 270000,
+    "avg": -27.224153518676758,
+    "better_team": 29.447420120239258,
+    "other_team": -83.89572715759277
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 300000,
+    "avg": -84.51384735107422,
+    "better_team": 30.032695770263672,
+    "other_team": -199.0603904724121
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 330000,
+    "avg": -115.9094009399414,
+    "better_team": 25.77547836303711,
+    "other_team": -257.5942802429199
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 360000,
+    "avg": -85.66241455078125,
+    "better_team": 31.663360595703125,
+    "other_team": -202.98818969726562
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 390000,
+    "avg": -42.34122848510742,
+    "better_team": 27.868675231933594,
+    "other_team": -112.55113220214844
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 420000,
+    "avg": -0.1789296567440033,
+    "better_team": 31.931047439575195,
+    "other_team": -32.2889067530632
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 450000,
+    "avg": -80.64385223388672,
+    "better_team": 30.404741287231445,
+    "other_team": -191.69244575500488
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 480000,
+    "avg": -128.22584533691406,
+    "better_team": -121.60138702392578,
+    "other_team": -134.85030364990234
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 510000,
+    "avg": -54.12934494018555,
+    "better_team": 31.78072738647461,
+    "other_team": -140.0394172668457
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 540000,
+    "avg": -94.83729553222656,
+    "better_team": 30.133268356323242,
+    "other_team": -219.80785942077637
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 570000,
+    "avg": -70.33990478515625,
+    "better_team": 29.271156311035156,
+    "other_team": -169.95096588134766
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 600000,
+    "avg": -5.395456314086914,
+    "better_team": 30.216764450073242,
+    "other_team": -41.00767707824707
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 630000,
+    "avg": -86.6617660522461,
+    "better_team": 20.302764892578125,
+    "other_team": -193.6262969970703
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 660000,
+    "avg": -82.25564575195312,
+    "better_team": 30.96994400024414,
+    "other_team": -195.4812355041504
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 690000,
+    "avg": -94.22805786132812,
+    "better_team": 31.1339168548584,
+    "other_team": -219.59003257751465
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 720000,
+    "avg": -55.14802169799805,
+    "better_team": -3.255143642425537,
+    "other_team": -107.04089975357056
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 750000,
+    "avg": -44.253082275390625,
+    "better_team": 21.375469207763672,
+    "other_team": -109.88163375854492
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 780000,
+    "avg": -46.36065673828125,
+    "better_team": 21.92122459411621,
+    "other_team": -114.64253807067871
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 810000,
+    "avg": -51.586856842041016,
+    "better_team": 17.741655349731445,
+    "other_team": -120.91536903381348
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 840000,
+    "avg": -42.45130920410156,
+    "better_team": 26.233713150024414,
+    "other_team": -111.13633155822754
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 870000,
+    "avg": -38.13787841796875,
+    "better_team": 32.07573699951172,
+    "other_team": -108.35149383544922
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 900000,
+    "avg": -37.694091796875,
+    "better_team": 32.02442932128906,
+    "other_team": -107.41261291503906
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 930000,
+    "avg": -37.16254425048828,
+    "better_team": 32.421958923339844,
+    "other_team": -106.7470474243164
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 960000,
+    "avg": -37.6074104309082,
+    "better_team": 32.47110366821289,
+    "other_team": -107.6859245300293
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 990000,
+    "avg": -37.17265319824219,
+    "better_team": 33.12610626220703,
+    "other_team": -107.4714126586914
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1020000,
+    "avg": -37.55787658691406,
+    "better_team": 31.781147003173828,
+    "other_team": -106.89690017700195
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1050000,
+    "avg": -37.18705368041992,
+    "better_team": 32.56475067138672,
+    "other_team": -106.93885803222656
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1080000,
+    "avg": -52.7746696472168,
+    "better_team": 17.707773208618164,
+    "other_team": -123.25711250305176
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1110000,
+    "avg": -29.276317596435547,
+    "better_team": 32.30065155029297,
+    "other_team": -90.85328674316406
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1140000,
+    "avg": -37.651817321777344,
+    "better_team": 31.6693058013916,
+    "other_team": -106.97294044494629
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1170000,
+    "avg": 22.455333709716797,
+    "better_team": 32.419166564941406,
+    "other_team": 12.491500854492188
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1200000,
+    "avg": 20.37750244140625,
+    "better_team": 32.45802688598633,
+    "other_team": 8.296977996826172
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1230000,
+    "avg": 24.538402557373047,
+    "better_team": 31.86343765258789,
+    "other_team": 17.213367462158203
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1260000,
+    "avg": 32.30894088745117,
+    "better_team": 32.5416374206543,
+    "other_team": 32.07624435424805
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1290000,
+    "avg": 31.827669143676758,
+    "better_team": 32.474979400634766,
+    "other_team": 31.18035888671875
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1320000,
+    "avg": 32.14897918701172,
+    "better_team": 32.563560485839844,
+    "other_team": 31.734397888183594
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1350000,
+    "avg": 31.940261840820312,
+    "better_team": 32.10622787475586,
+    "other_team": 31.774295806884766
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1380000,
+    "avg": 31.21021270751953,
+    "better_team": 33.024234771728516,
+    "other_team": 29.396190643310547
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1410000,
+    "avg": 31.468769073486328,
+    "better_team": 31.543195724487305,
+    "other_team": 31.39434242248535
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1440000,
+    "avg": 32.218711853027344,
+    "better_team": 32.68445587158203,
+    "other_team": 31.752967834472656
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1470000,
+    "avg": 31.990554809570312,
+    "better_team": 32.09423828125,
+    "other_team": 31.886871337890625
+  },
+  {
+    "exp_id": "paper_happo_nw_hself",
+    "step": 1500000,
+    "avg": 31.61217498779297,
+    "better_team": 32.72416687011719,
+    "other_team": 30.50018310546875
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 30000,
+    "avg": -18.45629119873047,
+    "better_team": -16.004833221435547,
+    "other_team": -20.90774917602539
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 60000,
+    "avg": -5.840712547302246,
+    "better_team": 17.680133819580078,
+    "other_team": -29.36155891418457
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 90000,
+    "avg": 6.745441436767578,
+    "better_team": 23.366226196289062,
+    "other_team": -9.875343322753906
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 120000,
+    "avg": 0.25520122051239014,
+    "better_team": 21.262537002563477,
+    "other_team": -20.752134561538696
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 150000,
+    "avg": 0.790530264377594,
+    "better_team": 26.34208869934082,
+    "other_team": -24.761028170585632
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 180000,
+    "avg": 7.701991081237793,
+    "better_team": 30.30870819091797,
+    "other_team": -14.904726028442383
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 210000,
+    "avg": -11.574512481689453,
+    "better_team": 15.775757789611816,
+    "other_team": -38.92478275299072
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 240000,
+    "avg": 7.637991428375244,
+    "better_team": 27.47635841369629,
+    "other_team": -12.2003755569458
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 270000,
+    "avg": 7.871574878692627,
+    "better_team": 29.27401351928711,
+    "other_team": -13.530863761901855
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 300000,
+    "avg": 7.430881977081299,
+    "better_team": 29.88060188293457,
+    "other_team": -15.018837928771973
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 330000,
+    "avg": 10.517579078674316,
+    "better_team": 30.604976654052734,
+    "other_team": -9.569818496704102
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 360000,
+    "avg": 5.473871231079102,
+    "better_team": 27.386960983276367,
+    "other_team": -16.439218521118164
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 390000,
+    "avg": 10.64501667022705,
+    "better_team": 30.770750045776367,
+    "other_team": -9.480716705322266
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 420000,
+    "avg": 5.852755069732666,
+    "better_team": 23.097089767456055,
+    "other_team": -11.391579627990723
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 450000,
+    "avg": 3.9984076023101807,
+    "better_team": 27.77813148498535,
+    "other_team": -19.78131628036499
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 480000,
+    "avg": 3.903589963912964,
+    "better_team": 26.800996780395508,
+    "other_team": -18.99381685256958
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 510000,
+    "avg": -13.81307601928711,
+    "better_team": -5.864013195037842,
+    "other_team": -21.762138843536377
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 540000,
+    "avg": 4.54578971862793,
+    "better_team": 28.326501846313477,
+    "other_team": -19.234922409057617
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 570000,
+    "avg": 5.870217323303223,
+    "better_team": 30.505802154541016,
+    "other_team": -18.76536750793457
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 600000,
+    "avg": 4.309861660003662,
+    "better_team": 26.332447052001953,
+    "other_team": -17.71272373199463
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 630000,
+    "avg": 3.0640833377838135,
+    "better_team": 29.316059112548828,
+    "other_team": -23.1878924369812
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 660000,
+    "avg": -8.351407051086426,
+    "better_team": -2.990933656692505,
+    "other_team": -13.711880445480347
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 690000,
+    "avg": 4.32978630065918,
+    "better_team": 27.33732795715332,
+    "other_team": -18.67775535583496
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 720000,
+    "avg": -12.957015037536621,
+    "better_team": -1.2530487775802612,
+    "other_team": -24.66098129749298
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 750000,
+    "avg": -4.508993625640869,
+    "better_team": 4.080826759338379,
+    "other_team": -13.098814010620117
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 780000,
+    "avg": -17.777969360351562,
+    "better_team": -3.1087806224823,
+    "other_team": -32.447158098220825
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 810000,
+    "avg": -99.30227661132812,
+    "better_team": -17.904722213745117,
+    "other_team": -180.69983100891113
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 840000,
+    "avg": 7.853226661682129,
+    "better_team": 28.738004684448242,
+    "other_team": -13.031551361083984
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 870000,
+    "avg": 7.737964153289795,
+    "better_team": 28.7828311920166,
+    "other_team": -13.306902885437012
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 900000,
+    "avg": 10.602498054504395,
+    "better_team": 28.593652725219727,
+    "other_team": -7.3886566162109375
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 930000,
+    "avg": 7.078065872192383,
+    "better_team": 30.439584732055664,
+    "other_team": -16.2834529876709
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 960000,
+    "avg": 4.562216281890869,
+    "better_team": 26.735881805419922,
+    "other_team": -17.611449241638184
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 990000,
+    "avg": -2.9350149631500244,
+    "better_team": 27.436321258544922,
+    "other_team": -33.30635118484497
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1020000,
+    "avg": -41.23081588745117,
+    "better_team": 8.704678535461426,
+    "other_team": -91.16631031036377
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1050000,
+    "avg": -79.3696060180664,
+    "better_team": -10.196137428283691,
+    "other_team": -148.54307460784912
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1080000,
+    "avg": -13.863298416137695,
+    "better_team": 20.957366943359375,
+    "other_team": -48.683963775634766
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1110000,
+    "avg": -6.511621475219727,
+    "better_team": 22.85188865661621,
+    "other_team": -35.875131607055664
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1140000,
+    "avg": 0.2590617537498474,
+    "better_team": 29.437955856323242,
+    "other_team": -28.919832348823547
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1170000,
+    "avg": 4.138559341430664,
+    "better_team": 30.181507110595703,
+    "other_team": -21.904388427734375
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1200000,
+    "avg": 8.044173240661621,
+    "better_team": 37.14413833618164,
+    "other_team": -21.0557918548584
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1230000,
+    "avg": 3.9646730422973633,
+    "better_team": 34.128055572509766,
+    "other_team": -26.19870948791504
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1260000,
+    "avg": 4.843421459197998,
+    "better_team": 25.950057983398438,
+    "other_team": -16.26321506500244
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1290000,
+    "avg": -3.229106903076172,
+    "better_team": 14.536961555480957,
+    "other_team": -20.9951753616333
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1320000,
+    "avg": 0.21328553557395935,
+    "better_team": 22.616491317749023,
+    "other_team": -22.189920246601105
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1350000,
+    "avg": -11.113370895385742,
+    "better_team": 5.832441806793213,
+    "other_team": -28.059183597564697
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1380000,
+    "avg": -0.73126620054245,
+    "better_team": 26.465883255004883,
+    "other_team": -27.928415656089783
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1410000,
+    "avg": -35.48358917236328,
+    "better_team": 23.075407028198242,
+    "other_team": -94.0425853729248
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1440000,
+    "avg": -19.69150733947754,
+    "better_team": -0.5893455743789673,
+    "other_team": -38.79366910457611
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1470000,
+    "avg": -42.9306526184082,
+    "better_team": -21.48215103149414,
+    "other_team": -64.37915420532227
+  },
+  {
+    "exp_id": "paper_happo_nw_self",
+    "step": 1500000,
+    "avg": -66.92494201660156,
+    "better_team": 3.8655753135681152,
+    "other_team": -137.71545934677124
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 30000,
+    "avg": 27.12826919555664,
+    "better_team": 65.35579681396484,
+    "other_team": -11.099258422851562
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 60000,
+    "avg": -15.28201961517334,
+    "better_team": -11.381093978881836,
+    "other_team": -19.182945251464844
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 90000,
+    "avg": 273.2336730957031,
+    "better_team": 289.2409362792969,
+    "other_team": 257.2264099121094
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 120000,
+    "avg": 55.66071319580078,
+    "better_team": 136.50921630859375,
+    "other_team": -25.187789916992188
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 150000,
+    "avg": 109.89347076416016,
+    "better_team": 243.0775909423828,
+    "other_team": -23.2906494140625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 180000,
+    "avg": 114.4420166015625,
+    "better_team": 207.24288940429688,
+    "other_team": 21.641143798828125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 210000,
+    "avg": 209.81979370117188,
+    "better_team": 268.5699768066406,
+    "other_team": 151.06961059570312
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 240000,
+    "avg": 231.436279296875,
+    "better_team": 301.5064392089844,
+    "other_team": 161.36611938476562
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 270000,
+    "avg": 145.5415496826172,
+    "better_team": 312.23828125,
+    "other_team": -21.155181884765625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 300000,
+    "avg": 181.35142517089844,
+    "better_team": 364.8952331542969,
+    "other_team": -2.1923828125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 330000,
+    "avg": 128.8041229248047,
+    "better_team": 284.0985107421875,
+    "other_team": -26.490264892578125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 360000,
+    "avg": 457.0749816894531,
+    "better_team": 944.2810668945312,
+    "other_team": -30.131103515625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 390000,
+    "avg": 240.50527954101562,
+    "better_team": 473.14312744140625,
+    "other_team": 7.867431640625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 420000,
+    "avg": 352.89813232421875,
+    "better_team": 389.7286682128906,
+    "other_team": 316.0675964355469
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 450000,
+    "avg": 387.2646484375,
+    "better_team": 456.8392639160156,
+    "other_team": 317.6900329589844
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 480000,
+    "avg": 455.10455322265625,
+    "better_team": 721.0189819335938,
+    "other_team": 189.19012451171875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 510000,
+    "avg": 385.2703857421875,
+    "better_team": 643.4285278320312,
+    "other_team": 127.11224365234375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 540000,
+    "avg": 529.0554809570312,
+    "better_team": 856.1836547851562,
+    "other_team": 201.92730712890625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 570000,
+    "avg": 393.6341247558594,
+    "better_team": 544.9635620117188,
+    "other_team": 242.3046875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 600000,
+    "avg": 385.752197265625,
+    "better_team": 493.8689880371094,
+    "other_team": 277.6354064941406
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 630000,
+    "avg": 1017.6339111328125,
+    "better_team": 1708.619873046875,
+    "other_team": 326.64794921875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 660000,
+    "avg": 502.3920593261719,
+    "better_team": 749.3546142578125,
+    "other_team": 255.42950439453125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 690000,
+    "avg": 983.4434814453125,
+    "better_team": 1640.361572265625,
+    "other_team": 326.525390625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 720000,
+    "avg": 1242.545654296875,
+    "better_team": 2164.856689453125,
+    "other_team": 320.234619140625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 750000,
+    "avg": 810.6356201171875,
+    "better_team": 1310.4765625,
+    "other_team": 310.794677734375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 780000,
+    "avg": 36.885337829589844,
+    "better_team": 75.58113861083984,
+    "other_team": -1.8104629516601562
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 810000,
+    "avg": 810.9371337890625,
+    "better_team": 1325.6473388671875,
+    "other_team": 296.2269287109375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 840000,
+    "avg": 1128.3101806640625,
+    "better_team": 1953.7481689453125,
+    "other_team": 302.8721923828125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 870000,
+    "avg": 1395.0887451171875,
+    "better_team": 2381.974609375,
+    "other_team": 408.202880859375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 900000,
+    "avg": 1265.4283447265625,
+    "better_team": 2223.39111328125,
+    "other_team": 307.465576171875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 930000,
+    "avg": 1495.724365234375,
+    "better_team": 2888.270751953125,
+    "other_team": 103.177978515625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 960000,
+    "avg": 693.0468139648438,
+    "better_team": 1417.3648681640625,
+    "other_team": -31.271240234375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 990000,
+    "avg": 953.2586669921875,
+    "better_team": 1936.3629150390625,
+    "other_team": -29.8455810546875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1020000,
+    "avg": 910.500732421875,
+    "better_team": 1852.1689453125,
+    "other_team": -31.16748046875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1050000,
+    "avg": 318.0457458496094,
+    "better_team": 668.3716430664062,
+    "other_team": -32.2801513671875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1080000,
+    "avg": 582.6087646484375,
+    "better_team": 1199.0762939453125,
+    "other_team": -33.8587646484375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1110000,
+    "avg": 717.0037231445312,
+    "better_team": 1468.672119140625,
+    "other_team": -34.6646728515625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1140000,
+    "avg": 768.8784790039062,
+    "better_team": 1568.91796875,
+    "other_team": -31.1610107421875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1170000,
+    "avg": 525.27197265625,
+    "better_team": 1080.5758056640625,
+    "other_team": -30.0318603515625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1200000,
+    "avg": 852.4635620117188,
+    "better_team": 1734.954833984375,
+    "other_team": -30.0277099609375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1230000,
+    "avg": 580.6582641601562,
+    "better_team": 1192.2821044921875,
+    "other_team": -30.965576171875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1260000,
+    "avg": 966.9780883789062,
+    "better_team": 1922.4892578125,
+    "other_team": 11.4669189453125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1290000,
+    "avg": 823.3449096679688,
+    "better_team": 1678.3382568359375,
+    "other_team": -31.6484375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1320000,
+    "avg": 1431.725830078125,
+    "better_team": 2894.760498046875,
+    "other_team": -31.308837890625
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1350000,
+    "avg": 1161.5499267578125,
+    "better_team": 2354.900634765625,
+    "other_team": -31.80078125
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1380000,
+    "avg": 817.9501342773438,
+    "better_team": 1668.557373046875,
+    "other_team": -32.6571044921875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1410000,
+    "avg": 861.2877807617188,
+    "better_team": 1753.6514892578125,
+    "other_team": -31.075927734375
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1440000,
+    "avg": 825.4768676757812,
+    "better_team": 1681.5347900390625,
+    "other_team": -30.5810546875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1470000,
+    "avg": 940.2849731445312,
+    "better_team": 1910.9281005859375,
+    "other_team": -30.358154296875
+  },
+  {
+    "exp_id": "paper_happo_sm_hself",
+    "step": 1500000,
+    "avg": 782.4589233398438,
+    "better_team": 1594.88818359375,
+    "other_team": -29.9703369140625
+  }
+]

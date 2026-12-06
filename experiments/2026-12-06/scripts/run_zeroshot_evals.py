@@ -46,6 +46,13 @@ CASES = {
         ("pursue", f"{EXP}/configs/zeroshot/eval_happo_sm_hvsbase_vs_pursue.json", 1500000),
         ("dodge", f"{EXP}/configs/zeroshot/eval_happo_sm_hvsbase_vs_dodge.json", 1500000),
     ],
+    # Paper author's checkpoint as a cross-opponent control (environment
+    # fidelity + opponent-difficulty control). Pass --checkpoint-dir.
+    "paper_happo_nw_vsbase": [
+        ("pursue(train)", f"{EXP}/configs/paper/happo_nw_vsbase.json", 1500000),
+        ("maneuver", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_maneuver.json", 1500000),
+        ("straight(heldout)", f"{EXP}/configs/zeroshot/eval_happo_nw_vsbase_vs_straight.json", 1500000),
+    ],
 }
 
 

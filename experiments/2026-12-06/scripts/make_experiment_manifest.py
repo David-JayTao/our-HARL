@@ -104,7 +104,7 @@ def resource_stats(gpu, start, end):
 
 def main():
     rows = []
-    for manifest in ["experiments.csv"]:
+    for manifest in ["experiments.csv", "experiments_seed2.csv", "innovation_a.csv"]:
         for r in csv.DictReader(open(os.path.join(EXP, "manifests", manifest))):
             exp_id = r["exp_id"]
             run = latest_run(exp_id)

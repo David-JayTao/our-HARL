@@ -67,6 +67,46 @@ def main():
         w.writerows(rows)
     json.dump(rows, open(os.path.join(OUT, "team_split.json"), "w"), indent=2)
     print("wrote", path, "rows", len(rows))
+
+    # Paper author's TensorBoard logs: same avg/max decomposition, so the
+    # team asymmetry claim has a machine-readable source too.
+    paper_root = "/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2"
+    paper_map = {
+        "paper_happo_nw_hself": "NoWeapon/HierarchySelfplay",
+        "paper_happo_nw_self": "NoWeapon/Selfplay",
+        "paper_happo_sm_hself": "ShootMissile/HierarchySelfplay",
+    }
+    paper_rows = []
+    for exp_id, task in paper_map.items():
+        runs = glob.glob(os.path.join(paper_root, task, "happo", "run_formal", "seed-*"))
+        if not runs:
+            continue
+        run = max(runs, key=os.path.getmtime)
+        avg = series(run, "eval_average_episode_rewards")
+        mx = series(run, "eval_max_episode_rewards")
+        for step in sorted(set(avg) & set(mx)):
+            a, m = avg[step], mx[step]
+            paper_rows.append({"exp_id": exp_id, "step": step, "avg": a,
+                               "better_team": m, "other_team": 2 * a - m})
+    if paper_rows:
+        ppath = os.path.join(OUT, "paper_team_split.csv")
+        with open(ppath, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["exp_id", "step", "avg", "better_team", "other_team"])
+            w.writeheader()
+            w.writerows(paper_rows)
+        json.dump(paper_rows, open(os.path.join(OUT, "paper_team_split.json"), "w"), indent=2)
+        print("wrote", ppath, "rows", len(paper_rows))
+
+    # Gap summary (|better - other|) for every selfplay series.
+    for exp_id in sorted({r["exp_id"] for r in rows + paper_rows}):
+        rs = [r for r in rows + paper_rows if r["exp_id"] == exp_id and r["other_team"] is not None]
+        if not rs:
+            continue
+        gaps = [abs(r["better_team"] - r["other_team"]) for r in rs]
+        print("%-24s n=%d mean_gap=%.1f pct_gt50=%.0f%%"
+              % (exp_id, len(gaps), sum(gaps) / len(gaps),
+                 100 * sum(g > 50 for g in gaps) / len(gaps)))
+
     for exp_id in sorted({r["exp_id"] for r in rows}):
         rs = [r for r in rows if r["exp_id"] == exp_id]
         if rs and rs[-1]["other_team"] is not None:

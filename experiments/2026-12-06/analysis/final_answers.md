@@ -2,23 +2,40 @@
 
 由 `final_answers.py` 从 manifest、cost_summary、results_summary 生成；解释性结论见 `docs/reproduction_results.md` 与最终报告。
 
-## Q1 十组实验完成度
+## Q1 完成度（seed1 十组 + seed2 六个任务 + 方向 A 消融）
 
 | exp_id | 状态 | 实际/计划步数 | 最终奖励 | wall(h) |
 |---|---|---:|---:|---:|
-| happo_nw_hself | partial | 60000/1500000 | -2.953439723246107 | — |
-| happo_nw_self | partial | 90000/1500000 | -6.116933321563151 | — |
-| happo_nw_vsbase | partial | 90000/1500000 | -88.01311582445064 | — |
-| happo_sm_hself | partial | 60000/1500000 | 114.7528483821364 | — |
-| happo_sm_hvsbase | partial | 60000/1500000 | 215.49972110755965 | — |
-| hasac_nw_hself | missing | 0/700000 | — | — |
-| hasac_nw_self | missing | 0/700000 | — | — |
-| hasac_nw_vsbase | missing | 0/700000 | — | — |
-| hasac_sm_hself | missing | 0/700000 | — | — |
-| hasac_sm_hvsbase | missing | 0/700000 | — | — |
+| happo_nw_hself | completed | 1500000/1500000 | -16.242948894886077 | 3.281388888888889 |
+| happo_nw_self | completed | 1500000/1500000 | -28.10647740083524 | 2.506388888888889 |
+| happo_nw_vsbase | completed | 1500000/1500000 | 32.548245084502696 | 2.6013888888888888 |
+| happo_sm_hself | completed | 1500000/1500000 | 418.6534916761895 | 3.4830555555555556 |
+| happo_sm_hvsbase | completed | 1500000/1500000 | 1540.3500951796625 | 2.8644444444444446 |
+| hasac_nw_hself | completed_no_final_eval | 610000/700000 | 31.473590961175535 | 2.1838888888888888 |
+| hasac_nw_self | completed_no_final_eval | 610000/700000 | 8.116227839036254 | 2.4741666666666666 |
+| hasac_nw_vsbase | completed_no_final_eval | 610000/700000 | 31.111046520276027 | 1.6 |
+| hasac_sm_hself | completed_no_final_eval | 610000/700000 | 641.0545277611691 | 2.6125 |
+| hasac_sm_hvsbase | completed_no_final_eval | 610000/700000 | 396.4689649930592 | 1.8647222222222222 |
+| happo_nw_hself_s2 | partial | 690000/1500000 | -69.7859279250458 | — |
+| happo_nw_self_s2 | partial | 960000/1500000 | -16.81028702567176 | — |
+| happo_nw_vsbase_s2 | completed | 1500000/1500000 | 30.6786053121286 | 2.671666666666667 |
+| happo_sm_hself_s2 | missing | 0/1500000 | — | — |
+| happo_sm_hvsbase_s2 | missing | 0/1500000 | — | — |
+| hasac_nw_hself_s2 | missing | 0/700000 | — | — |
+| hasac_nw_self_s2 | partial | 490000/700000 | -19.74112606372393 | — |
+| hasac_nw_vsbase_s2 | missing | 0/700000 | — | — |
+| hasac_sm_hself_s2 | partial | 250000/700000 | 589.0861222234238 | — |
+| hasac_sm_hvsbase_s2 | completed_no_final_eval | 610000/700000 | 606.6316905740761 | 1.9088888888888889 |
+| a2_critic_epoch3 | partial | 120000/510000 | 6.509314290682658 | — |
+| a2_critic_epoch8 | missing | 0/510000 | — | — |
+| a3_no_valuenorm | partial | 120000/510000 | 1.5025752743464935 | — |
+| a3_huber_delta1 | missing | 0/510000 | — | — |
+| a4_critic_lr2.5e-4 | missing | 0/510000 | — | — |
 
-- 完成计划预算：（见上表）
-- 未完成：['happo_nw_hself', 'happo_nw_self', 'happo_nw_vsbase', 'happo_sm_hself', 'happo_sm_hvsbase', 'hasac_nw_hself', 'hasac_nw_self', 'hasac_nw_vsbase', 'hasac_sm_hself', 'hasac_sm_hvsbase']
+- 完成计划预算（末次评估到达计划步数）：['happo_nw_hself', 'happo_nw_self', 'happo_nw_vsbase', 'happo_sm_hself', 'happo_sm_hvsbase', 'happo_nw_vsbase_s2']
+- 训练完成但末次评估低于计划步数（HASAC 每 120K 才评估）：['hasac_nw_hself', 'hasac_nw_self', 'hasac_nw_vsbase', 'hasac_sm_hself', 'hasac_sm_hvsbase', 'hasac_sm_hvsbase_s2']
+- 部分完成（仍在运行或已停止）：['happo_nw_hself_s2', 'happo_nw_self_s2', 'hasac_nw_self_s2', 'hasac_sm_hself_s2', 'a2_critic_epoch3', 'a3_no_valuenorm']
+- 未启动：['happo_sm_hself_s2', 'happo_sm_hvsbase_s2', 'hasac_nw_hself_s2', 'hasac_nw_vsbase_s2', 'a2_critic_epoch8', 'a3_huber_delta1', 'a4_critic_lr2.5e-4']
 
 ## Q4 与论文节点的对照
 
@@ -28,15 +45,20 @@
 
 | exp_id | rollout_s/iter | train_s/iter | eval 均值(s) | train_s/call | env FPS | wall(h) |
 |---|---:|---:|---:|---:|---:|---:|
-| happo_nw_hself | 5.804 | 0.308 | 80.308 | — | — | — |
-| happo_nw_self | 5.978 | 0.358 | 19.982 | — | — | — |
-| happo_nw_vsbase | 4.435 | 0.169 | 70.393 | — | — | — |
-| happo_sm_hself | 7.662 | 0.354 | 59.347 | — | — | — |
-| happo_sm_hvsbase | 5.828 | 0.194 | 34.013 | — | — | — |
+| happo_nw_hself | 5.849 | 0.309 | 80.009 | — | — | 3.281388888888889 |
+| happo_nw_self | 5.974 | 0.357 | 19.872 | — | — | 2.506388888888889 |
+| happo_nw_vsbase | 4.423 | 0.169 | 70.212 | — | — | 2.6013888888888888 |
+| happo_sm_hself | 7.517 | 0.353 | 51.639 | — | — | 3.4830555555555556 |
+| happo_sm_hvsbase | 5.744 | 0.192 | 55.390 | — | — | 2.8644444444444446 |
+| hasac_nw_hself | — | — | 107.216 | 0.068 | 319.160 | 2.1838888888888888 |
+| hasac_nw_self | — | — | 19.331 | 0.092 | 352.961 | 2.4741666666666666 |
+| hasac_nw_vsbase | — | — | 86.647 | 0.045 | 350.964 | 1.6 |
+| hasac_sm_hself | — | — | 78.555 | 0.082 | 254.414 | 2.6125 |
+| hasac_sm_hvsbase | — | — | 84.911 | 0.052 | 291.196 | 1.8647222222222222 |
 
 ## Q8 全量耗时
 
-- 已完成/已运行实验的 wall-clock 总和：0.0 lane-hours；
+- 已完成/已运行实验的 wall-clock 总和：30.1 lane-hours；
 - 5 泳道并行时的 campaign 实际跨度见 `campaign_status.json` 的起止时间；
 - 单 lane 理论总和 = Σ(HAPPO 1.5M + HASAC 700K) ≈ 21 h（见 hardware_benchmark.md）。
 
@@ -48,10 +70,10 @@
 
 ## Q10 瓶颈
 
-- campaign 窗口均值：GPU0/1/2 = 13.3/11.4/10.6% 利用率；
-- 训练进程 CPU 合计 3856%（约 39 核），load1 52.5，内存 40.5 GB；
+- campaign 窗口均值：GPU0/1/2 = 22.2/17.7/14.5% 利用率；
+- 训练进程 CPU 合计 3393%（约 34 核），load1 49.0，内存 43.4 GB；
 - HAPPO：CPU 侧 JSBSim + 主进程串行数据搬运是瓶颈；
-- HASAC：每步 1 次梯度更新，更新开销（actor 约 43ms/次）主导，GPU/主进程是瓶颈。
+- HASAC：每步约 1 次梯度更新，5 泳道下 actor 单次更新约 65–80 ms，GPU/主进程是瓶颈。
 
 ## Q11 一次创新训练的成本
 
@@ -61,13 +83,13 @@
 
 ## Q12 已获初步支持的创新方向
 
-- B1（混合 baseline）：30K 零样本显示未见对手 maneuver 反而更好（+17.95 vs 训练对手 -52.00）；最终模型 2×2 评估完成后更新。
-- A（critic 稳定性）：论文自身日志的相关性弱（−0.58~+0.38）；本项目消融包已就绪但尚未运行。
-- C（credit assignment）：队伍拆分显示严重红蓝不对称（如 nw_self 90K：+16.6 / −28.8），支持“平均值掩盖弱队”的问题定义。
+- B1（混合 baseline）未被证实：固定 pursue 模型 seed1/seed2 对训练对手 +32.55/+30.68，但 held-out straight 为 -124.87/-3.57，种子方差 120 分；混合模型 worst-case -65.05 落在该区间内，不能归因于 B1。Shoot 上混合模型三对手全部变差（137.66 -> 21.64），当前配方不建议继续。
+- A（critic 稳定性）：论文自身日志的 critic 相关性弱（有符号跌幅 vs value-loss std：-0.089~+0.138；critic grad max 最大 |ρ|=0.275）；本项目的 510K 配置级消融见 analysis/ablation_summary.md。
+- C（credit assignment）：队伍拆分显示严重红蓝不对称（论文 Shoot 1.02M 910.50 = (1852.17 + -31.17)/2；本次 nw_self 1.5M 为 -7.78 / -48.43，sm_hself 为 +463.09 / +374.22），支持“平均值掩盖弱队”的问题定义。动作层诊断（每 seed 一回合）显示两个 seed 的弱队同队动作 TV 都低于强队（0.412<0.799；0.462<0.807），但因果方向未定。
 
 ## Q13 继续/放弃
 
-- 继续：B1（等最终模型证据）、C 的离线分析与奖励分解小实验；
-- 暂缓：A1 代码级 critic 裁剪（先做配置级消融）；
+- 继续：B 的问题定义，但 B1 必须先补混合模型 seed2/seed3 与配对设计；Shoot 当前混合配方放弃；C 的离线分析与奖励分解小实验；
+- 暂缓：A1 代码级 critic 裁剪（先看 510K 配置级消融结果）；
 - 放弃/降低优先级：D2/D3（连续高层动作、联合训练低层）在 10h 窗口内不可验证。
 

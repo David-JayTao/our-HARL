@@ -111,7 +111,7 @@ experiments/2026-12-06/
 - checkpoint 保真度清单：`analysis/paper_ckpt_validation/MANIFEST.json`
 
 **关键结果（seed1 十组完成；seed2 六个任务）**
-- 环境/评估保真：6 条论文 checkpoint 复算与 `progress.txt` 最大差 1.3e-11。
+- 环境/评估保真：6 条论文 checkpoint 复算与 `progress.txt` 最大差 1.25e-11。
 - 评估口径：自博弈表值 =(红队+蓝队)/2；vsBaseline = 红队；评估无回合随机性。
 - HAPPO 1.5M：nw_hself -16.24、nw_self -28.11、nw_vsbase +32.55、
   sm_hself +418.65、sm_hvsbase +1540.35；论文同点

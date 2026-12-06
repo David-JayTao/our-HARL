@@ -17,3 +17,6 @@ happo_sm_hvsbase_mix,1,dodge,final,/root/autodl-tmp/our-HARL/experiments/2026-12
 happo_nw_vsbase_s2,2,pursue(train),final,experiments/2026-12-06/runs/happo_nw_vsbase_s2/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase_s2/seed-00002-2026-12-06-06-55-22/models,30.6786053121286,0
 happo_nw_vsbase_s2,2,maneuver,final,experiments/2026-12-06/runs/happo_nw_vsbase_s2/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase_s2/seed-00002-2026-12-06-06-55-22/models,-4.334383862176339,0
 happo_nw_vsbase_s2,2,straight(heldout),final,experiments/2026-12-06/runs/happo_nw_vsbase_s2/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/happo_nw_vsbase_s2/seed-00002-2026-12-06-06-55-22/models,-3.5662081786766002,0
+paper_happo_nw_vsbase,1,pursue(train),final,/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/run_formal/seed-00001-2025-06-15-22-15-49/models,-96.68077337291965,0
+paper_happo_nw_vsbase,1,maneuver,final,/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/run_formal/seed-00001-2025-06-15-22-15-49/models,-58.00479653863054,0
+paper_happo_nw_vsbase,1,straight(heldout),final,/root/autodl-tmp/lag-official/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/happo/run_formal/seed-00001-2025-06-15-22-15-49/models,-55.78600040536439,0

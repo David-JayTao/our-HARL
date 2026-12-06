@@ -350,6 +350,160 @@
     "other_team": -57.77865982055664
   },
   {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 30000,
+    "avg": -142.39785766601562,
+    "better_team": -74.65882873535156,
+    "other_team": -210.1368865966797
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 60000,
+    "avg": -80.27350616455078,
+    "better_team": -38.46464157104492,
+    "other_team": -122.08237075805664
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 90000,
+    "avg": -19.134597778320312,
+    "better_team": 30.674814224243164,
+    "other_team": -68.94400978088379
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 120000,
+    "avg": -139.1876678466797,
+    "better_team": 31.3079833984375,
+    "other_team": -309.6833190917969
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 150000,
+    "avg": 1.2456552982330322,
+    "better_team": 32.40217208862305,
+    "other_team": -29.910861492156982
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 180000,
+    "avg": -44.69618225097656,
+    "better_team": -9.402172088623047,
+    "other_team": -79.99019241333008
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 210000,
+    "avg": -86.5182113647461,
+    "better_team": -50.43476486206055,
+    "other_team": -122.60165786743164
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 240000,
+    "avg": -161.14938354492188,
+    "better_team": -126.72509765625,
+    "other_team": -195.57366943359375
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 270000,
+    "avg": -177.30955505371094,
+    "better_team": 28.660661697387695,
+    "other_team": -383.27977180480957
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 300000,
+    "avg": -128.91268920898438,
+    "better_team": 29.919710159301758,
+    "other_team": -287.7450885772705
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 330000,
+    "avg": -91.33282470703125,
+    "better_team": -58.458892822265625,
+    "other_team": -124.20675659179688
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 360000,
+    "avg": -72.07349395751953,
+    "better_team": -32.156620025634766,
+    "other_team": -111.9903678894043
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 390000,
+    "avg": -25.16433334350586,
+    "better_team": 28.72113800048828,
+    "other_team": -79.0498046875
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 420000,
+    "avg": -186.2852325439453,
+    "better_team": 30.056264877319336,
+    "other_team": -402.62672996520996
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 450000,
+    "avg": -217.56874084472656,
+    "better_team": -47.69390106201172,
+    "other_team": -387.4435806274414
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 480000,
+    "avg": -92.16087341308594,
+    "better_team": 29.18254852294922,
+    "other_team": -213.5042953491211
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 510000,
+    "avg": -85.99292755126953,
+    "better_team": -24.30366325378418,
+    "other_team": -147.68219184875488
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 540000,
+    "avg": -136.71234130859375,
+    "better_team": -99.9452896118164,
+    "other_team": -173.4793930053711
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 570000,
+    "avg": -115.7378158569336,
+    "better_team": -55.25885009765625,
+    "other_team": -176.21678161621094
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 600000,
+    "avg": -81.89288330078125,
+    "better_team": -36.9877815246582,
+    "other_team": -126.7979850769043
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 630000,
+    "avg": -83.07940673828125,
+    "better_team": -25.672088623046875,
+    "other_team": -140.48672485351562
+  },
+  {
+    "exp_id": "happo_nw_hself_s2",
+    "step": 660000,
+    "avg": -73.49958038330078,
+    "better_team": -28.85378074645996,
+    "other_team": -118.1453800201416
+  },
+  {
     "exp_id": "happo_nw_self",
     "step": 30000,
     "avg": -121.75361633300781,
@@ -698,6 +852,223 @@
     "avg": -28.106477737426758,
     "better_team": -7.778566360473633,
     "other_team": -48.43438911437988
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 30000,
+    "avg": -1.4108251333236694,
+    "better_team": 19.296964645385742,
+    "other_team": -22.11861491203308
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 60000,
+    "avg": -73.36519622802734,
+    "better_team": -43.502525329589844,
+    "other_team": -103.22786712646484
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 90000,
+    "avg": -8.420212745666504,
+    "better_team": 12.603867530822754,
+    "other_team": -29.44429302215576
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 120000,
+    "avg": 4.903661727905273,
+    "better_team": 18.79975700378418,
+    "other_team": -8.992433547973633
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 150000,
+    "avg": 2.486701011657715,
+    "better_team": 16.383291244506836,
+    "other_team": -11.409889221191406
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 180000,
+    "avg": 10.633035659790039,
+    "better_team": 31.271194458007812,
+    "other_team": -10.005123138427734
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 210000,
+    "avg": -9.298748970031738,
+    "better_team": 1.0384258031845093,
+    "other_team": -19.635923743247986
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 240000,
+    "avg": -27.225290298461914,
+    "better_team": 9.729092597961426,
+    "other_team": -64.17967319488525
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 270000,
+    "avg": 6.8611345291137695,
+    "better_team": 27.813039779663086,
+    "other_team": -14.090770721435547
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 300000,
+    "avg": 11.945226669311523,
+    "better_team": 31.089052200317383,
+    "other_team": -7.198598861694336
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 330000,
+    "avg": -4.602004051208496,
+    "better_team": 16.352415084838867,
+    "other_team": -25.55642318725586
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 360000,
+    "avg": 9.195601463317871,
+    "better_team": 29.498416900634766,
+    "other_team": -11.107213973999023
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 390000,
+    "avg": -14.556714057922363,
+    "better_team": -9.295273780822754,
+    "other_team": -19.818154335021973
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 420000,
+    "avg": 8.52068042755127,
+    "better_team": 28.13103485107422,
+    "other_team": -11.08967399597168
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 450000,
+    "avg": -10.104825019836426,
+    "better_team": 12.925698280334473,
+    "other_team": -33.135348320007324
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 480000,
+    "avg": 12.10244369506836,
+    "better_team": 28.991209030151367,
+    "other_team": -4.786321640014648
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 510000,
+    "avg": 6.950713634490967,
+    "better_team": 29.62084197998047,
+    "other_team": -15.719414710998535
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 540000,
+    "avg": 9.754916191101074,
+    "better_team": 29.73512077331543,
+    "other_team": -10.225288391113281
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 570000,
+    "avg": 8.068221092224121,
+    "better_team": 28.447359085083008,
+    "other_team": -12.310916900634766
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 600000,
+    "avg": 6.566165447235107,
+    "better_team": 28.965303421020508,
+    "other_team": -15.832972526550293
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 630000,
+    "avg": 5.678099632263184,
+    "better_team": 31.22323226928711,
+    "other_team": -19.867033004760742
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 660000,
+    "avg": 4.753634452819824,
+    "better_team": 29.054662704467773,
+    "other_team": -19.547393798828125
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 690000,
+    "avg": 2.139845132827759,
+    "better_team": 28.21642303466797,
+    "other_team": -23.93673276901245
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 720000,
+    "avg": 6.3155317306518555,
+    "better_team": 29.56800079345703,
+    "other_team": -16.93693733215332
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 750000,
+    "avg": 0.4735703766345978,
+    "better_team": 26.20590591430664,
+    "other_team": -25.258765161037445
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 780000,
+    "avg": 8.901577949523926,
+    "better_team": 29.411582946777344,
+    "other_team": -11.608427047729492
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 810000,
+    "avg": 7.809136867523193,
+    "better_team": 28.965984344482422,
+    "other_team": -13.347710609436035
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 840000,
+    "avg": 6.940539836883545,
+    "better_team": 30.271203994750977,
+    "other_team": -16.390124320983887
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 870000,
+    "avg": 9.157702445983887,
+    "better_team": 31.77373504638672,
+    "other_team": -13.458330154418945
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 900000,
+    "avg": -25.887731552124023,
+    "better_team": -7.783019542694092,
+    "other_team": -43.992443561553955
+  },
+  {
+    "exp_id": "happo_nw_self_s2",
+    "step": 930000,
+    "avg": -22.553030014038086,
+    "better_team": 13.377622604370117,
+    "other_team": -58.48368263244629
   },
   {
     "exp_id": "happo_sm_hself",
@@ -1747,6 +2118,356 @@
     "step": 1500000,
     "avg": 1540.35009765625,
     "better_team": 1540.35009765625,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 30000,
+    "avg": -85.42695617675781,
+    "better_team": -85.42695617675781,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 60000,
+    "avg": -43.562095642089844,
+    "better_team": -43.562095642089844,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 90000,
+    "avg": 29.57132911682129,
+    "better_team": 29.57132911682129,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 120000,
+    "avg": -28.550752639770508,
+    "better_team": -28.550752639770508,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 150000,
+    "avg": 30.761869430541992,
+    "better_team": 30.761869430541992,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 180000,
+    "avg": -32.37825393676758,
+    "better_team": -32.37825393676758,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 210000,
+    "avg": 29.27950096130371,
+    "better_team": 29.27950096130371,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 240000,
+    "avg": 29.782386779785156,
+    "better_team": 29.782386779785156,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 270000,
+    "avg": -127.33004760742188,
+    "better_team": -127.33004760742188,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 300000,
+    "avg": -36.39268493652344,
+    "better_team": -36.39268493652344,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 330000,
+    "avg": 30.875375747680664,
+    "better_team": 30.875375747680664,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 360000,
+    "avg": -70.84120178222656,
+    "better_team": -70.84120178222656,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 390000,
+    "avg": 30.92898178100586,
+    "better_team": 30.92898178100586,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 420000,
+    "avg": 30.59090232849121,
+    "better_team": 30.59090232849121,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 450000,
+    "avg": 30.12989044189453,
+    "better_team": 30.12989044189453,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 480000,
+    "avg": 30.838520050048828,
+    "better_team": 30.838520050048828,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 510000,
+    "avg": 31.364810943603516,
+    "better_team": 31.364810943603516,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 540000,
+    "avg": 28.457918167114258,
+    "better_team": 28.457918167114258,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 570000,
+    "avg": 30.97069549560547,
+    "better_team": 30.97069549560547,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 600000,
+    "avg": 29.41057014465332,
+    "better_team": 29.41057014465332,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 630000,
+    "avg": 32.461029052734375,
+    "better_team": 32.461029052734375,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 660000,
+    "avg": 32.384708404541016,
+    "better_team": 32.384708404541016,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 690000,
+    "avg": 29.743043899536133,
+    "better_team": 29.743043899536133,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 720000,
+    "avg": 32.20863342285156,
+    "better_team": 32.20863342285156,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 750000,
+    "avg": 31.889591217041016,
+    "better_team": 31.889591217041016,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 780000,
+    "avg": 32.27538299560547,
+    "better_team": 32.27538299560547,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 810000,
+    "avg": 32.297664642333984,
+    "better_team": 32.297664642333984,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 840000,
+    "avg": 32.282447814941406,
+    "better_team": 32.282447814941406,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 870000,
+    "avg": 31.797046661376953,
+    "better_team": 31.797046661376953,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 900000,
+    "avg": 31.92388343811035,
+    "better_team": 31.92388343811035,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 930000,
+    "avg": 32.19157409667969,
+    "better_team": 32.19157409667969,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 960000,
+    "avg": 32.2655143737793,
+    "better_team": 32.2655143737793,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 990000,
+    "avg": 32.258113861083984,
+    "better_team": 32.258113861083984,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1020000,
+    "avg": 29.81589698791504,
+    "better_team": 29.81589698791504,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1050000,
+    "avg": 32.1396369934082,
+    "better_team": 32.1396369934082,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1080000,
+    "avg": 31.679780960083008,
+    "better_team": 31.679780960083008,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1110000,
+    "avg": 29.12761116027832,
+    "better_team": 29.12761116027832,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1140000,
+    "avg": 31.930665969848633,
+    "better_team": 31.930665969848633,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1170000,
+    "avg": 32.10264587402344,
+    "better_team": 32.10264587402344,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1200000,
+    "avg": 32.36583709716797,
+    "better_team": 32.36583709716797,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1230000,
+    "avg": 31.716705322265625,
+    "better_team": 31.716705322265625,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1260000,
+    "avg": 31.959463119506836,
+    "better_team": 31.959463119506836,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1290000,
+    "avg": 31.38139533996582,
+    "better_team": 31.38139533996582,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1320000,
+    "avg": 31.170957565307617,
+    "better_team": 31.170957565307617,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1350000,
+    "avg": 31.568702697753906,
+    "better_team": 31.568702697753906,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1380000,
+    "avg": -55.453208923339844,
+    "better_team": -55.453208923339844,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1410000,
+    "avg": 31.252159118652344,
+    "better_team": 31.252159118652344,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1440000,
+    "avg": 31.520456314086914,
+    "better_team": 31.520456314086914,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1470000,
+    "avg": 29.74665069580078,
+    "better_team": 29.74665069580078,
+    "other_team": null
+  },
+  {
+    "exp_id": "happo_nw_vsbase_s2",
+    "step": 1500000,
+    "avg": 30.678606033325195,
+    "better_team": 30.678606033325195,
     "other_team": null
   }
 ]

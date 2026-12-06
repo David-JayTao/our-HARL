@@ -425,3 +425,4 @@ experiments/*/runs/
 experiments/*/analysis/zeroshot_ckpt/
 experiments/*/artifacts/**
 !experiments/*/artifacts/ARCHIVE_MANIFEST.csv
+experiments/*/analysis/diag_ckpt/

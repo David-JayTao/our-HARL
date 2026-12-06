@@ -73,3 +73,17 @@
 - **验证**：`checkpoint_dir` 路径含 `seed-00002`；pursue 评估值与训练期最后
   一次评估（30.6786）一致。
 - **分类**：元数据/记录。
+
+## F-MIX-RNG — 混合 baseline 的随机源未按 worker 独立
+
+- **实验**：`happo_nw_vsbase_mix`、`happo_sm_hvsbase_mix`（方向 B1）。
+- **现象/代码位置**：`MixedBaselineMixin._select_baseline` 优先用
+  `env.np_random`，但 `MultipleCombatEnv` 没有该属性，回退到全局 `np.random`。
+- **原因**：LAG 的 `seed()` 是空实现，未建立 per-env RNG；Linux 的
+  `multiprocessing` 默认 fork，worker 继承父进程 NumPy RNG 状态。
+- **影响**：各 worker 在重置同步时可能选择同一 baseline，实际对手多样性
+  低于设计；B1 的干预强度被削弱，结果只能作为下界/初步证据。
+- **修复（未实施，避免推翻已完成实验）**：在 task 内维护独立
+  `np.random.Generator`，fork 后按 worker id 重新播种；或在 `BaseEnv`
+  为 LAG 环境实现 `np_random`。
+- **分类**：实现限制/可复现性。
