@@ -294,7 +294,7 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | 任务 | seed1 | seed2 | 备注 |
 |---|---:|---:|---|
 | HAPPO NoWeapon vsBaseline @1.02M | +31.79 | **+29.82** | 差异 -2.0，跨种子稳定 |
-| HAPPO NoWeapon vsBaseline @510K | +31.70 | 待 node | seed2 在该点附近持续 +32 |
+| HAPPO NoWeapon vsBaseline @510K | +31.70 | **+31.36** | 差异 -0.33，跨种子稳定 |
 | HAPPO NoWeapon HierarchySelfplay @270K | -67.63 | **-177.31** | 单点差异 >100，轨迹方差大 |
 | HAPPO NoWeapon Selfplay @360K | -12.0（390K） | +9.20 | 自博弈方差大 |
 | HASAC NoWeapon Selfplay @250K | -8.14 | +3.37 | 论文 -14.04；种子方差约 12 |
