@@ -232,6 +232,10 @@ seed2 与创新实验。
 - HASAC：约 **1.5–2.0 h**（700K）；若降到 250K，约 **0.7 h**；
 - 消融（3 组）× 1 任务 × 1 seed：**3–7 h**。
 
+**本次实测（6–7 lane 并发）**：510K HAPPO 消融单组 **51–56 min**
+（a2_critic_epoch3 56.1 min；a3_no_valuenorm 50.9 min），与 0.9 h 的估算一致。
+这说明“一个可验证的 510K 消融”在 10h 窗口内可以并行跑 3–4 组。
+
 ---
 
 ## 6. 瓶颈与调度含义（OBSERVATION / HYPOTHESIS）
