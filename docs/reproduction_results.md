@@ -296,9 +296,14 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | HAPPO NoWeapon vsBaseline @1.02M | +31.79 | **+29.82** | 差异 -2.0，跨种子稳定 |
 | HAPPO NoWeapon vsBaseline @510K | +31.70 | **+31.36** | 差异 -0.33，跨种子稳定 |
 | HAPPO NoWeapon HierarchySelfplay @270K | -67.63 | **-177.31** | 单点差异 >100，轨迹方差大 |
+| HAPPO NoWeapon HierarchySelfplay @600K | -58.36 | -81.89 | 差 23.5 |
 | HAPPO NoWeapon Selfplay @360K | -12.0（390K） | +9.20 | 自博弈方差大 |
+| HAPPO NoWeapon Selfplay @840K | -16.36 | +6.94 | 差 23.3 |
 | HASAC NoWeapon Selfplay @250K | -8.14 | +3.37 | 论文 -14.04；种子方差约 12 |
-| HASAC Shoot HierarchyVsBaseline @490K | 607.96 | 560.27 | 差 47.7，Shoot 方差中等 |
+| HASAC NoWeapon Selfplay @490K | +9.22 | **-19.74** | 论文 -22.07；seed2 更接近论文 |
+| HASAC Shoot HierarchyVsBaseline @490K | 607.96 | 560.27 | 差 47.7 |
+| HASAC Shoot HierarchyVsBaseline @610K | 396.47 | **606.63** | 论文 468.34；种子方差 210 |
+| HASAC Shoot HierarchySelfplay @130K | 70.86 | 104.04 | 论文 -6.79；两边都偏离论文 |
 
 **OBSERVATION**：
 - `NoWeapon vsBaseline` 的 HAPPO 结果在两个 seed 下都稳定在 +30 左右，
