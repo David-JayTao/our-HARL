@@ -132,8 +132,10 @@ def main():
               "混合模型 worst-case -65.05 落在该区间内，不能归因于 B1。"
               "Shoot 上混合模型三对手全部变差（137.66 -> 21.64），当前配方不建议继续。",
               "- A（critic 稳定性）：论文自身日志的 critic 相关性弱"
-              "（有符号跌幅 vs value-loss std：-0.089~+0.138；critic grad max 最大 |ρ|=0.275）；"
-              "本项目的 510K 配置级消融见 analysis/ablation_summary.md。",
+              "（有符号跌幅 vs value-loss std：-0.089~+0.138；critic grad max 最大 |ρ|=0.275）。"
+              "本项目 510K 消融：critic_epoch=3 失败（-15.67）；关闭 ValueNorm "
+              "最终 +7.53（基线 +5.16/+6.95），Δeval std 4.47（基线 26.7/18.9），"
+              "但 critic grad p95 16.8（基线 0.53）——评估稳定性初步改善，单 seed。",
               "- C（credit assignment）：队伍拆分显示严重红蓝不对称"
               "（论文 Shoot 1.02M 910.50 = (1852.17 + -31.17)/2；"
               "本次 nw_self 1.5M 为 -7.78 / -48.43，sm_hself 为 +463.09 / +374.22），"
@@ -145,7 +147,8 @@ def main():
               "## Q13 继续/放弃", "",
               "- 继续：B 的问题定义，但 B1 必须先补混合模型 seed2/seed3 与配对设计；"
               "Shoot 当前混合配方放弃；C 的离线分析与奖励分解小实验；",
-              "- 暂缓：A1 代码级 critic 裁剪（先看 510K 配置级消融结果）；",
+              "- 继续（需复现）：A 的“关闭 ValueNorm”；"
+              "- 暂缓/放弃：A1 代码级 critic 裁剪、A 的 critic_epoch=3；",
               "- 放弃/降低优先级：D2/D3（连续高层动作、联合训练低层）在 10h 窗口内不可验证。", ""]
 
     out = os.path.join(EXP, "analysis/final_answers.md")

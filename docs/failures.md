@@ -87,3 +87,16 @@
   `np.random.Generator`，fork 后按 worker id 重新播种；或在 `BaseEnv`
   为 LAG 环境实现 `np_random`。
 - **分类**：实现限制/可复现性。
+
+## F-EVAL-ENV — 手动评估未激活 conda 环境
+
+- **实验**：论文 checkpoint 的零样本对手复算（09:46）。
+- **现象**：`ModuleNotFoundError: No module named 'setproctitle'`，三条
+  评估均 rc=1、eval_reward 为空。
+- **原因**：从当前 shell 直接调用系统 Python，未激活 `harl` conda 环境；
+  `run_one.sh` 内部会 activate，手动命令不会。
+- **修复**：删除 3 条空结果，改用
+  `source .../conda.sh && conda activate harl` 重跑；三条均 rc=0，
+  pursue/maneuver/straight = -96.6808/-58.0048/-55.7860。
+- **验证**：pursue 与论文 `progress.txt` 的 -96.680773 一致。
+- **分类**：工程/运行环境。

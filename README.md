@@ -116,12 +116,17 @@ experiments/2026-12-06/
 - HAPPO 1.5M：nw_hself -16.24、nw_self -28.11、nw_vsbase +32.55、
   sm_hself +418.65、sm_hvsbase +1540.35；论文同点
   31.61 / -66.92 / -96.68 / 782.46 / 1090.17。
+- 方向 A：510K 消融中 critic_epoch=3 失败（-15.67）；关闭 ValueNorm 在
+  510K 为 +7.53（基线 +5.16/+6.95），Δeval std 4.47（基线 26.7/18.9），
+  评估曲线显著更稳，但 critic 梯度尺度增大、仅单 seed，列为初步假设。
 - 方向 B：固定 pursue 模型在两个 seed 上对训练对手都强（+32.55/+30.68），
   但 held-out straight 的劣化从 -124.87 到 -3.57，种子方差极大；混合模型
   （单 seed）+7.53 / -65.05 的改善落在该方差内，**B1 未被证实**。
 - 方向 C：NoWeapon seed1/seed2 与 Shoot seed1 的动作层诊断均显示
   **弱队同队动作分布更同质**（弱队 TV 0.412/0.462/0.425，对应强队
-  0.799/0.807/0.563）；因果方向未定，见 `docs/innovation_candidates.md` §C.3。
+  0.799/0.807/0.563）；但论文 checkpoint 出现反例（均衡模型两队均约 0.49；
+  极端不对称模型强队 0.370 < 弱队 0.568），故只作为诊断线索、不作因果
+  结论，见 `docs/innovation_candidates.md` §C.3。
 - HASAC NoWeapon 的 seed2 提醒：NoWeapon Selfplay 610K 为 +0.20（论文
   7.82），seed1/seed2 差 7.9 分；“高度复现”是 seed1 的结论。
 
