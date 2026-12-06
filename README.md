@@ -119,6 +119,11 @@ experiments/2026-12-06/
 - 方向 B：固定 pursue 模型在两个 seed 上对训练对手都强（+32.55/+30.68），
   但 held-out straight 的劣化从 -124.87 到 -3.57，种子方差极大；混合模型
   （单 seed）+7.53 / -65.05 的改善落在该方差内，**B1 未被证实**。
+- 方向 C：NoWeapon seed1/seed2 与 Shoot seed1 的动作层诊断均显示
+  **弱队同队动作分布更同质**（弱队 TV 0.412/0.462/0.425，对应强队
+  0.799/0.807/0.563）；因果方向未定，见 `docs/innovation_candidates.md` §C.3。
+- HASAC NoWeapon 的 seed2 提醒：NoWeapon Selfplay 610K 为 +0.20（论文
+  7.82），seed1/seed2 差 7.9 分；“高度复现”是 seed1 的结论。
 
 **注意**：论文 Table 1 的数值是论文报告值，不是本仓库的训练结果；
 本项目的结果必须由 `experiments/` 下的运行目录与 `progress.txt` 支撑。

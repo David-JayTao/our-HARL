@@ -1,0 +1,91 @@
+{
+  "steps": 1000,
+  "num_agents": 4,
+  "action_dims": [
+    3,
+    5,
+    3
+  ],
+  "within_tv_mean": 0.49016666666666664,
+  "cross_tv_mean": 0.8876666666666667,
+  "within_identical_mean": 0.0035,
+  "cross_identical_mean": 0.00725,
+  "within_temporal_corr_mean": 0.18154410967703455,
+  "cross_temporal_corr_mean": 0.026556528140591104,
+  "team_red_return": 65.44833727085307,
+  "team_blue_return": 61.0003654111683,
+  "pairs": [
+    {
+      "pair": "0-1",
+      "kind": "within",
+      "tv_mean": 0.49266666666666664,
+      "tv_dims": [
+        0.256,
+        0.266,
+        0.956
+      ],
+      "temporal_corr_mean": 0.17867050750313482,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "0-2",
+      "kind": "cross",
+      "tv_mean": 0.9963333333333333,
+      "tv_dims": [
+        0.99,
+        0.999,
+        1.0
+      ],
+      "temporal_corr_mean": 0.10633731690723251,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "0-3",
+      "kind": "cross",
+      "tv_mean": 0.871,
+      "tv_dims": [
+        0.89,
+        0.723,
+        1.0
+      ],
+      "temporal_corr_mean": 0.04466854099916721,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "1-2",
+      "kind": "cross",
+      "tv_mean": 0.8136666666666666,
+      "tv_dims": [
+        0.734,
+        0.7739999999999999,
+        0.933
+      ],
+      "temporal_corr_mean": -0.00824678769567814,
+      "identical_fraction": 0.029
+    },
+    {
+      "pair": "1-3",
+      "kind": "cross",
+      "tv_mean": 0.8696666666666667,
+      "tv_dims": [
+        0.741,
+        0.935,
+        0.933
+      ],
+      "temporal_corr_mean": -0.03653295764835717,
+      "identical_fraction": 0.0
+    },
+    {
+      "pair": "2-3",
+      "kind": "within",
+      "tv_mean": 0.4876666666666667,
+      "tv_dims": [
+        0.539,
+        0.9239999999999999,
+        0.0
+      ],
+      "temporal_corr_mean": 0.18441771185093428,
+      "identical_fraction": 0.007
+    }
+  ]
+}

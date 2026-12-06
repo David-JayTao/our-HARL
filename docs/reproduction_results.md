@@ -195,7 +195,7 @@ checkpoint 复算逐位一致），而是跨软件版本的训练不可复现性
 | ShootMissile HierarchyVsBaseline | +24.47 | 13.52 | +10.95 |
 
 **OBSERVATION**：在 510K 节点，5 个任务的评估值均不低于论文同点；
-NoWeapon vsBaseline 与 Shoot 自博弈的差异最大。由于评估实现已由 4 个
+NoWeapon vsBaseline 与 Shoot 自博弈的差异最大。由于评估实现已由 6 个
 checkpoint 逐位验证（§0），这些差异来自训练轨迹，而不是评估口径。
 **LIMITATION**：单 seed；论文自身的曲线在相邻节点可摆动数十到数百点，
 因此不能据此声称我们的训练“优于”论文，只能说明两次运行的轨迹不同。
@@ -280,8 +280,10 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 | Shoot HierarchyVsBaseline | 486.60 | 4.77 | 705.94 | 203.80 | 396.47 | 468.34 |
 
 **OBSERVATION**：
-- **NoWeapon 三个任务的 HASAC 在 610K 与论文差异仅 +0.3～+1.7 分**
+- **NoWeapon 三个任务的 HASAC 在 seed1、610K 与论文差异仅 +0.3～+1.7 分**
   （31.47/30.20、8.12/7.82、31.11/29.38），SAC 的学习行为被高度复现。
+  seed2 的 NoWeapon Selfplay 610K 为 +0.20（论文 7.82），说明逐点结果
+  仍有约 8 分的种子方差。
   这与 HAPPO 在 NoWeapon 上的大差异形成鲜明对比（HAPPO 510K/1.02M/1.5M
   的差异可达数十分到百余分）。
 - Shoot 两个任务同量级但偏低：HierarchySelfplay 641.05 vs 918.70（-277.7，
@@ -289,8 +291,8 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 - Shoot HierarchyVsBaseline 的**时间线完全不同**：本次 130K 已达 486.60，
   论文同期 4.77、到 610K 才 468.34；本次在 370K 达到峰值 705.94 后回落到
   396.47。最终平台相近，但训练过程不可逐点对照。
-- **LIMITATION**：单 seed；Shoot 任务的导弹发射/命中对轨迹更敏感，
-  NoWeapon 的稳定复现不能外推到 Shoot。
+- **LIMITATION**：NoWeapon 有 seed1 全量与 seed2 一个任务；Shoot 只有
+  seed1。导弹发射/命中对轨迹更敏感，NoWeapon 的稳定复现不能外推到 Shoot。
 
 ---
 
@@ -310,6 +312,7 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
 | HAPPO NoWeapon Selfplay @840K | -16.36 | +6.94 | 差 23.3 |
 | HASAC NoWeapon Selfplay @250K | -8.14 | +3.37 | 论文 -14.04；种子方差约 12 |
 | HASAC NoWeapon Selfplay @490K | +9.22 | **-19.74** | 论文 -22.07；seed2 更接近论文 |
+| HASAC NoWeapon Selfplay @610K | +8.12 | **+0.20** | 论文 7.82；seed2 低 7.6 分 |
 | HASAC Shoot HierarchyVsBaseline @490K | 607.96 | 560.27 | 差 47.7 |
 | HASAC Shoot HierarchyVsBaseline @610K | 396.47 | **606.63** | 论文 468.34；种子方差 210 |
 | HASAC Shoot HierarchySelfplay @130K | 70.86 | 104.04 | 论文 -6.79；两边都偏离论文 |
@@ -319,8 +322,10 @@ seed2 的 6 个任务由自动接力在 lane 空出时启动，预算与 seed1 �
   说明“本次 HAPPO 能学会该任务”不是单 seed 偶发（与论文的 -95 形成对比）。
 - 自博弈任务的训练曲线在种子间差异很大（尤其 HierarchySelfplay），
   单 seed 的节点数值不可作为算法结论。
-- HASAC NoWeapon Selfplay 在两个 seed 下分别为 -8.14/+3.37，
-  论文为 -14.04、最终 7.82；量级一致但轨迹不同。
+- HASAC NoWeapon Selfplay 在两个 seed 下分别为 -8.14/+3.37（250K）、
+  +8.12/+0.20（610K）；论文为 -14.04、最终 7.82。量级一致但轨迹不同；
+  610K 的 seed 差 7.9 分，说明“HASAC 高度复现”是 seed1 的结论，
+  不能当作逐点可重复。
 - **NoWeapon Selfplay @510K 的跨种子差仅 1.8 分**，因此方向 A 的 510K
   消融可以与该节点比较；但这是两个 seed 的观察，不是置信区间。
 
