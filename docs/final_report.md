@@ -96,7 +96,8 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
 **种子方差（seed1 vs seed2）**：HAPPO NoWeapon vsBaseline 在 seed1/seed2
 的 1.02M 为 31.79/29.82（稳定在 +30 附近），支持“本次 HAPPO 学会该任务”
 不是单 seed 偶发；自博弈 HierarchySelfplay 在 270K 为 -67.6/-177.3，
-方差 >100；HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
+方差 >100；NoWeapon Selfplay 1.5M 为 -28.1/+9.3（论文 -66.9）；
+HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
 **HASAC/自博弈的单 seed 节点值不能作为算法结论**。
 
 ### 2.3 论文定性结论检验
@@ -180,10 +181,12 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
     稳定性收益不是来自“梯度变小”，而是尺度/更新机制（全曲线 Δeval std
     9.68 vs 基线 31.38/29.55；policy entropy 时间 std 0.145 vs
     0.235/0.267，探索水平相当但更稳）；
-  - `Huber δ=1` 到 420K 为 −2.46（部分，基线同期 −45.3/+8.5）；`critic lr=2.5e-4` 尚未产生
-    510K 结果。
+  - `Huber δ=1`：510K 为 −5.62，虽然 Δeval std 6.73、max drop −7.80、
+    grad p95 0.49 都更温和，但最终回报低于基线，**拒绝**（再次说明
+    “评估更稳”不等于“最终更好”）；
+  - `critic lr=2.5e-4` 尚未产生 510K 结果。
 - **判定**：关闭 ValueNorm 满足预注册的“不劣于基线 + 评估稳定性改善
-  ≥20%”，但仅单任务/单 seed/510K，且 critic 梯度尺度变大；列为
+  ≥20%”，但仅单任务/510K（seed1 已完成，seed2 复现在跑），且 critic 梯度尺度变大；列为
   **HYPOTHESIS（初步支持）**，需 1.5M、第二任务与多种子复现。
 - 已另启 `a3_no_valuenorm_s2`（同配置、seed2、510K）检验可重复性；
   结果写入最终版。
@@ -289,7 +292,7 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
     改善落在固定模型种子方差内）。
 13. **哪些继续/放弃？** 继续：A 的“关闭 ValueNorm”需 1.5M/第二任务/
     多种子复现，B1 必须先补混合模型 seed2/seed3 与配对设计，C 的多
-    checkpoint/事件级分析；放弃/降级：A 的 critic_epoch=3、B 的 Shoot
+    checkpoint/事件级分析；放弃/降级：A 的 critic_epoch=3 与 Huber δ=1、B 的 Shoot
     当前混合配方、D2/D3。
 
 ---

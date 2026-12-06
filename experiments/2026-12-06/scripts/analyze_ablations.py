@@ -23,6 +23,7 @@ BUDGET = 510_000
 
 ARMS = [
     ("baseline_seed1", "happo_nw_self", "无干预（论文配置，seed1）"),
+    ("baseline_seed2", "happo_nw_self_s2", "无干预（论文配置，seed2）"),
     ("a2_critic_epoch3", "a2_critic_epoch3", "critic_epoch 5→3"),
     ("a3_no_valuenorm", "a3_no_valuenorm", "关闭 ValueNorm"),
     ("a3_no_valuenorm_s2", "a3_no_valuenorm_s2", "关闭 ValueNorm（seed2 复现）"),
