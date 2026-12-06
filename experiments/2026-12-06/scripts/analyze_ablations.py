@@ -25,6 +25,7 @@ ARMS = [
     ("baseline_seed1", "happo_nw_self", "无干预（论文配置，seed1）"),
     ("a2_critic_epoch3", "a2_critic_epoch3", "critic_epoch 5→3"),
     ("a3_no_valuenorm", "a3_no_valuenorm", "关闭 ValueNorm"),
+    ("a3_no_valuenorm_s2", "a3_no_valuenorm_s2", "关闭 ValueNorm（seed2 复现）"),
     ("a3_huber_delta1", "a3_huber_delta1", "Huber delta 10→1"),
     ("a4_critic_lr2.5e-4", "a4_critic_lr2.5e-4", "critic_lr 5e-4→2.5e-4"),
 ]
@@ -157,6 +158,20 @@ def main():
             w.writerows(rows)
     with open(os.path.join(OUT, "ablation_summary.json"), "w") as f:
         json.dump(rows, f, indent=2, ensure_ascii=False)
+    # Markdown table for direct inclusion in the report.
+    md = ["# Direction-A 510K ablations (NoWeapon Selfplay, HAPPO, seed1)", "",
+          "| arm | intervention | reached step | final eval | last-40% eval std | "
+          "last-40% max drop | critic grad p95 | critic grad spike |",
+          "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for r in rows:
+        def fmt(v, nd=2):
+            return "—" if v is None else f"{v:.{nd}f}"
+        md.append(f"| {r['arm']} | {r['intervention']} | {r['final_step']} | "
+                  f"{fmt(r['final_eval'])} | {fmt(r['eval_last40_delta_std'])} | "
+                  f"{fmt(r['eval_last40_max_drop'])} | {fmt(r['critic_grad_p95'], 3)} | "
+                  f"{fmt(r['critic_grad_spike'], 1)} |")
+    with open(os.path.join(OUT, "ablation_summary.md"), "w") as f:
+        f.write("\n".join(md) + "\n")
     for r in rows:
         print(f"{r['arm']:22s} step={r['final_step']:>7d} eval={r['final_eval']} "
               f"win_std={r['eval_window_std']} grad_p95={r['critic_grad_p95']}")

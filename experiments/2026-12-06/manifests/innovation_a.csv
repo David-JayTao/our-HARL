@@ -4,3 +4,4 @@ a2_critic_epoch8,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a
 a3_no_valuenorm,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a3_no_valuenorm.json,f3010592ba5d7194cbfd43f91064e0326fc9fb9a0b54bc3a08aa62f809f7d76f,derived from happo_nw_self paper config
 a3_huber_delta1,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a3_huber_delta1.json,0a5d089c0523910ca628fda5c9bd8fc75da8e00d9419aee111bbc38d84c2637b,derived from happo_nw_self paper config
 a4_critic_lr2.5e-4,happo,2v2/NoWeapon/Selfplay,1,510000,12,25,configs/innovation/a4_critic_lr2.5e-4.json,0ed890d6b3f03a8bdbfc8a32ba22c6147c46f5ffe61ba5ca62a0fe2156a04e56,derived from happo_nw_self paper config
+a3_no_valuenorm_s2,happo,2v2/NoWeapon/Selfplay,2,510000,12,25,configs/innovation/a3_no_valuenorm_s2.json,1bf6c1f9cd377770a45ee88cf6cff9a1d77a5e9f30be1cc74510a7b6cd54a0f1,derived from a3_no_valuenorm seed1

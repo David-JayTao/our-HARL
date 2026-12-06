@@ -93,11 +93,11 @@ seed1/seed2 差 7.9 分，说明“高度复现”不能当作逐点可重复。
 Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学习时间线
 完全不同（本次 130K 已 486.6，论文 610K 才 468.3）。
 
-**种子方差（seed2 进行中）**：HAPPO NoWeapon vsBaseline 在 seed1/seed2
+**种子方差（seed1 vs seed2）**：HAPPO NoWeapon vsBaseline 在 seed1/seed2
 的 1.02M 为 31.79/29.82（稳定在 +30 附近），支持“本次 HAPPO 学会该任务”
-不是单 seed 偶发；而自博弈 HierarchySelfplay 在 270K 的 seed1/seed2
-为 -67.6/-177.3，方差 >100。**HASAC/自博弈的单 seed 节点值不能作为
-算法结论**。
+不是单 seed 偶发；自博弈 HierarchySelfplay 在 270K 为 -67.6/-177.3，
+方差 >100；HASAC NoWeapon Selfplay 610K 为 +8.12/+0.20（论文 7.82）。
+**HASAC/自博弈的单 seed 节点值不能作为算法结论**。
 
 ### 2.3 论文定性结论检验
 
@@ -177,13 +177,16 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
     **回报和稳定性都更差，拒绝**；
   - **关闭 ValueNorm：+7.53，Δeval std 4.47、最大跌幅 −2.76、最后
     5 次评估 std 1.11**（基线 18.1/10.8、−46.9/−23.8），评估曲线显著更稳；但 critic grad p95 16.8（基线 0.53），
-    稳定性收益不是来自“梯度变小”，而是尺度/更新机制（其 policy entropy
-    时间标准差 0.145，基线 0.235/0.267，探索水平相当但更稳）；
-  - `Huber δ=1` 到 360K 为 +3.51（部分）；`critic lr=2.5e-4` 尚未产生
+    稳定性收益不是来自“梯度变小”，而是尺度/更新机制（全曲线 Δeval std
+    9.68 vs 基线 31.38/29.55；policy entropy 时间 std 0.145 vs
+    0.235/0.267，探索水平相当但更稳）；
+  - `Huber δ=1` 到 420K 为 −2.46（部分，基线同期 −45.3/+8.5）；`critic lr=2.5e-4` 尚未产生
     510K 结果。
 - **判定**：关闭 ValueNorm 满足预注册的“不劣于基线 + 评估稳定性改善
   ≥20%”，但仅单任务/单 seed/510K，且 critic 梯度尺度变大；列为
   **HYPOTHESIS（初步支持）**，需 1.5M、第二任务与多种子复现。
+- 已另启 `a3_no_valuenorm_s2`（同配置、seed2、510K）检验可重复性；
+  结果写入最终版。
 
 ### 5.2 方向 B：对手多样性（B1 混合 baseline）
 
@@ -233,7 +236,7 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
 - **偏差 D2–D4**：torch_threads 4→2、gym 0.21→0.26、env worker
   `torch.set_num_threads(1)`；仅性能/环境替代，六条 checkpoint 复算证明
   评估路径不变。
-- **限制**：单 seed（seed2 正在补 6 个任务）；论文缺失超参数/硬件/种子说明；
+- **限制**：seed1 全量、seed2 4 完成/2 部分；A 消融为单任务（A3NV 已补 seed2 复现，见 §5.1）；论文缺失超参数/硬件/种子说明；
   训练轨迹跨软件版本不可逐位复现；Shoot 任务对轨迹敏感。
 - **失败记录**：`docs/failures.md`（F-PUSH 权限、F-EVAL-1/2、F-BUF、
   F-SYNC-EVAL）。
@@ -255,11 +258,14 @@ Shoot 两任务同量级但偏低（−15%～−30%），且 vsBaseline 的学�
 
 1. **十组实验分别完成多少？** seed1 十组全部完成计划预算
    （HAPPO 5×1.5M；HASAC 5×700K；HASAC 最后评估在 610K，训练跑满 700K）。
-   seed2 完成 6 个任务（3 HAPPO + 3 HASAC），截至报告时按实际步数记录。
-2. **哪些完整达到论文训练预算？** seed1 全部；seed2 见
-   `analysis/results_summary.csv` 的 `status`/`actual_steps`。
-3. **哪些没完成？** seed1 无；seed2 的 4 个未选任务（sm_hself、sm_hvsbase、
-   hasac_nw_hself、hasac_nw_vsbase）保持单 seed。
+   seed2 运行 6 个任务：4 个完成（happo_nw_vsbase、happo_nw_self、
+   hasac_nw_self、hasac_sm_hvsbase），2 个部分（happo_nw_hself、
+   hasac_sm_hself），实际步数见 `analysis/results_summary.csv`。
+2. **哪些完整达到论文训练预算？** seed1 全部；seed2 为上面 4 个任务
+   （HASAC 两个的末次评估在 610K，训练跑满 700K）。
+3. **哪些没完成？** 未启动：happo_sm_hself_s2、happo_sm_hvsbase_s2、
+   hasac_nw_hself_s2、hasac_nw_vsbase_s2；部分：happo_nw_hself_s2、
+   hasac_sm_hself_s2（均按实际步数记录，未把截断当完成）。
 4. **与论文差多少？** 见 §2 与 `analysis/paper_comparison.md`：
    HASAC NoWeapon 在 seed1 为 +0.3～+1.7（seed2 Selfplay +0.20）；HAPPO −364～+1242（单 seed，方差大）。
 5. **HAPPO 每轮多少秒？** rollout 4.42–7.52 s + train 0.17–0.36 s
