@@ -127,7 +127,19 @@ def main():
             row["actual_steps"] = prog["step"] if prog else 0
             row["final_reward"] = prog["reward"] if prog else None
             row["final_episode_length"] = prog["length"] if prog else None
-            row["status"] = "completed" if row["actual_steps"] >= row["planned_steps"] else "partial"
+            exit_file = os.path.join(EXP, "runs", exp_id, "exit_code")
+            training_completed = False
+            try:
+                training_completed = "RC=0" in open(exit_file).read()
+            except OSError:
+                pass
+            row["training_completed"] = training_completed
+            if row["actual_steps"] >= row["planned_steps"]:
+                row["status"] = "completed"
+            elif training_completed:
+                row["status"] = "completed_no_final_eval"
+            else:
+                row["status"] = "partial"
             row["checkpoint_dir"] = os.path.relpath(os.path.join(run, "models"), ROOT)
             ckpts = sorted(glob.glob(os.path.join(run, "models", "*.pt")))
             row["checkpoint_files"] = ",".join(os.path.basename(p) for p in ckpts)

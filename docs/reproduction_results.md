@@ -267,7 +267,7 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 | NoWeapon HierarchySelfplay | 29.01 | 30.14 | 26.41 | 30.25 | **31.47** | 30.20 |
 | NoWeapon Selfplay | -10.18 | -24.88 | -1.62 | -31.12 | **8.12** | 7.82 |
 | NoWeapon vsBaseline | 30.55 | 31.53 | 28.08 | 30.68 | **31.11** | 29.38 |
-| Shoot HierarchySelfplay | 70.86 | -6.79 | 625.12 | 735.59 | 待补 | 918.70 |
+| Shoot HierarchySelfplay | 70.86 | -6.79 | 625.12 | 735.59 | 641.05 | 918.70 |
 | Shoot HierarchyVsBaseline | 486.60 | 4.77 | 705.94 | 203.80 | 396.47 | 468.34 |
 
 **OBSERVATION**：
@@ -275,9 +275,11 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
   （31.47/30.20、8.12/7.82、31.11/29.38），SAC 的学习行为被高度复现。
   这与 HAPPO 在 NoWeapon 上的大差异形成鲜明对比（HAPPO 510K/1.02M/1.5M
   的差异可达数十分到百余分）。
+- Shoot 两个任务同量级但偏低：HierarchySelfplay 641.05 vs 918.70（-277.7，
+  相对 -30%）；HierarchyVsBaseline 396.47 vs 468.34（-71.9，相对 -15%）。
 - Shoot HierarchyVsBaseline 的**时间线完全不同**：本次 130K 已达 486.60，
-  论文同期 4.77、到 610K 才 468.34；本次 610K 为 396.47（-71.9）。
-  最终平台可能相近，但训练过程不可逐点对照。
+  论文同期 4.77、到 610K 才 468.34；本次在 370K 达到峰值 705.94 后回落到
+  396.47。最终平台相近，但训练过程不可逐点对照。
 - **LIMITATION**：单 seed；Shoot 任务的导弹发射/命中对轨迹更敏感，
   NoWeapon 的稳定复现不能外推到 Shoot。
 

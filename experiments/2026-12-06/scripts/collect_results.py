@@ -100,7 +100,21 @@ def main():
         rec["last_step"] = progress[-1]["step"] if progress else 0
         rec["last_reward"] = progress[-1]["reward"] if progress else None
         rec["peak_reward"] = max((r["reward"] for r in progress), default=None)
-        rec["status"] = "finished" if progress and progress[-1]["step"] >= rec["planned_steps"] else "partial"
+        # HASAC evaluates only up to 610K but trains to 700K; use the process
+        # exit code as the completion criterion, not the last eval step.
+        exit_file = os.path.join(EXP, "runs", exp_id, "exit_code")
+        training_completed = False
+        try:
+            training_completed = "RC=0" in open(exit_file).read()
+        except OSError:
+            pass
+        rec["training_completed"] = training_completed
+        if progress and progress[-1]["step"] >= rec["planned_steps"]:
+            rec["status"] = "finished"
+        elif training_completed:
+            rec["status"] = "finished_no_final_eval"
+        else:
+            rec["status"] = "partial"
 
         prof = parse_profile(os.path.join(EXP, "runs", exp_id, "profile.jsonl"))
         if meta["algo"] == "happo":

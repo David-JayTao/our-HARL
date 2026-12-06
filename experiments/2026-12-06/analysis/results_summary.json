@@ -11,6 +11,7 @@
     "last_step": 1500000,
     "last_reward": -16.242948894886077,
     "peak_reward": 31.32985897454091,
+    "training_completed": true,
     "rollout_s": 7311.722950620577,
     "train_s": 386.0120142977685,
     "compute_s": 97.65105178765953,
@@ -53,6 +54,7 @@
     "last_step": 1500000,
     "last_reward": -28.10647740083524,
     "peak_reward": 12.268753981512871,
+    "training_completed": true,
     "rollout_s": 7467.80755396001,
     "train_s": 446.75381723977625,
     "compute_s": 97.67532132565975,
@@ -95,6 +97,7 @@
     "last_step": 1500000,
     "last_reward": 32.548245084502696,
     "peak_reward": 33.462927314538405,
+    "training_completed": true,
     "rollout_s": 5528.2075974904,
     "train_s": 211.38707087375224,
     "compute_s": 101.31297614052892,
@@ -137,6 +140,7 @@
     "last_step": 1500000,
     "last_reward": 418.6534916761895,
     "peak_reward": 1424.776601737364,
+    "training_completed": true,
     "rollout_s": 9395.642910277471,
     "train_s": 441.1926231570542,
     "compute_s": 102.8035389110446,
@@ -179,6 +183,7 @@
     "last_step": 1500000,
     "last_reward": 1540.3500951796625,
     "peak_reward": 1746.059745088937,
+    "training_completed": true,
     "rollout_s": 7180.6174397375435,
     "train_s": 239.6121078170836,
     "compute_s": 107.28626419045031,
@@ -216,32 +221,38 @@
     "seed": "1",
     "planned_steps": 700000,
     "run_dir": "experiments/2026-12-06/runs/hasac_nw_hself/results/lag/MultipleCombat-2v2/NoWeapon/HierarchySelfplay/hasac/hasac_nw_hself/seed-00001-2026-12-06-05-59-47",
-    "status": "partial",
-    "evals": 0,
-    "last_step": 0,
-    "last_reward": null,
-    "peak_reward": null,
+    "status": "finished_no_final_eval",
+    "evals": 5,
+    "last_step": 610000,
+    "last_reward": 31.473590961175535,
+    "peak_reward": 31.473590961175535,
+    "training_completed": true,
+    "rollout_s": 1879.9365189690143,
+    "train_s": 3391.678979758173,
+    "eval_s": 536.0799108091742,
+    "env_fps_rollout": 255.32777046282354,
+    "train_calls": 50000,
     "paper_nodes": [
       {
         "node": 130000,
-        "ours": null,
-        "our_step": null,
+        "ours": 29.008961229894282,
+        "our_step": 130000,
         "paper": 30.14,
-        "delta": null
+        "delta": -1.131038770105718
       },
       {
         "node": 370000,
-        "ours": null,
-        "our_step": null,
+        "ours": 26.413565394775123,
+        "our_step": 370000,
         "paper": 30.25,
-        "delta": null
+        "delta": -3.836434605224877
       },
       {
         "node": 610000,
-        "ours": null,
-        "our_step": null,
+        "ours": 31.473590961175535,
+        "our_step": 610000,
         "paper": 30.2,
-        "delta": null
+        "delta": 1.273590961175536
       }
     ]
   },
@@ -252,16 +263,17 @@
     "seed": "1",
     "planned_steps": 700000,
     "run_dir": "experiments/2026-12-06/runs/hasac_nw_self/results/lag/MultipleCombat-2v2/NoWeapon/Selfplay/hasac/hasac_nw_self/seed-00001-2026-12-06-05-13-17",
-    "status": "partial",
-    "evals": 2,
-    "last_step": 250000,
-    "last_reward": -8.137035461162668,
-    "peak_reward": -8.137035461162668,
-    "rollout_s": 693.7997938301414,
-    "train_s": 1767.5953802932054,
-    "eval_s": 46.664256574586034,
-    "env_fps_rollout": 172.96055874784366,
-    "train_calls": 20000,
+    "status": "finished_no_final_eval",
+    "evals": 5,
+    "last_step": 610000,
+    "last_reward": 8.116227839036254,
+    "peak_reward": 9.220968116249537,
+    "training_completed": true,
+    "rollout_s": 1699.9052105918527,
+    "train_s": 4620.7547579444945,
+    "eval_s": 96.65717722103,
+    "env_fps_rollout": 282.3686856238763,
+    "train_calls": 50000,
     "paper_nodes": [
       {
         "node": 130000,
@@ -272,17 +284,17 @@
       },
       {
         "node": 370000,
-        "ours": null,
-        "our_step": null,
+        "ours": -1.6151634861448456,
+        "our_step": 370000,
         "paper": -31.12,
-        "delta": null
+        "delta": 29.504836513855157
       },
       {
         "node": 610000,
-        "ours": null,
-        "our_step": null,
+        "ours": 8.116227839036254,
+        "our_step": 610000,
         "paper": 7.82,
-        "delta": null
+        "delta": 0.2962278390362538
       }
     ]
   },
@@ -293,16 +305,17 @@
     "seed": "1",
     "planned_steps": 700000,
     "run_dir": "experiments/2026-12-06/runs/hasac_nw_vsbase/results/lag/MultipleCombat-2v2/NoWeapon/vsBaseline/hasac/hasac_nw_vsbase/seed-00001-2026-12-06-05-19-02",
-    "status": "partial",
-    "evals": 3,
-    "last_step": 370000,
-    "last_reward": 28.07678763678775,
-    "peak_reward": 30.548659904960935,
-    "rollout_s": 1056.5543524473906,
-    "train_s": 1255.864623868838,
-    "eval_s": 263.9418418612331,
-    "env_fps_rollout": 227.1534819236386,
-    "train_calls": 30000,
+    "status": "finished_no_final_eval",
+    "evals": 5,
+    "last_step": 610000,
+    "last_reward": 31.111046520276027,
+    "peak_reward": 31.111046520276027,
+    "training_completed": true,
+    "rollout_s": 1709.5756082888693,
+    "train_s": 2261.030049333349,
+    "eval_s": 433.2340588141233,
+    "env_fps_rollout": 280.7714368833541,
+    "train_calls": 50000,
     "paper_nodes": [
       {
         "node": 130000,
@@ -320,10 +333,10 @@
       },
       {
         "node": 610000,
-        "ours": null,
-        "our_step": null,
+        "ours": 31.111046520276027,
+        "our_step": 610000,
         "paper": 29.38,
-        "delta": null
+        "delta": 1.7310465202760277
       }
     ]
   },
@@ -335,31 +348,37 @@
     "planned_steps": 700000,
     "run_dir": "experiments/2026-12-06/runs/hasac_sm_hself/results/lag/MultipleCombat-2v2/ShootMissile/HierarchySelfplay/hasac/hasac_sm_hself/seed-00001-2026-12-06-06-11-52",
     "status": "partial",
-    "evals": 0,
-    "last_step": 0,
-    "last_reward": null,
-    "peak_reward": null,
+    "evals": 5,
+    "last_step": 610000,
+    "last_reward": 641.0545277611691,
+    "peak_reward": 641.0545277611691,
+    "training_completed": false,
+    "rollout_s": 2358.3575606681406,
+    "train_s": 4124.035743655637,
+    "eval_s": 392.77624199166894,
+    "env_fps_rollout": 203.5314780104898,
+    "train_calls": 50000,
     "paper_nodes": [
       {
         "node": 130000,
-        "ours": null,
-        "our_step": null,
+        "ours": 70.8637259767814,
+        "our_step": 130000,
         "paper": -6.79,
-        "delta": null
+        "delta": 77.6537259767814
       },
       {
         "node": 370000,
-        "ours": null,
-        "our_step": null,
+        "ours": 625.1167142546359,
+        "our_step": 370000,
         "paper": 735.59,
-        "delta": null
+        "delta": -110.47328574536414
       },
       {
         "node": 610000,
-        "ours": null,
-        "our_step": null,
+        "ours": 641.0545277611691,
+        "our_step": 610000,
         "paper": 918.7,
-        "delta": null
+        "delta": -277.64547223883096
       }
     ]
   },
@@ -370,16 +389,17 @@
     "seed": "1",
     "planned_steps": 700000,
     "run_dir": "experiments/2026-12-06/runs/hasac_sm_hvsbase/results/lag/MultipleCombat-2v2/ShootMissile/HierarchyVsBaseline/hasac/hasac_sm_hvsbase/seed-00001-2026-12-06-05-34-47",
-    "status": "partial",
-    "evals": 2,
-    "last_step": 250000,
-    "last_reward": 463.07230685097727,
-    "peak_reward": 486.60052621297484,
-    "rollout_s": 885.405688688159,
-    "train_s": 939.994193829596,
-    "eval_s": 134.61792402155697,
-    "env_fps_rollout": 135.53109216837677,
-    "train_calls": 20000,
+    "status": "finished_no_final_eval",
+    "evals": 5,
+    "last_step": 610000,
+    "last_reward": 396.4689649930592,
+    "peak_reward": 705.9354771548742,
+    "training_completed": true,
+    "rollout_s": 2060.4668225180358,
+    "train_s": 2584.541557068005,
+    "eval_s": 424.5533890593797,
+    "env_fps_rollout": 232.95691770149745,
+    "train_calls": 50000,
     "paper_nodes": [
       {
         "node": 130000,
@@ -390,17 +410,17 @@
       },
       {
         "node": 370000,
-        "ours": null,
-        "our_step": null,
+        "ours": 705.9354771548742,
+        "our_step": 370000,
         "paper": 203.8,
-        "delta": null
+        "delta": 502.1354771548742
       },
       {
         "node": 610000,
-        "ours": null,
-        "our_step": null,
+        "ours": 396.4689649930592,
+        "our_step": 610000,
         "paper": 468.34,
-        "delta": null
+        "delta": -71.87103500694076
       }
     ]
   }
