@@ -254,26 +254,26 @@ Shoot Selfplay 的差异更大（单 seed 轨迹），但定性结构（一强�
 **LIMITATION**：以上全部为 seed=1；论文曲线自身在相邻评估点摆动数十到
 数百点。最终结论见 §5 的定性结论检验。
 
-#### HASAC 节点（进行中）
+#### HASAC 610K 节点（FACT，sm_hself 待补）
 
-已有评估点（FACT）：
+| 任务 | 本次 @130K | 论文 | 本次 @370K | 论文 | 本次 @610K | 论文 |
+|---|---:|---:|---:|---:|---:|---:|
+| NoWeapon HierarchySelfplay | 29.01 | 30.14 | 26.41 | 30.25 | **31.47** | 30.20 |
+| NoWeapon Selfplay | -10.18 | -24.88 | -1.62 | -31.12 | **8.12** | 7.82 |
+| NoWeapon vsBaseline | 30.55 | 31.53 | 28.08 | 30.68 | **31.11** | 29.38 |
+| Shoot HierarchySelfplay | 70.86 | -6.79 | 625.12 | 735.59 | 待补 | 918.70 |
+| Shoot HierarchyVsBaseline | 486.60 | 4.77 | 705.94 | 203.80 | 396.47 | 468.34 |
 
-| 任务 | 本次 step | 本次值 | 论文同点 | 备注 |
-|---|---:|---:|---:|---|
-| NoWeapon vsBaseline | 250K | 30.32 | 32.20 | 接近 |
-| NoWeapon vsBaseline | 370K | 28.08 | 30.68 | 接近 |
-| NoWeapon Selfplay | 130K | -10.18 | -24.88 | 接近（回合长度 244 vs 234） |
-| NoWeapon Selfplay | 250K | -8.14 | -14.04 | 接近 |
-| Shoot HierarchyVsBaseline | 130K | **486.60** | 4.77 | 学习时间线完全不同 |
-| Shoot HierarchyVsBaseline | 250K | 463.07 | 5.25 | 同上；论文到 610K 才 468 |
-
-**OBSERVATION**：NoWeapon 两个任务的 HASAC 与论文逐点接近（差异 2–15 分），
-说明 SAC 在该环境中的学习行为复现良好；Shoot vsBaseline 则出现“本次早早
-达到 ~460、论文在 610K 才达到 ~468”的时间线差异。两者最终平台可能相近，
-但训练过程不同。**LIMITATION**：单 seed；Shoot 任务的导弹发射/命中对轨迹
-更敏感。
-
-完整 610K 节点对照在 campaign 完成后由 `collect_results.py` 生成。
+**OBSERVATION**：
+- **NoWeapon 三个任务的 HASAC 在 610K 与论文差异仅 +0.3～+1.7 分**
+  （31.47/30.20、8.12/7.82、31.11/29.38），SAC 的学习行为被高度复现。
+  这与 HAPPO 在 NoWeapon 上的大差异形成鲜明对比（HAPPO 510K/1.02M/1.5M
+  的差异可达数十分到百余分）。
+- Shoot HierarchyVsBaseline 的**时间线完全不同**：本次 130K 已达 486.60，
+  论文同期 4.77、到 610K 才 468.34；本次 610K 为 396.47（-71.9）。
+  最终平台可能相近，但训练过程不可逐点对照。
+- **LIMITATION**：单 seed；Shoot 任务的导弹发射/命中对轨迹更敏感，
+  NoWeapon 的稳定复现不能外推到 Shoot。
 
 ---
 
