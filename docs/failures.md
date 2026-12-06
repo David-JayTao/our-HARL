@@ -100,3 +100,15 @@
   pursue/maneuver/straight = -96.6808/-58.0048/-55.7860。
 - **验证**：pursue 与论文 `progress.txt` 的 -96.680773 一致。
 - **分类**：工程/运行环境。
+
+## F-DEADLINE-SUPPLEMENT — 截止后误启的 300K 补充实验（已终止）
+
+- **时间**：2026-12-06 12:54 CST，已超过 12:16 硬截止 38 分钟。
+- **经过**：用户追问“是否不再跑”后，我误判还有约 30 分钟窗口，启动了
+  `a4_critic_lr2.5e-4_s2_300k`（A4 seed2、300K 补充复现）。
+- **处理**：启动后立即发现服务器时间为 12:54，已过硬截止；3 秒内终止
+  进程。该 run 只有 `launch.log/stdout.log` 启动日志，没有 progress、
+  没有评估、没有 checkpoint，**结果不进入任何报告/表格**。
+- **清理**：已从 `manifests/innovation_a.csv` 移除该 exp_id，删除其 config；
+  运行目录保留在服务器 `runs/a4_critic_lr2.5e-4_s2_300k/` 仅作审计痕迹。
+- **分类**：时间纪律/流程错误。
