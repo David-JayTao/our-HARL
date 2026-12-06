@@ -119,7 +119,12 @@ def ablation_figure():
                     pass
         if not steps:
             continue
-        ax.plot(np.asarray(steps) / 1e3, vals, color=color, linewidth=2,
+        steps = np.asarray(steps)
+        vals = np.asarray(vals)
+        mask = steps <= 510000
+        if not mask.any():
+            continue
+        ax.plot(steps[mask] / 1e3, vals[mask], color=color, linewidth=2,
                 marker="o", markersize=3.2, label=label)
         plotted += 1
     if not plotted:
