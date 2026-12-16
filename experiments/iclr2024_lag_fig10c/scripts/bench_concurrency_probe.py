@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = "/root/autodl-tmp/our-HARL"
@@ -22,20 +23,57 @@ os.makedirs(LOGDIR, exist_ok=True)
 
 
 def main():
+    algos = sys.argv[1:] if len(sys.argv) > 1 else ALGOS
+    tag = "_".join(algos)
     # clean only probe outputs (never formal logs)
     for p in glob.glob(os.path.join(LOGDIR, "*")):
         if os.path.isfile(p):
             os.remove(p)
-    for a in ALGOS:
+    for a in algos:
         prof = os.path.join(EXP, "logs", f"bench_conc_{a}_profile.jsonl")
         if os.path.exists(prof):
             os.remove(prof)
     env = os.environ.copy()
     env.update({"CUDA_VISIBLE_DEVICES": "0", "OMP_NUM_THREADS": "1",
                 "MKL_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1"})
+    sys_samples = []
+    stop_flag = {"stop": False}
+    # CPU / memory baseline for delta-based cgroup core usage
+    try:
+        txt = open("/sys/fs/cgroup/cpu.stat").read()
+        import re
+        base_usage = int(re.search(r"usage_usec\s+(\d+)", txt).group(1)) / 1e6
+    except Exception:
+        base_usage = None
+    t_sample0 = time.time()
+
+    def sampler():
+        while not stop_flag["stop"]:
+            try:
+                g = subprocess.check_output(
+                    ["nvidia-smi", "--query-gpu=memory.used,utilization.gpu",
+                     "--format=csv,noheader,nounits"], text=True).strip().split(",")
+                gpu_mem, gpu_util = float(g[0]), float(g[1])
+            except Exception:
+                gpu_mem, gpu_util = None, None
+            try:
+                txt = open("/sys/fs/cgroup/cpu.stat").read()
+                import re
+                usage = int(re.search(r"usage_usec\s+(\d+)", txt).group(1)) / 1e6
+                cg_mem = int(open("/sys/fs/cgroup/memory.current").read()) / 2**30
+                cores = (usage - base_usage) / max(1e-6, time.time() - t_sample0) if base_usage is not None else None
+            except Exception:
+                usage, cg_mem, cores = None, None, None
+            sys_samples.append({"t": round(time.time() - t0, 1),
+                                "gpu_mem_mib": gpu_mem, "gpu_util": gpu_util,
+                                "cgroup_cores_avg": None if cores is None else round(cores, 2),
+                                "cgroup_mem_gb": None if cg_mem is None else round(cg_mem, 2)})
+            time.sleep(2)
+    th = threading.Thread(target=sampler, daemon=True)
+    th.start()
     procs = {}
     t0 = time.time()
-    for a in ALGOS:
+    for a in algos:
         prof = os.path.join(EXP, "logs", f"bench_conc_{a}_profile.jsonl")
         e = env.copy()
         e["HARL_PROFILE_JSONL"] = prof
@@ -49,7 +87,7 @@ def main():
         procs[a] = (p, prof, t0, out)
         print(f"launched {a} pid={p.pid}", flush=True)
     results = {}
-    for a in ALGOS:
+    for a in algos:
         p, prof, _, out = procs[a]
         rc = p.wait()
         out.close()
@@ -87,10 +125,19 @@ def main():
                 info = "no events"
         results[a] = {"rc": rc, "wall_s": round(wall, 2), "rate_fps": round(rate, 1) if rate else None, "info": info}
         print(a, results[a], flush=True)
+    stop_flag["stop"] = True
+    time.sleep(0.1)
     total = sum(v["rate_fps"] or 0 for v in results.values())
-    print("aggregate_steady_fps", round(total, 1))
-    with open(os.path.join(EXP, "logs", "bench_conc_summary.json"), "w") as f:
-        json.dump({"results": results, "aggregate_steady_fps": round(total, 1)}, f, indent=2)
+    peak_cores = max([x["cgroup_cores_avg"] or 0 for x in sys_samples] or [0])
+    peak_mem = max([x["cgroup_mem_gb"] or 0 for x in sys_samples] or [0])
+    peak_gpu = max([x["gpu_mem_mib"] or 0 for x in sys_samples] or [0])
+    summary = {"results": results, "aggregate_steady_fps": round(total, 1),
+               "peak_cgroup_cores_avg": peak_cores, "peak_cgroup_mem_gb": peak_mem,
+               "peak_gpu_mem_mib": peak_gpu, "system_samples": sys_samples}
+    print("aggregate_steady_fps", round(total, 1),
+          "peak_cores", peak_cores, "peak_mem_gb", peak_mem, "peak_gpu_mib", peak_gpu)
+    with open(os.path.join(EXP, "logs", f"bench_conc_summary_{tag}.json"), "w") as f:
+        json.dump(summary, f, indent=2)
 
 
 if __name__ == "__main__":

@@ -110,7 +110,7 @@
 | polyak (tau) | 0.005 | A/B | Table 4 |
 | warmup_steps | 1e4 | A/B | Table 4 |
 | train_interval | 50 | A/B | Table 4 |
-| update_per_train | 1 | A/B | Table 4 |
+| update_per_train | 1 | A/B | Table 4 / hasac.yaml；注意 HARL 实现 `update_num = update_per_train × train_interval = 50`，每 50 loops 做 50 次 train()（~1 次/loop，batch=1000），10M 共 500,000 次更新；文档/估算按此实际语义 |
 | policy update frequency | 1（runner 默认） | B/D vs A **冲突** | Table 4 写 2（混合 HASAC/HATD3 表，含 HATD3 专用项 policy noise/noise clip）；HARL hasac.yaml 与所有官方 HASAC tuned config 均未设置 `policy_freq`，runner 默认 1。采用默认 1，记录冲突 |
 | final_activation_func | tanh | A/B | Table 4 |
 | use_huber_loss / huber_delta | False / 10.0（delta 不生效） | A/B/E | 论文 Tables 5/7/13/17 对 HASAC 均明确写 false（LAG Table 18 未列）；官方 `tuned_configs` 的 dexhands/mamujoco/MPE 25 个配置为 false（SMAC 8 个为 true，与论文 Table 13 冲突）；HARL hasac.yaml 默认 True。最终采用 False，见 §2.6 |
@@ -155,7 +155,7 @@
     HASAC 不使用；HARL `hasac` runner 有 `policy_freq` 参数但官方 tuned 配置均未设置，
     runner 默认 1。
   - 域表 Tables 5/7/13/17（Bi-DexHands/MAMuJoCo/SMAC/MPE）均列
-    `use huber loss False`、`use valuenorm False`；Table 18（LAG HASAC）只列 9 项
+    `use huber loss False`、`use valuenorm False`；Table 18（LAG HASAC）只列 8 项
     （rollout threads 20、batch_size 1000、critic lr 5e-4、gamma 0.99、actor lr 5e-4、
     n_step 10、auto alpha True、alpha lr 3e-4），未列这两项。
   - 官方 `tuned_configs` 的 33 个 HASAC 配置：dexhands 9 + mamujoco 10 + MPE 6 共 25 个

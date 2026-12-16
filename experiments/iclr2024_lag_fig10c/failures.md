@@ -82,7 +82,7 @@
   未用 layout 模式按坐标读取，也未核对官方 `tuned_configs/**/hasac/config.json`。
 - **更正**：
   1. 用 `pypdf` `extraction_mode="layout"` 复核第 38–41 页，确认 Table 4 真实内容
-     （不含 use_huber_loss/use_valuenorm），并核对 Table 18 的 9 项 LAG HASAC 参数。
+     （不含 use_huber_loss/use_valuenorm），并核对 Table 18 的 8 项 LAG HASAC 参数。
   2. 统计官方 `tuned_configs` 33 个 HASAC 配置：dexhands/mamujoco/MPE 共 25 个为
      `use_huber_loss=false, use_valuenorm=false`；SMAC 8 个为 `true, true`（与论文
      Table 13 冲突，记录在 `hyperparameter_audit.md` §2.5）。

@@ -17,19 +17,26 @@ conda activate harl
 #    writes launch.log (config SHA256, git SHA, time, args), stdout.log, profile.jsonl.
 #    Launch detached so training survives SSH disconnect:
 export CUDA_VISIBLE_DEVICES=0
-nohup setsid bash "$EXP/scripts/run_train.sh" mappo > "$EXP/logs/mappo/wrapper.log" 2>&1 < /dev/null &
-echo $! > "$EXP/logs/mappo/launcher.pid"
-nohup setsid bash "$EXP/scripts/run_train.sh" happo > "$EXP/logs/happo/wrapper.log" 2>&1 < /dev/null &
-echo $! > "$EXP/logs/happo/launcher.pid"
-nohup setsid bash "$EXP/scripts/run_train.sh" hasac > "$EXP/logs/hasac/wrapper.log" 2>&1 < /dev/null &
-echo $! > "$EXP/logs/hasac/launcher.pid"
-# (Concurrency scheme is decided/recorded in hardware_benchmark.md; if Scheme B/C
-#  is used, launch only the selected algorithms per stage and adjust commands here.)
+# Formal launch (Scheme B: Stage 1 = HASAC + MAPPO concurrently; HAPPO waits until
+# MAPPO exits rc=0, then stage2_stager.py launches it; HASAC runs continuously).
+# launch_formal.sh also starts monitor + watchdog detached and records start time/
+# config SHA256/git SHA in logs/formal_launch.log.
+bash "$EXP/scripts/launch_formal.sh" hasac mappo
+nohup setsid python "$EXP/scripts/stage2_stager.py" > "$EXP/logs/stage2_stager_stdout.log" 2>&1 < /dev/null &
+echo $! > "$EXP/logs/stage2_stager.pid"
+# Stage 2 is automatic; equivalent manual command after MAPPO finishes:
+# nohup setsid bash "$EXP/scripts/run_train.sh" happo > "$EXP/logs/happo/wrapper.log" 2>&1 < /dev/null &
+# Equivalent individual Stage-1 commands (used internally by launch_formal.sh):
+# nohup setsid bash "$EXP/scripts/run_train.sh" hasac > "$EXP/logs/hasac/wrapper.log" 2>&1 < /dev/null &
+# nohup setsid bash "$EXP/scripts/run_train.sh" mappo > "$EXP/logs/mappo/wrapper.log" 2>&1 < /dev/null &
 
 # 2) Monitoring (updates progress.md every 30 s, snapshots models to checkpoints/<algo>/step_*/,
-#    writes logs/throughput_<algo>.csv and logs/system_monitor.csv):
+#    writes logs/throughput_<algo>.csv and logs/system_monitor.csv). launch_formal.sh
+#    starts monitor_training.py and watchdog.py detached automatically; manual command:
 nohup setsid python "$EXP/scripts/monitor_training.py" > "$EXP/logs/monitor.log" 2>&1 < /dev/null &
 echo $! > "$EXP/logs/monitor.pid"
+# watchdog.py waits for completion/crash, auto-stops at 23:01:34 CST and runs
+# plot_results.py + make_archive_manifest.py as deadline safety net.
 
 # 3) Stop training at 23:01:34 CST (send SIGINT/SIGTERM to training pids; keep logs/checkpoints):
 #    Use scripts/stop_training.sh (created near deadline) or:

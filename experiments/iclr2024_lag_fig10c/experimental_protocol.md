@@ -79,7 +79,11 @@
 - HASAC：
   - off-policy，每次 loop 20 env steps；warmup 10,000 env steps；
   - `num_env_steps=10,000,000` → 500,000 loops；`train_interval=50`、
-    `update_per_train=1`（每 50 loops 做 1 次 1000-batch 更新）；
+    `update_per_train=1`；按 HARL `off_policy_base_runner.py` 实现
+    `update_num = update_per_train × train_interval = 50`，即每 50 loops
+    （1,000 个新 env steps）执行 50 次 `train()`（batch_size=1000），
+    折合 500,000 次更新、约每 loop（20 env steps）1 次更新；这是官方实现语义，
+    不得为省时间改动；
   - 每 10,000 loops 评估一次：`cur_step = 10,000 + 10,000 × 20` →
     200,000, 400,000, …, 10,010,000；(HARL 计步包含 10K warmup，因此最后评估点
     为 10.01M，训练循环本身 10.00M env steps；如实记录)；
@@ -95,6 +99,10 @@
 
 - 启动命令：`scripts/run_train.sh {mappo,happo,hasac}`（见 `commands.sh`）；每个
   run 使用独立 `logs/<algo>/`、`checkpoints/<algo>/`；`setsid/nohup` 脱离 SSH。
+- 并行调度采用**方案 B（两两并行接力）**：Stage 1 同时运行 HASAC 与 MAPPO；
+  MAPPO 正常退出（exit_code=0）后由 `scripts/stage2_stager.py` 自动启动 HAPPO，
+  HASAC 全程持续运行（见 `hardware_benchmark.md` §3）。任一 run 异常退出时
+  watchdog/heartbeat 立即被发现并保留现场。
 - 记录启动时间、host、Python、config SHA256、git SHA、完整命令、日志目录。
 - 监控：`scripts/monitor_training.py` 每 30 s 读取 `progress.txt` / `profile.jsonl`，
   更新 `progress.md`、`logs/throughput_<algo>.csv`、`logs/system_monitor.csv`，
