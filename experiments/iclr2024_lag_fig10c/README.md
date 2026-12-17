@@ -1,5 +1,11 @@
 # ICLR 2024 HASAC Figure 10(c) 复现 — LAG Cooperative Non-weapon（2 agents）
 
+> **归档状态（2026-12-17）**：第一阶段 campaign 于 12:48 CST 因容器热扩容（1→3 GPU）中止：
+> MAPPO 10M 已完成（+31.515）；旧 HASAC 4.8M partial（+34.825@4.8M）；旧 HAPPO 0.4M partial。
+> 后续 HAPPO 10M 完成（+32.857）、HASAC 5.2M partial（+34.385@5.2M）及全部最终图表/CSV 在
+> [`../2026-12-17_lag_all/`](../2026-12-17_lag_all/)；最终报告见
+> [`final_report.md`](final_report.md) 与 [`../2026-12-17_lag_all/final_report.md`](../2026-12-17_lag_all/final_report.md)。
+
 本目录是在 `our-HARL` 仓库上对 ICLR 2024 论文
 *Maximum Entropy Heterogeneous-Agent Reinforcement Learning*
 （arXiv:2306.10715v6）**仅 Figure 10(c)** 的独立复现实验归档。
@@ -31,26 +37,24 @@ experiments/iclr2024_lag_fig10c/
 │   ├── monitor_training.py      # 每 30 s 更新 progress.md、吞吐 CSV、系统监控、模型快照
 │   ├── stop_training.sh         # 截止前优雅停止训练
 │   ├── bench_concurrency_probe.py # 三算法并发吞吐探测（非正式数据）
-│   ├── plot_results.py          # 从真实日志导出 CSV + 生成 01–08 图（≥300 DPI）
-│   └── make_archive_manifest.py # 生成 artifacts/ARCHIVE_MANIFEST.csv
-├── logs/
+│   ├── plot_results.py          # 原计划从真实日志导出 CSV + 生成 01–08 图（旧 campaign 中止前未运行）
+│   └── make_archive_manifest.py # 原计划生成旧 artifacts 清单（统一清单改由新 campaign 生成）
+├── logs/                        # 旧 campaign 原始日志（服务器保留，不提交 Git）
 │   ├── mappo/ happo/ hasac/     # 各自 stdout.log、launch.log、profile.jsonl、exit_code 及 HARL run 目录
 │   └── system_monitor.csv, throughput_<algo>.csv 等
-├── checkpoints/{mappo,happo,hasac}/step_<step>/  # 每个 eval 点的 models 快照（含 latest.txt）
-├── data/{mappo,happo,hasac}_seed1.csv, summary.csv
-├── figures/                     # 01–08 复现图（PNG/PDF, 300 DPI）
-├── reference/                   # 论文 PDF、抽取文本、Figure 10 图片
-└── artifacts/ARCHIVE_MANIFEST.csv
+├── checkpoints/{mappo,happo,hasac}/step_<step>/  # 旧 run 的 models 快照（服务器保留，不提交 Git）
+├── reference/                   # 论文 PDF、抽取文本、Figure 10 图片（服务器保留，不提交 Git）
+└── （最终 CSV / 图 / 归档清单统一放在 ../2026-12-17_lag_all/）
 ```
 
 ## 快速结果入口
 
-- 实时进度：`progress.md`
+- 归档进度与状态：`progress.md`
+- 最终报告与结果表：`final_report.md`、`reproduction_results.md`
+- 最终图/CSV/总报告：`../2026-12-17_lag_all/final_report.md`、`../2026-12-17_lag_all/figures/iclr_fig10c_reproduction.png`
 - 超参数与来源/冲突：`hyperparameter_audit.md`
 - 吞吐与并行方案：`hardware_benchmark.md`
-- 复现结果与图：`reproduction_results.md`、`figures/`
-- 问题与修复：`failures.md`
-- 最终总结与剩余时间：`final_report.md`
+- 问题与修复：`failures.md`、`../2026-12-17_lag_all/failures.md`
 
 ## 数据与绘图口径
 
@@ -58,11 +62,16 @@ experiments/iclr2024_lag_fig10c/
   不填充未完成区间、不从论文图片猜测原始数据；曲线止于实际最后训练/评估步。
 - 颜色：MAPPO 绿 `#2ca02c`，HAPPO 蓝 `#1f77b4`，HASAC 紫 `#9467bd`；x 轴为
   Environment Steps (M)（训练 env steps，HASAC 已减去 10K warmup 以统一口径）。
-- 平滑：Gaussian kernel，sigma = 500,000 env steps，在每个观测 eval 点加权平均，
-  不重采样/不外推；raw 与 smoothed 分开保存（`03_*` raw、`04_*` smoothed）。
+- 平滑：最终图（新 campaign `scripts/make_figures.py`）在各观测 eval 点用 Gaussian kernel
+  sigma = 500,000 env steps 加权平均，不重采样/不外推，并叠画 raw 点；旧 campaign 的
+  `plot_results.py` 未运行，`data/` 与 `figures/` 为空，raw 数据来自 `logs/` 的 `progress.txt`。
 - 单 seed（seed=1）；不绘制跨 seed 方差阴影（论文阴影为 ≥4 seeds）。
 
 ## 一次完整复现流程
+
+> 说明：以下为旧 campaign 最初设计的完整流程脚本，方便复现操作参考；其中 `plot_results.py`
+> 与 `make_archive_manifest.py` 在 12:48 中止前未运行，最终 CSV/图/统一归档清单位于
+> `../2026-12-17_lag_all/`。
 
 ```bash
 cd /root/autodl-tmp/our-HARL

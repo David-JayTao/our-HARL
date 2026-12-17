@@ -65,7 +65,7 @@ def main():
     f=open(live,"a",newline=""); w=csv.writer(f)
     if new: w.writerow(["time","exp_id","algo","task","target_steps","steps","evals","last_eval_step","last_eval_return","elapsed_s","rate_fps","process"])
     sysf=open(os.path.join(EXP,"data/system_monitor.csv"),"a",newline=""); sw=csv.writer(sysf)
-    if not os.path.exists(os.path.join(EXP,"data/system_monitor.csv")) or os.path.getsize(os.path.join(EXP,"data/system_monitor.csv"))==0: sw.writerow(["time","gpu_util","gpu_mem_mb","cgroup_cores","mem_gb"])
+    if not os.path.exists(os.path.join(EXP,"data/system_monitor.csv")) or os.path.getsize(os.path.join(EXP,"data/system_monitor.csv"))==0: sw.writerow(["time","gpu_util_mem","cgroup_cores","mem_gb"])
     last_cpu=None; last_t=None
     while True:
         tstr=now(); manifest=read_manifest(); lines=[]

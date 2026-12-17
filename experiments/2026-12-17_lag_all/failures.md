@@ -19,8 +19,10 @@
      Box/Discrete/MultiDiscrete（官方 README 应用范围表；issue #35 作者确认不支持 Tuple），
      导致 `get_shape_from_act_space` `UnboundLocalError: act_shape`（PPO/HAA2C/MAPPO）
      或 `SoftTwinContinuousQCritic` 的 `Tuple object has no attribute nvec`（HASAC）。
-- **处理**：不修改环境/算法语义去强行支持非官方任务；完整记录失败日志于
-  `runs_cost/<probe_id>/stdout.log`，`data/cost_probes_results.csv` 保留 rc!=0 行。
+- **处理**：不修改环境/算法语义去强行支持非官方任务；完整失败日志保留在服务器
+  `runs_cost/<probe_id>/stdout.log`（大体积原始日志不提交 Git，逐文件记录见
+  `manifests/ARCHIVE_MANIFEST.csv` 的 `probe_log` 行），错误尾行与 rc 记录在
+  `data/cost_probes_results.csv`。
   **官方 `lag.yaml` 注释列出的 6 个三种场景任务选项全部测算成功**，并且成功覆盖
   9 个 upstream 任务（含 5 个官方 LAG 论文任务 + 1/heading + 3 个 1v1 vsBaseline）。
 - **分类**：upstream 限制（`F-UPSTREAM-1V1`）。
@@ -38,7 +40,7 @@
 ## F-OLD-SPEED：旧 ICLR 重跑的环境与调度偏差说明
 
 - 上一轮 HASAC 1.2M/1.4M 评估出现 −267/−383 的暂时低谷，1.6M 恢复 +32.96；
-  本 campaign 新 HASAC 在 200K 评估 +29.121 与旧 run 首个 eval **逐位一致**，
-  说明环境/评估口径与 seed=1 初始化可复现；旧低谷为确定性单轨迹评估下策略的瞬时波动。
-- 成本探针在 8 条主训练 lane 并行时利用剩余 CPU 运行（实测 ~36–44 核/48 核），
-  其吞吐略低于完全空闲机器；报告中同时给出完整 run 的实测 wall time 与探针相对成本。
+  本 campaign 新 HASAC 与旧 run 在 200K–4.8M 全部 24 个重叠 eval **逐位一致**，
+  说明环境/评估口径与 seed=1 初始化可复现；该低谷为新旧 run 共有的确定性单轨迹评估下策略瞬时波动。
+- 成本探针在 7 条主训练 lane 并行时利用剩余 CPU 运行（整个 campaign 最多 9 lane；资源采样见
+  `data/system_monitor.csv`），其吞吐略低于完全空闲机器；报告中同时给出完整 run 的实测 wall time 与探针相对成本。

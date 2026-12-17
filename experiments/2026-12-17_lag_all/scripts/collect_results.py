@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Collect real training curves, wall-time/cost summary, and predicted cost table."""
 import csv, glob, json, os, re, statistics
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+CST=timezone(timedelta(hours=8))
 EXP="/root/autodl-tmp/our-HARL/experiments/2026-12-17_lag_all"
 OLD="/root/autodl-tmp/our-HARL/experiments/iclr2024_lag_fig10c"
 DATA=os.path.join(EXP,"data"); os.makedirs(DATA,exist_ok=True)
@@ -40,7 +41,16 @@ def raw_rc(path):
     return s[3:] if s.startswith("RC=") else s
 def to_epoch(s):
     if not s: return None
-    try: return datetime.fromisoformat(s).timestamp()
+    try: return datetime.fromisoformat(s.strip().split()[0]).timestamp()
+    except: return None
+def watchdog_stop_epoch():
+    p=os.path.join(EXP,"manifests/deadline_watchdog.log"); last=None
+    if os.path.exists(p):
+        for line in open(p):
+            m=re.match(r"\[(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})\]",line)
+            if m: last=m.group(1)
+    if not last: return None
+    try: return datetime.strptime(last,"%Y-%m-%d %H:%M:%S").replace(tzinfo=CST).timestamp()
     except: return None
 def main():
     manifest=read_manifest(os.path.join(EXP,"manifests/experiments.csv"))
@@ -87,6 +97,11 @@ def main():
             except Exception: out=""
             state="running_partial_now" if out else "partial_stopped_deadline"
         start=to_epoch(launch.get("start")); end=to_epoch(launch.get("end"))
+        end_s=launch.get("end","").split()[0] if launch.get("end") else ""
+        if start and end is None and state=="partial_stopped_deadline":
+            we=watchdog_stop_epoch()
+            if we:
+                end=we; end_s=datetime.fromtimestamp(we,tz=CST).strftime("%Y-%m-%dT%H:%M:%S+08:00")
         wall_h=(end-start)/3600 if start and end else (elapsed/3600 if elapsed else None)
         # eval times
         eval_times=[float(e.get("eval_s",0)) for e in its if float(e.get("eval_s",0))>0]
@@ -102,7 +117,7 @@ def main():
             "last_checkpoint_step":last_ck,"evals":len(prog),
             "last_eval_step":prog[-1][0] if prog else "","last_eval_return":prog[-1][1] if prog else "",
             "exit_code":rc if rc is not None else "","status":state,
-            "start":launch.get("start",""),"end":launch.get("end",""),"wall_hours_observed":None if wall_h is None else round(wall_h,3),
+            "start":launch.get("start",""),"end":end_s,"wall_hours_observed":None if wall_h is None else round(wall_h,3),
             "profile_elapsed_hours":round(elapsed/3600,3) if elapsed else "",
             "rate_fps_logged":round(last_steps/elapsed,1) if last_steps and elapsed else "",
             "eval_time_mean_s":round(statistics.mean(eval_times),2) if eval_times else "",
@@ -132,6 +147,29 @@ def main():
             "eval_time_mean_s":round(statistics.mean(evt),2) if evt else "","config":"iclr2024_lag_fig10c/configs/mappo_seed1.json",
             "config_sha256":"e4cdd13e4811ae67eb88f09da55ea934953ac4590948ed112ed9a7f7a4a570f7","progress_path":p})
         curves["iclr_mappo_s1_10m_old"]={"progress":prog,"profile":evs,"algo":"mappo","task":"2v2/NoWeapon/vsBaseline","target":10000000,"status":"completed"}
+    # add archived old partial HASAC rows/curve (stopped by 12:48 container resize)
+    old_hp=glob.glob(os.path.join(OLD,"logs/hasac/lag/**/progress.txt"),recursive=True)
+    if old_hp:
+        p=old_hp[0]; prog=progress_rows(p); evs=[]
+        pp=os.path.join(OLD,"logs/hasac/profile.jsonl")
+        if os.path.exists(pp):
+            for l in open(pp):
+                try: evs.append(json.loads(l))
+                except: pass
+        its=[e for e in evs if e.get("event")=="op_interval"]
+        last_steps=max(0,prog[-1][0]-10000) if prog else 0
+        elapsed=its[-1]["elapsed_s"] if its else 0
+        evt=[e["eval_s"] for e in its if e.get("eval_s",0)>0]
+        summary.append({"exp_id":"iclr_hasac_s1_10m_old","group":"iclr_fig10c","algo":"hasac","scenario":"MultipleCombat",
+            "task":"2v2/NoWeapon/vsBaseline","seed":1,"target_steps":10000000,"actual_steps_est":4800000,
+            "last_logged_steps":last_steps,"last_checkpoint_step":4800000,"evals":len(prog),
+            "last_eval_step":prog[-1][0] if prog else "","last_eval_return":prog[-1][1] if prog else "",
+            "exit_code":"","status":"partial_stopped_container_resize","start":"2026-12-17T04:03:43+08:00","end":"",
+            "wall_hours_observed":8.668,"profile_elapsed_hours":round(elapsed/3600,3) if elapsed else "",
+            "rate_fps_logged":round(last_steps/elapsed,1) if last_steps and elapsed else "",
+            "eval_time_mean_s":round(statistics.mean(evt),2) if evt else "","config":"iclr2024_lag_fig10c/configs/hasac_seed1.json",
+            "config_sha256":"6deca516c3bcc4b84bdf78c168765b3e51065a6486eb4544c9483243e382b190","progress_path":p})
+        curves["iclr_hasac_s1_10m_old"]={"progress":[(st-10000,rw) for st,rw in prog],"profile":evs,"algo":"hasac","task":"2v2/NoWeapon/vsBaseline","target":10000000,"status":"partial_stopped_container_resize"}
     # write training summary
     with open(os.path.join(DATA,"training_cost_summary.csv"),"w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(summary[0].keys())); w.writeheader(); w.writerows(summary)
@@ -160,6 +198,10 @@ def main():
         # estimate mean eval time per algo from fresh full runs (seconds per eval event)
         eval_means={"happo":[],"mappo":[],"haa2c":[],"hasac":[]}
         for r in summary:
+            # exclude archived old partial HASAC (measured before 12:48 container resize,
+            # slower eval environment, not representative of current eval-time estimate)
+            if r["status"]=="partial_stopped_container_resize":
+                continue
             if r["eval_time_mean_s"]!="":
                 a=r["algo"]
                 if a in eval_means: eval_means[a].append(float(r["eval_time_mean_s"]))

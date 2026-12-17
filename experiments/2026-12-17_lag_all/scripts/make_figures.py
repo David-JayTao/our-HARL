@@ -52,7 +52,12 @@ def plot_iclr():
     for algo,label in [("happo","HAPPO"),("hasac","HASAC")]:
         exp=f"iclr_{algo}_s1_10m"; p=find_prog(os.path.join(EXP,"runs",exp))
         app=read_prog(p,hasac=(algo=="hasac"))
-        if app: curves.append((algo,app,f"{label} (new run, {app[-1][0]/1e6:.2f}M)"))
+        if app:
+            if algo=="hasac":
+                lab=f"{label} (new partial run, {app[-1][0]/1e6:.2f}M/10M, stopped 23:05)"
+            else:
+                lab=f"{label} (new run, {app[-1][0]/1e6:.2f}M, completed)"
+            curves.append((algo,app,lab))
     for algo,app,lab in curves:
         xs=np.array([x for x,_ in app])/1e6; ys=np.array([y for _,y in app])
         sm=smooth(xs*1e6,ys,500000)
@@ -62,8 +67,8 @@ def plot_iclr():
     ax.set_xlabel("Environment Steps (M)"); ax.set_ylabel("Evaluation Episode Return")
     ax.set_title("ICLR 2024 Fig.10(c): LAG Cooperative Non-weapon (2 agents), seed=1")
     ax.xaxis.set_major_locator(MultipleLocator(2)); ax.set_xlim(left=0)
-    ax.legend(loc="best",frameon=False,fontsize=8)
-    ax.text(0.99,0.02,"seed=1; single deterministic eval trajectory per point\nGaussian smoothing sigma=0.5M steps",transform=ax.transAxes,ha="right",va="bottom",fontsize=7.5,color="#444")
+    ax.legend(loc="upper center",bbox_to_anchor=(0.5,-0.18),ncol=2,frameon=False,fontsize=8)
+    ax.text(0.01,0.02,"seed=1; single deterministic eval trajectory per point\nGaussian smoothing sigma=0.5M steps",transform=ax.transAxes,ha="left",va="bottom",fontsize=7.5,color="#444")
     save(fig,"iclr_fig10c_reproduction")
     # old stopped HASAC attempt plot
     oldh=glob.glob(os.path.join(OLD,"logs/hasac/lag/**/progress.txt"),recursive=True)
@@ -77,8 +82,10 @@ def plot_iclr():
         ax.set_title("Archived old HASAC seed1 partial run (before container restart, non-lossless stop)")
         save(fig,"iclr_old_hasac_partial")
 def paper_prog(algo,task):
-    # locate official repo progress
-    pat=os.path.join(LAGREPO,"results","lag","MultipleCombat-2v2",task,algo,"run_formal","seed-*","progress.txt")
+    # locate official repo progress; TASKS10 entries are like 2v2/NoWeapon/... while
+    # LightAircraftGame results are stored under MultipleCombat-2v2/NoWeapon/...
+    rel=task[len("2v2/"):] if task.startswith("2v2/") else task
+    pat=os.path.join(LAGREPO,"results","lag","MultipleCombat-2v2",rel,algo,"run_formal","seed-*","progress.txt")
     ps=sorted(glob.glob(pat)); return read_prog(ps[0],hasac=(algo=="hasac")) if ps else []
 def plot_lag10(algo):
     fig,axes=plt.subplots(2,3,figsize=(13.5,7.4)); axes=axes.flatten()
@@ -107,7 +114,9 @@ def plot_lag10(algo):
     ax.set_xticks(x); ax.set_xticklabels(tasks_short,rotation=35,ha="right",fontsize=7)
     ax.set_title("Last-available eval comparison"); ax.legend(fontsize=7,frameon=False)
     fig.suptitle(f"Official LAG Table-1 tasks — {LABELS[algo]} (fresh seed1 run vs paper-reported)",fontsize=12)
-    fig.tight_layout(rect=[0,0,1,0.96]); save(fig,f"lag10_{algo}_curves")
+    if algo=="happo":
+        fig.text(0.5,0.005,"Note: HAPPO uses act.py MultiDiscrete entropy-broadcast fix; official entropy_coef=0.01, not identical to paper's original buggy-entropy run.",ha="center",va="bottom",fontsize=8,color="#444")
+    fig.tight_layout(rect=[0,0.025,1,0.96] if algo=="happo" else [0,0,1,0.96]); save(fig,f"lag10_{algo}_curves")
 def plot_cost():
     cp=os.path.join(EXP,"data","cost_predictions_all_lag.csv")
     if not os.path.exists(cp): print("no cost predictions yet"); return
@@ -127,7 +136,7 @@ def plot_cost():
     for i in range(len(tasks)):
         for j in range(len(algos)):
             if not np.isnan(mat[i,j]): ax.text(j,i,f"{mat[i,j]:.2f}",ha="center",va="center",fontsize=6.5,color="white" if mat[i,j]>np.nanmedian(mat) else "black")
-    ax.set_title("Predicted pure training time per 1M env steps (hours) — 1 GPU / 16 CPU cores")
+    ax.set_title("Predicted pure training time per 1M env steps (hours) — 1 GPU / 16 CPU cores\n9 supported LAG tasks x 4 algorithms (36 probes)")
     fig.colorbar(im,ax=ax,label="hours / 1M steps")
     save(fig,"cost_prediction_heatmap")
     # budget comparison official budgets
@@ -140,7 +149,7 @@ def plot_cost():
                     vals.append(float(r["pure_hours_1.5M"]))
         if vals: ax.scatter([j]*len(vals),vals,label=LABELS[a],color=COLORS[a],alpha=0.7)
     ax.set_xticks(range(len(algos))); ax.set_xticklabels([LABELS[a] for a in algos])
-    ax.set_ylabel("Pure training hours for 1.5M env steps (1 GPU/16 cores)"); ax.set_title("Predicted cost across all 18 HARL LAG task configs")
+    ax.set_ylabel("Pure training hours for 1.5M env steps (1 GPU/16 cores)"); ax.set_title("Predicted cost across 36 supported configs (9 of 18 task configs x 4 algorithms)")
     ax.legend(frameon=False); save(fig,"cost_prediction_1p5M")
 def plot_training_wall():
     p=os.path.join(EXP,"data","training_cost_summary.csv")
@@ -153,7 +162,7 @@ def plot_training_wall():
     cols=[COLORS["happo"] if "happo" in r["algo"] else COLORS["hasac"] for r in rows]
     ax.bar(range(len(rows)),walls,color=cols)
     ax.set_xticks(range(len(rows))); ax.set_xticklabels(ids,rotation=35,ha="right",fontsize=8)
-    ax.set_ylabel("Observed wall time (h, concurrent 7-lane campaign)"); ax.set_title("Official LAG-10 seed1 runs: observed wall time")
+    ax.set_ylabel("Observed wall time (h, concurrent campaign: up to 9 lanes = 2 ICLR + 7 LAG)"); ax.set_title("Official LAG-10 seed1 runs: observed wall time")
     for i,w in enumerate(walls):
         if not np.isnan(w): ax.text(i,w,f"{w:.2f}",ha="center",va="bottom",fontsize=7)
     save(fig,"official_lag10_walltime")
