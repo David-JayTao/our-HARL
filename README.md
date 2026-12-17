@@ -9,7 +9,25 @@
 - 论文官方代码：[xiaxiaoguang/LightAircraftGame](https://github.com/xiaxiaoguang/LightAircraftGame)
   （HARL 的 LAG 定制 fork；本仓库只移植其 LAG 语义，见 `docs/codebase_audit.md`）
 - 原 SRTP 项目：[David-JayTao/SEU-SRTP](https://github.com/David-JayTao/SEU-SRTP)（只读参考）
-- 工作分支：`repro/lag-paper-20261206`
+- 工作分支：`repro/iclr2024-lag-fig10c-20261217`（历史 2025 LAG 复现分支为 `repro/lag-paper-20261206`）
+
+## 最新实验归档（2026-12-17）
+
+- **官方 LAG Table-1**：5 任务 × HAPPO/HASAC 共 10 组 seed=1 全部完成（exit 0），
+  含完整 wall time 与 1 GPU/16 核训练成本预测（HAPPO 1.5M 约 2.6–3.9 h/任务；
+  HASAC 700K 约 2.0–2.6 h、2M 约 4.7–5.8 h）。
+- **ICLR 2024 Figure 10(c)**（`2v2/NoWeapon/vsBaseline`，10M，seed=1）：
+  MAPPO 完成（final +31.515，旧 campaign）；HAPPO 完成（final +32.857，新跑）；
+  HASAC 到 5,200,000 步 partial（最后真实评估 +34.385@5.2M；旧 campaign HASAC 4.8M partial
+  与旧 HAPPO 0.4M partial 保留在 `experiments/iclr2024_lag_fig10c/`）。
+- **训练成本探针**：18 个 upstream LAG 任务 × 4 算法 = 72 组，36 成功 / 36 上游不兼容失败；
+  覆盖 `lag.yaml` 全部 6 个 canonical 任务选项，输出全任务成本预测 CSV。
+- 入口：[`experiments/2026-12-17_lag_all/final_report.md`](experiments/2026-12-17_lag_all/final_report.md)、
+  [`cost_report.md`](experiments/2026-12-17_lag_all/cost_report.md)、
+  [`failures.md`](experiments/2026-12-17_lag_all/failures.md)、
+  [`README.md`](experiments/2026-12-17_lag_all/README.md)（含曲线图与数据集索引）。
+- 旧 ICLR 第一阶段归档：[`experiments/iclr2024_lag_fig10c/`](experiments/iclr2024_lag_fig10c/)；
+  历史 2025 LAG 论文复现：`experiments/2026-12-06/`（只读保留）。
 
 ---
 

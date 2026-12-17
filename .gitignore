@@ -426,3 +426,13 @@ experiments/*/analysis/zeroshot_ckpt/
 experiments/*/artifacts/**
 !experiments/*/artifacts/ARCHIVE_MANIFEST.csv
 experiments/*/analysis/diag_ckpt/
+
+# ==== All-LAG / ICLR 2026-12-17 campaigns ====
+# Raw run logs, probe logs, checkpoints and paper reference PDFs stay on the
+# server; reports, key CSVs, figures, configs and manifests are committed.
+experiments/*/runs_cost/
+experiments/*/checkpoints/
+experiments/*/logs/
+experiments/*/reference/
+experiments/*/manifests/*.pid
+experiments/*/manifests/monitor_state.json

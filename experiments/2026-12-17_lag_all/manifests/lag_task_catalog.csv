@@ -1,0 +1,19 @@
+task_id,scenario,task_path,canonical_lag_yaml_option,config_source
+1__heading,SingleControl,1/heading,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1/heading.yaml
+1v1__DodgeMissile__HierarchySelfplay,SingleCombat,1v1/DodgeMissile/HierarchySelfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/DodgeMissile/HierarchySelfplay.yaml
+1v1__DodgeMissile__HierarchyVsBaseline,SingleCombat,1v1/DodgeMissile/HierarchyVsBaseline,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/DodgeMissile/HierarchyVsBaseline.yaml
+1v1__DodgeMissile__Selfplay,SingleCombat,1v1/DodgeMissile/Selfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/DodgeMissile/Selfplay.yaml
+1v1__DodgeMissile__vsBaseline,SingleCombat,1v1/DodgeMissile/vsBaseline,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/DodgeMissile/vsBaseline.yaml
+1v1__NoWeapon__HierarchySelfplay,SingleCombat,1v1/NoWeapon/HierarchySelfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/NoWeapon/HierarchySelfplay.yaml
+1v1__NoWeapon__Selfplay,SingleCombat,1v1/NoWeapon/Selfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/NoWeapon/Selfplay.yaml
+1v1__NoWeapon__vsBaseline,SingleCombat,1v1/NoWeapon/vsBaseline,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/NoWeapon/vsBaseline.yaml
+1v1__ShootMissile__HierarchySelfplay,SingleCombat,1v1/ShootMissile/HierarchySelfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/ShootMissile/HierarchySelfplay.yaml
+1v1__ShootMissile__HierarchySelfplay_nolimit,SingleCombat,1v1/ShootMissile/HierarchySelfplay_nolimit,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/ShootMissile/HierarchySelfplay_nolimit.yaml
+1v1__ShootMissile__HierarchyVsBaseline,SingleCombat,1v1/ShootMissile/HierarchyVsBaseline,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/ShootMissile/HierarchyVsBaseline.yaml
+1v1__ShootMissile__HierarchyVsBaseline_nolimit,SingleCombat,1v1/ShootMissile/HierarchyVsBaseline_nolimit,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/ShootMissile/HierarchyVsBaseline_nolimit.yaml
+1v1__ShootMissile__Selfplay,SingleCombat,1v1/ShootMissile/Selfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/1v1/ShootMissile/Selfplay.yaml
+2v2__NoWeapon__HierarchySelfplay,MultipleCombat,2v2/NoWeapon/HierarchySelfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/2v2/NoWeapon/HierarchySelfplay.yaml
+2v2__NoWeapon__Selfplay,MultipleCombat,2v2/NoWeapon/Selfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/2v2/NoWeapon/Selfplay.yaml
+2v2__NoWeapon__vsBaseline,MultipleCombat,2v2/NoWeapon/vsBaseline,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/2v2/NoWeapon/vsBaseline.yaml
+2v2__ShootMissile__HierarchySelfplay,MultipleCombat,2v2/ShootMissile/HierarchySelfplay,False,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/2v2/ShootMissile/HierarchySelfplay.yaml
+2v2__ShootMissile__HierarchyVsBaseline,MultipleCombat,2v2/ShootMissile/HierarchyVsBaseline,True,PKU-MARL/HARL@099d29e harl/envs/lag/JSBSim/configs/2v2/ShootMissile/HierarchyVsBaseline.yaml

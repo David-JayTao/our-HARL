@@ -124,8 +124,12 @@ class ACTLayer(nn.Module):
                     action_distribution.log_probs(act.unsqueeze(-1))
                 )
                 if active_masks is not None:
+                    # Categorical.entropy() has shape (B,), while active_masks has
+                    # shape (B, 1). Unsqueeze the entropy so the product does not
+                    # broadcast to (B, B); see experiments/iclr2024_lag_fig10c/failures.md
+                    # (F-GPU-MEM-BUG). Identical math when entropy_coef == 0.
                     dist_entropy.append(
-                        (action_distribution.entropy() * active_masks)
+                        (action_distribution.entropy().unsqueeze(-1) * active_masks)
                         / active_masks.sum()
                     )
                 else:

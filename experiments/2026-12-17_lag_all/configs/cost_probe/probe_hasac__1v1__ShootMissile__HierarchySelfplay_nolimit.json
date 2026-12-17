@@ -1,0 +1,76 @@
+{
+  "algo_args": {
+    "seed": {
+      "seed_specify": true,
+      "seed": 1
+    },
+    "device": {
+      "cuda": true,
+      "cuda_deterministic": true,
+      "torch_threads": 2
+    },
+    "train": {
+      "n_rollout_threads": 12,
+      "num_env_steps": 2400,
+      "warmup_steps": 10000,
+      "train_interval": 50,
+      "update_per_train": 1,
+      "log_interval": null,
+      "eval_interval": 100,
+      "use_valuenorm": true,
+      "use_linear_lr_decay": false,
+      "use_proper_time_limits": true,
+      "model_dir": null
+    },
+    "eval": {
+      "use_eval": false,
+      "n_eval_rollout_threads": 1,
+      "eval_episodes": 1
+    },
+    "render": {
+      "use_render": false,
+      "render_episodes": 1
+    },
+    "model": {
+      "hidden_sizes": [
+        256,
+        256
+      ],
+      "activation_func": "relu",
+      "use_feature_normalization": true,
+      "final_activation_func": "tanh",
+      "initialization_method": "orthogonal_",
+      "gain": 0.01,
+      "lr": 0.0005,
+      "critic_lr": 0.0005
+    },
+    "algo": {
+      "auto_alpha": false,
+      "alpha": 0.001,
+      "alpha_lr": 0.0003,
+      "gamma": 0.99,
+      "buffer_size": 1000000,
+      "batch_size": 1000,
+      "polyak": 0.005,
+      "n_step": 20,
+      "use_huber_loss": true,
+      "use_policy_active_masks": true,
+      "huber_delta": 10.0,
+      "share_param": false,
+      "fixed_order": false
+    },
+    "logger": {
+      "log_dir": "./results"
+    }
+  },
+  "env_args": {
+    "scenario": "SingleCombat",
+    "task": "1v1/ShootMissile/HierarchySelfplay_nolimit"
+  },
+  "main_args": {
+    "algo": "hasac",
+    "env": "lag",
+    "exp_name": "probe_hasac__1v1__ShootMissile__HierarchySelfplay_nolimit",
+    "load_config": ""
+  }
+}

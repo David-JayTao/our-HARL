@@ -1,0 +1,88 @@
+{
+  "started": 1797486061.8123891,
+  "lanes": {
+    "0": {
+      "gpu": 0,
+      "threads": 20,
+      "torch_threads": 2,
+      "queue": [
+        "iclr_happo_s1_10m"
+      ],
+      "running": "iclr_happo_s1_10m",
+      "finished": [],
+      "running_pid": 8295
+    },
+    "1": {
+      "gpu": 1,
+      "threads": 20,
+      "torch_threads": 2,
+      "queue": [
+        "iclr_hasac_s1_10m"
+      ],
+      "running": "iclr_hasac_s1_10m",
+      "finished": [],
+      "running_pid": 8296
+    },
+    "2": {
+      "gpu": 0,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": [
+        "lag10_hasac_nw_vsbase",
+        "lag10_happo_sm_hvsbase"
+      ],
+      "running": "lag10_hasac_nw_vsbase",
+      "finished": [],
+      "running_pid": 8298
+    },
+    "3": {
+      "gpu": 2,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": [
+        "lag10_hasac_sm_hvsbase",
+        "lag10_happo_nw_hself"
+      ],
+      "running": "lag10_hasac_sm_hvsbase",
+      "finished": [],
+      "running_pid": 8299
+    },
+    "4": {
+      "gpu": 2,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": [
+        "lag10_hasac_nw_hself",
+        "lag10_happo_nw_self",
+        "lag10_happo_sm_hself"
+      ],
+      "running": "lag10_hasac_nw_hself",
+      "finished": [],
+      "running_pid": 8303
+    },
+    "5": {
+      "gpu": 2,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": [
+        "lag10_hasac_nw_self",
+        "lag10_happo_nw_vsbase"
+      ],
+      "running": "lag10_hasac_nw_self",
+      "finished": [],
+      "running_pid": 8307
+    },
+    "6": {
+      "gpu": 0,
+      "threads": 12,
+      "torch_threads": 2,
+      "queue": [
+        "lag10_hasac_sm_hself"
+      ],
+      "running": "lag10_hasac_sm_hself",
+      "finished": [],
+      "running_pid": 8309
+    }
+  },
+  "done": false
+}
