@@ -28,6 +28,8 @@ def main():
     while time.time() < STOP_TS:
         if os.path.exists(mappo_rc_path):
             rc = open(mappo_rc_path).read().strip()
+            if rc.startswith("RC="):
+                rc = rc[3:]
             if rc != "0":
                 log(f"MAPPO exited rc={rc}; not launching HAPPO")
                 return 1

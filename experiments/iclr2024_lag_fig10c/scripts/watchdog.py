@@ -30,7 +30,8 @@ def rc_of(a):
     p = os.path.join(EXP, "logs", a, "exit_code")
     if not os.path.exists(p):
         return None
-    return open(p).read().strip()
+    raw = open(p).read().strip()
+    return raw[3:] if raw.startswith("RC=") else raw
 
 
 def main():

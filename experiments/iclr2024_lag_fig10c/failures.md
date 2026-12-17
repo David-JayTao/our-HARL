@@ -110,3 +110,24 @@
 - **代码位置**：`harl/common/valuenorm.py:28-36`；上游 HARL main 相同。
 - **处理**：不修改（避免改变官方训练数值/恢复语义），仅在检查点限制与报告中记录。
 - **分类**：上游实现缺陷/检查点缺口（`F-VALUENORM-SAVE`）；不影响本次训练结果。
+
+## F-STAGER-RC：`exit_code` 写成 `RC=0` 导致 stager/watchdog 误判 MAPPO 失败
+
+- **现象**：MAPPO 于 12:24:26 正常完成 10M（`exit_code` 文件内容为 `RC=0`）；
+  12:24:43 `stage2_stager.py` 打印 `MAPPO exited rc=RC=0; not launching HAPPO` 并退出，
+  `watchdog.py` 打印 `ERROR nonzero exit_code: {'mappo': 'RC=0'}` 并退出，导致 HAPPO
+  未按计划自动启动、watchdog 失去截止保护（HASAC 仍正常运行）。
+- **原因**：`scripts/run_train.sh` 以 `echo "RC=$RC" > $LOGDIR/exit_code` 写入结果，
+  而 `stage2_stager.py` / `watchdog.py` 直接把文件内容与字符串 `"0"` 比较。
+- **修复**：两个脚本增加解析 `if rc.startswith("RC="): rc = rc[3:]`；语法检查通过。
+  因运行中的 stager 已读取旧代码，手动用同一 `scripts/run_train.sh happo` 启动 HAPPO
+  （`logs/happo/launch.log` 记录 config SHA256 `84b728b5...`、git SHA `e2d9cdc`、
+  start `2026-12-17T12:26:13+08:00`），并在 `logs/formal_launch.log` 记录
+  `stage2_happo_launched=...`；同时以修复后的脚本重启 watchdog（pid 55354）。
+  `renice_happo_when_launched.py` 于 12:26:22 自动对 31 个 HAPPO 进程 nice=3 并 pin 到
+  CPUs 0–13（HASAC 主进程保留 14–15）。
+- **验证**：HAPPO 31 个进程存活、`runner_init` 写入 `logs/happo/profile.jsonl`；
+  monitor 恢复跟踪 HAPPO；`logs/renice_scheduling.log` 有 HAPPO 调度记录；watchdog 存活。
+  MAPPO 已完成的 10M 结果与最终 checkpoint `step_10000000` 不受影响；HAPPO 启动延迟约
+  1.8 分钟（MAPPO 12:24:26 结束→HAPPO 12:26:13 启动）。
+- **分类**：复现 harness 脚本解析 bug（`F-STAGER-RC`）；已修复代码并记录。
