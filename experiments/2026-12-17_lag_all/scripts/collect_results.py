@@ -47,6 +47,8 @@ def main():
     summary=[]; curves={}
     for row in manifest:
         exp=row["exp_id"]; edir=os.path.join(EXP,"runs",exp); algo=row["algo"]; target=int(row["target_steps"])
+        if exp=="iclr_mappo_s1_10m":  # placeholder: MAPPO was completed in the earlier campaign; old row added below
+            continue
         launch=parse_launch(os.path.join(edir,"launch.log"))
         evs=profile(edir); pfile,prog=find_progress(edir)
         key="op_interval" if algo=="hasac" else "ppo_iteration"
@@ -59,7 +61,31 @@ def main():
         if prog:
             last_steps=max(last_steps, max(0,prog[-1][0]-(10000 if algo=="hasac" else 0)))
         rc=raw_rc(os.path.join(edir,"exit_code"))
-        state="completed" if rc=="0" else ("failed" if rc is not None else ("running_or_stopped_partial"))
+        # checkpoint latest step snapshot
+        ck_steps=[]
+        for d in glob.glob(os.path.join(edir,"checkpoints","step_*")):
+            try: ck_steps.append(int(os.path.basename(d).split("_")[1]))
+            except: pass
+        last_ck=max(ck_steps) if ck_steps else ""
+        if rc=="0": state="completed"
+        elif rc is not None: state="failed"
+        elif prog or its: state="partial_or_running"
+        else: state="not_started"
+        if rc=="0":
+            if algo=="hasac":
+                thr=int(row.get("threads",12)); actual_steps=(target//thr)*thr
+            else: actual_steps=target
+        else:
+            actual_steps=max(last_steps, last_ck if last_ck!="" else 0)
+        if state=="partial_or_running":
+            try:
+                alive=bool(subprocess.check_output(["pgrep","-f",exp],text=True).strip()) if False else False
+            except Exception: alive=False
+            # determine alive without importing subprocess at top
+            import subprocess as _sp
+            try: out=_sp.check_output(["pgrep","-f",exp],text=True).strip()
+            except Exception: out=""
+            state="running_partial_now" if out else "partial_stopped_deadline"
         start=to_epoch(launch.get("start")); end=to_epoch(launch.get("end"))
         wall_h=(end-start)/3600 if start and end else (elapsed/3600 if elapsed else None)
         # eval times
@@ -72,7 +98,8 @@ def main():
                 # only use if process still alive? no; don't extrapolate beyond logged unless running; keep logged steps
                 pass
         summary.append({"exp_id":exp,"group":row["group"],"algo":algo,"scenario":row["scenario"],"task":row["task"],
-            "seed":row["seed"],"target_steps":target,"last_logged_steps":last_steps,"evals":len(prog),
+            "seed":row["seed"],"target_steps":target,"actual_steps_est":actual_steps,"last_logged_steps":last_steps,
+            "last_checkpoint_step":last_ck,"evals":len(prog),
             "last_eval_step":prog[-1][0] if prog else "","last_eval_return":prog[-1][1] if prog else "",
             "exit_code":rc if rc is not None else "","status":state,
             "start":launch.get("start",""),"end":launch.get("end",""),"wall_hours_observed":None if wall_h is None else round(wall_h,3),
@@ -96,7 +123,8 @@ def main():
         last_steps=prog[-1][0] if prog else 0; elapsed=its[-1]["elapsed_s"] if its else 0
         evt=[e["eval_s"] for e in its if e.get("eval_s",0)>0]
         summary.append({"exp_id":"iclr_mappo_s1_10m_old","group":"iclr_fig10c","algo":"mappo","scenario":"MultipleCombat",
-            "task":"2v2/NoWeapon/vsBaseline","seed":1,"target_steps":10000000,"last_logged_steps":last_steps,"evals":len(prog),
+            "task":"2v2/NoWeapon/vsBaseline","seed":1,"target_steps":10000000,"actual_steps_est":10000000,
+            "last_logged_steps":last_steps,"last_checkpoint_step":10000000,"evals":len(prog),
             "last_eval_step":prog[-1][0] if prog else "","last_eval_return":prog[-1][1] if prog else "",
             "exit_code":"0","status":"completed","start":"2026-12-17T04:03:43+08:00","end":"2026-12-17T12:24:26+08:00",
             "wall_hours_observed":8.345,"profile_elapsed_hours":round(elapsed/3600,3) if elapsed else "",
@@ -129,6 +157,38 @@ def main():
                  "eval_note":"纯训练时间，不含 eval；eval 开销见完整 run 实测与报告"}
             preds.append(row)
     if preds:
+        # estimate mean eval time per algo from fresh full runs (seconds per eval event)
+        eval_means={"happo":[],"mappo":[],"haa2c":[],"hasac":[]}
+        for r in summary:
+            if r["eval_time_mean_s"]!="":
+                a=r["algo"]
+                if a in eval_means: eval_means[a].append(float(r["eval_time_mean_s"]))
+        import statistics as st
+        eval_est={"happo":st.mean(eval_means["happo"]) if eval_means["happo"] else 45.0,
+                  "mappo":st.mean(eval_means["mappo"]) if eval_means["mappo"] else 45.0,
+                  "haa2c":st.mean(eval_means["happo"]) if eval_means["happo"] else 45.0,
+                  "hasac":st.mean(eval_means["hasac"]) if eval_means["hasac"] else 80.0}
+        official_budget={
+          ("2v2/NoWeapon/HierarchySelfplay","happo"):1500000,("2v2/NoWeapon/Selfplay","happo"):1500000,
+          ("2v2/NoWeapon/vsBaseline","happo"):1500000,("2v2/ShootMissile/HierarchySelfplay","happo"):1500000,
+          ("2v2/ShootMissile/HierarchyVsBaseline","happo"):1500000,
+          ("2v2/NoWeapon/HierarchySelfplay","hasac"):700000,("2v2/NoWeapon/Selfplay","hasac"):700000,
+          ("2v2/NoWeapon/vsBaseline","hasac"):2000000,("2v2/ShootMissile/HierarchySelfplay","hasac"):700000,
+          ("2v2/ShootMissile/HierarchyVsBaseline","hasac"):2000000,
+          ("2v2/NoWeapon/HierarchySelfplay","mappo"):1500000,("2v2/NoWeapon/HierarchySelfplay","haa2c"):1500000,
+          ("2v2/NoWeapon/Selfplay","mappo"):1500000,("2v2/NoWeapon/Selfplay","haa2c"):1500000,
+          ("2v2/NoWeapon/vsBaseline","mappo"):1500000,("2v2/NoWeapon/vsBaseline","haa2c"):1500000,
+          ("2v2/ShootMissile/HierarchySelfplay","mappo"):1500000,("2v2/ShootMissile/HierarchySelfplay","haa2c"):1500000,
+          ("2v2/ShootMissile/HierarchyVsBaseline","mappo"):1500000,("2v2/ShootMissile/HierarchyVsBaseline","haa2c"):1500000,
+        }
+        for r in preds:
+            a=r["algo"]; budget=official_budget.get((r["task_path"],a), 700000 if a=="hasac" else 1500000)
+            rate=float(r["measured_rate_fps"]); pure=budget/rate/3600
+            events=5 if (a=="hasac" and budget==700000) else (16 if a=="hasac" and budget==2000000 else (50 if a!="hasac" else 0))
+            ev_s=eval_est[a]; ev_h=events*ev_s/3600
+            r["assumed_budget_for_total"]=budget; r["eval_events_est"]=events
+            r["eval_time_mean_s_est"]=round(ev_s,2); r["eval_hours_est"]=round(ev_h,3)
+            r["predicted_pure_hours"]=round(pure,3); r["predicted_total_hours_1gpu16c"]=round(pure+ev_h,3)
         with open(os.path.join(DATA,"cost_predictions_all_lag.csv"),"w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=list(preds[0].keys())); w.writeheader(); w.writerows(preds)
     print("summary rows",len(summary),"curve exps",len(curves),"cost predictions",len(preds))

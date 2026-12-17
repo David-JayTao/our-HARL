@@ -1,0 +1,128 @@
+{
+  "started": 1797487987.62752,
+  "lanes": {
+    "0": {
+      "gpu": 0,
+      "threads": 20,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "iclr_happo_s1_10m",
+          "rc": "0",
+          "end": 1797512363.1557012
+        }
+      ]
+    },
+    "1": {
+      "gpu": 1,
+      "threads": 20,
+      "running": "iclr_hasac_s1_10m",
+      "finished": []
+    },
+    "2": {
+      "gpu": 0,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_hasac_nw_vsbase",
+          "rc": "0",
+          "end": 1797506741.167569
+        }
+      ]
+    },
+    "3": {
+      "gpu": 2,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_hasac_sm_hvsbase",
+          "rc": "0",
+          "end": 1797510981.5122411
+        }
+      ]
+    },
+    "4": {
+      "gpu": 2,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_hasac_nw_hself",
+          "rc": "0",
+          "end": 1797495152.3955092
+        },
+        {
+          "exp_id": "lag10_happo_nw_self",
+          "rc": "0",
+          "end": 1797502795.341336
+        }
+      ],
+      "running_pid": 35462
+    },
+    "5": {
+      "gpu": 2,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_hasac_nw_self",
+          "rc": "0",
+          "end": 1797496138.826809
+        },
+        {
+          "exp_id": "lag10_happo_nw_vsbase",
+          "rc": "0",
+          "end": 1797506491.575095
+        }
+      ],
+      "running_pid": 38105
+    },
+    "6": {
+      "gpu": 0,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_hasac_sm_hself",
+          "rc": "0",
+          "end": 1797496878.1378353
+        },
+        {
+          "exp_id": "lag10_happo_sm_hself",
+          "rc": "0",
+          "end": 1797508323.9892652
+        }
+      ],
+      "running_pid": 40074
+    },
+    "7": {
+      "gpu": 1,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_happo_sm_hvsbase",
+          "rc": "0",
+          "end": 1797499232.978092
+        }
+      ]
+    },
+    "8": {
+      "gpu": 1,
+      "threads": 12,
+      "running": null,
+      "finished": [
+        {
+          "exp_id": "lag10_happo_nw_hself",
+          "rc": "0",
+          "end": 1797498592.9489467
+        }
+      ]
+    }
+  },
+  "pending": [],
+  "done": true,
+  "end": 1797519904.9340274
+}
